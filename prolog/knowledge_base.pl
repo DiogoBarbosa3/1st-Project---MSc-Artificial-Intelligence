@@ -1,9 +1,3 @@
-:-dynamic facto/2, ultimo_facto/1.
-
-ultimo_facto(1).
-ultima_regra(5).
-
-
 regra 1
     se [pergunta("Impressora foi reiniciada?") e resposta("Impressora foi reiniciada?",sim)]
     entao [cria_facto(pergunta("Cabos ligados corretamente?"))].
@@ -79,7 +73,8 @@ regra 16
     se [pergunta("Ligar cabos corretamente. Resolveu?") e resposta("Ligar cabos corretamente. Resolveu?",nao)]
     entao [cria_facto(pergunta("Som anomalo ao picar artigos?"))].
 
+% tema(NumeroTema, DescricaoTema)
+tema(1, "Impressora").
 
-
-
-facto(1, pergunta("Impressora foi reiniciada?")).
+% facto(NumeroTema, Numero, Pergunta/Conclusao)
+facto(1, 1, pergunta("Impressora foi reiniciada?")).
