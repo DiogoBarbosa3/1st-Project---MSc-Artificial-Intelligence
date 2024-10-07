@@ -73,8 +73,15 @@ regra 16
     se [pergunta("Ligar cabos corretamente. Resolveu?") e resposta("Ligar cabos corretamente. Resolveu?",nao)]
     entao [cria_facto(pergunta("Som anomalo ao picar artigos?"))].
 
+% problema(Problema, NumeroTema)
+problema("Impressora estragada", 1).
+problema("Impressora arruinada", 2).
+
 % tema(NumeroTema, DescricaoTema)
 tema(1, "Impressora").
+
+% opcoes_resposta(Numero, [Opcoes])
+opcoes_resposta(1, ["sim", "não"]).
 
 % facto(NumeroTema, Numero, Pergunta/Conclusao)
 facto(1, 1, pergunta("Impressora foi reiniciada?")).

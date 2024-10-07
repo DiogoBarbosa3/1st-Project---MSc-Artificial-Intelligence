@@ -3,11 +3,15 @@
 :- op(240,fx,regra).
 :- op(600,xfy,e).
 
-:- dynamic justifica/3, facto/3, ultimo_facto/1, tema/2.
+:- dynamic justifica/3, facto/3, ultimo_facto/1, tema/2, problema/2.
 
-% Carregar base de conhecimento
+% Carregar
 :- ['knowledge_base.pl'].
 :- ['utils.pl'].
+
+% Listar problemas disponíveis
+listar_problemas(Problemas) :-
+    findall(M, problema(M, _), Problemas).
 
 % Obter a 1ª questão para um dado tema
 iniciar_resolucao_tema(Tema,PrimeiroPasso) :-
