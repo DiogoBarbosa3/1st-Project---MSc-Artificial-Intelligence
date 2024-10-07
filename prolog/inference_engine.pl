@@ -3,7 +3,7 @@
 :- op(240,fx,regra).
 :- op(600,xfy,e).
 
-:- dynamic justifica/3, facto/3, ultimo_facto/1, tema/2, problema/2.
+:- dynamic justifica/3, facto/3, ultimo_facto/1, tema/2, problema/2, opcoes_resposta/2.
 
 % Carregar
 :- ['knowledge_base.pl'].
@@ -13,12 +13,13 @@
 listar_problemas(Problemas) :-
     findall(M, problema(M, _), Problemas).
 
-% Obter a 1ª questão para um dado tema
-iniciar_resolucao_tema(Tema,PrimeiroPasso) :-
+% Obter a 1ª questão para um dado problema
+iniciar_resolucao_problema(Problema, Tipo, NumeroTema, Texto, Opcoes) :-
     % Limpar dados referentes à execução anterior
     reset,
-    tema(NT,Tema),
-    facto(NT,_,PrimeiroPasso),
+    problema(Problema, NumeroTema),
+    facto(NumeroTema, _, PrimeiroPasso),
+    obter_tipo_texto_opcoes(PrimeiroPasso,Tipo,Texto,Opcoes),
     criar_ultimo_facto.
 
 % Criar facto do tipo ultimo_facto_tema
@@ -29,13 +30,23 @@ criar_ultimo_facto :-
     asserta(ultimo_facto(Max)).
 
 % Predicado de Inferência Passo-a-Passo
-inferir_sobre_tema(NumeroTema,resposta(Q, A),ProximoPasso) :-
+inferir_sobre_tema(resposta(Q, A), Tipo, NumeroTema, Texto, Opcoes) :-
     cria_facto(NumeroTema,resposta(Q, A),_,_),
     regra ID se LHS entao RHS,
     dispara_regra(NumeroTema,resposta(Q,A),ID,LHS,RHS),
     ultimo_facto(N),
     facto(NumeroTema,N,ProximoPasso),
+    obter_tipo_texto_opcoes(ProximoPasso,Tipo,Texto,Opcoes),
     !.
+
+% Obter o próximo passo para um dado tema e resposta
+obter_tipo_texto_opcoes(Passo,Tipo,Texto,Opcoes) :-
+    (Passo = pergunta(Texto, NumeroOpcao) ->
+        Tipo = "pergunta",
+        opcoes_resposta(NumeroOpcao, Opcoes)
+    ; Passo = conclusao(Texto) ->
+        Tipo = "conclusao",
+        Opcoes = []). % Não há opções para uma conclusão
 
 dispara_regra(NumeroTema,Facto,ID,LHS,RHS) :-
     facto_esta_numa_condicao(Facto,LHS),
