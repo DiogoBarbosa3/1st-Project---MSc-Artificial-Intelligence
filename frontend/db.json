@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {
+      "id": 0,
+      "question": "Qual o teu problema?",
+      "options": [
+        { "label": "Impressora", "value": "Impressora" },
+        { "label": "Scanner", "value": "Scanner" }
+      ]
+    },
+    {
+        "id": 1,
+      "question": "A luz da impressora está acessa?",
+      "options": [
+        { "label": "Sim", "value": "yes" },
+        { "label": "Não", "value": "no" }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Desligue e ligue a impressora. O problema foi resolvido?",
+      "options": [
+        { "label": "Sim", "value": "yes" },
+        { "label": "Não", "value": "no" }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "Verifique que todos os cabos estão devidamente ligados atrás da impressora. O problema foi resolvido?",
+      "options": [
+        { "label": "Sim", "value": "yes" },
+        { "label": "Não", "value": "no" }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Verifique que o Ipad está a carregar. O problema foi resolvido?",
+      "options": [
+        { "label": "Sim", "value": "yes" },
+        { "label": "Não", "value": "no" }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "Neste caso será necessário reconfigurar. O Primeiro passo é remover conexão da impressora. Para isso vai aos três traços no canto superior direito",
+      "options": [
+        { "label": "Feito", "value": "feito" }
+      ]
+    }
+  ]
+}

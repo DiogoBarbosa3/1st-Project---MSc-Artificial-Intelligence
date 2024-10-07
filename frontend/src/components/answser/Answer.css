@@ -1,0 +1,17 @@
+.answer {
+    display: inline-block;  /* Ajusta o tamanho da caixa ao conteúdo */
+    padding: 5px;
+    background-color: #73a2ad;
+    color: white;
+    border-radius: 10px;
+    max-width: 100%;  /* Impede que o contêiner ultrapasse a largura do pai */
+    word-wrap: break-word;  /* Quebra palavras longas se não couberem numa linha */
+    white-space: normal;  /* Permite quebra de linha */
+    text-align: left;  /* Alinha o texto à esquerda */
+    direction: rtl;  /* Inverte o sentido do fluxo do conteúdo */
+}
+
+.answer p {
+    margin: 10px; /* Margem dentro do <p> */
+    direction: ltr; /* Reajusta a direção do texto para a esquerda novamente */
+}

@@ -1,0 +1,35 @@
+import React from "react";
+import {queries} from "@testing-library/react";
+import Select from "react-select";
+import './Question.css'
+
+interface Option {
+  value: string,
+  label: string
+}
+
+interface QuestionProps {
+  question: string,
+  options: Option[],
+  value: Option | null; // Can be Option or null if no selection
+  onChange: (option: Option | null) => void; // Function that takes Option or null
+}
+
+const Question: React.FC<QuestionProps> = ({ question, options, value, onChange }) => {
+  return (
+    <div>
+      <p className="question">{question}</p>
+      {/* Render the Select dropdown only if no option is selected */}
+      {!value ? (
+        <Select
+          value={value}
+          onChange={onChange}
+          options={options}
+        />
+      ) : null}
+    </div>
+  );
+};
+
+
+export default Question;

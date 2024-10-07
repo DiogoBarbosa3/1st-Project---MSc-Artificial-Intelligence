@@ -1,0 +1,23 @@
+/* ProblemsPage.css */
+
+.problems-header {
+    background-color: #f1f1f1;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.problems-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+.problems-content {
+    height: 80vh;                  /* Define a altura fixa ou máxima para o conteúdo */
+    overflow: hidden;              /* Evita que o overflow do conteúdo cause scrolls */
+}
+
+.ocupy-space {
+    height: 2%;
+}
