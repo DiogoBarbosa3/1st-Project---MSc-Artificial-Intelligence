@@ -1,7 +1,6 @@
 % Load the main.pl file
 :- ['inference_engine.pl'].
 
-
 % Libraries
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_dispatch)).
@@ -11,19 +10,16 @@
 :- use_module(library(http/http_client)).
 :- use_module(library(http/http_cors)).
 
-
 % JSON Libraries
 :- use_module(library(http/json_convert)).
 :- use_module(library(http/json)).
 :- use_module(library(http/http_json)).
-
 
 %Cors
 :- set_setting(http:cors, [*]).
 
 % Server fact
 :- dynamic server/1.
-
 
 % Routes
 :- http_handler('/api/v1/RAIP/KnownProblems', disponibilizar_problemas, []).
@@ -39,7 +35,7 @@ disponibilizar_problemas(Request) :-
 
             listar_problemas(Problemas),
 
-            prolog_list_to_json(Problemas, ProblemasJSON),
+            prolog_string_list_to_json(Problemas, ProblemasJSON),
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
@@ -47,31 +43,41 @@ disponibilizar_problemas(Request) :-
 
 inicio(Request) :-
         http_parameters(Request,
-                        [ problema(ProblemaURL, [])
+                        [ problem(ProblemaURL, [])
                         ]),
             
             term_string(Problema, ProblemaURL),
 
-            iniciar_resolucao_tema(Problema, PrimeiroPasso),
+            iniciar_resolucao_problema(Problema, Tipo, NumeroTema, Texto, Opcoes),
+
+            term_string(Tipo, TipoString),
+            term_string(Texto, TextoString),
+
+            prolog_atom_list_to_json(Opcoes,OpcoesJSON),
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"first_step": ~w}', [PrimeiroPasso]).
+            format('{"type": ~w, "topic": ~w, "text": ~w, "options": ~w}', [TipoString, NumeroTema, TextoString, OpcoesJSON]).
 
 proximo(Request) :-
         http_parameters(Request,
-                    [ numeroTema(NumeroTemaURL, []),
-                        resposta(RespostaURL, [])
+                    [ topic(NumeroTemaURL, []),
+                        answer(RespostaURL, [])
                     ]),
 
         term_string(NumeroTema, NumeroTemaURL),
         term_string(Resposta, RespostaURL),
 
-        inferir_sobre_tema(NumeroTema, Resposta, ProximoPasso),
+        inferir_sobre_tema(Resposta, Tipo, NumeroTema, Texto, Opcoes),
+
+        term_string(Tipo, TipoString),
+        term_string(Texto, TextoString),
+
+        prolog_atom_list_to_json(Opcoes,OpcoesJSON),
 
         % Send the response in JSON format
         format('Content-type: application/json~n~n'),
-        format('{"next_step": ~w}', [ProximoPasso]).
+        format('{"type": ~w, "text": ~w, "options": ~w}', [TipoString, TextoString, OpcoesJSON]).
 
 % Error handler
 handle_error(E) :-
@@ -97,6 +103,9 @@ handle_http_error(error(existence_error(url, URL), _Context)) :-
   format('Custom error message: Resource with the following URL does not exist: ~w', [URL]),
   nl,!.
 
-prolog_list_to_json(List, JSON) :-
+prolog_atom_list_to_json(List, JSON) :-
     maplist(term_string, List, StringList),
     atom_json_term(JSON, StringList, []).
+
+prolog_string_list_to_json(List, JSON) :-
+    atom_json_term(JSON, List, []).
