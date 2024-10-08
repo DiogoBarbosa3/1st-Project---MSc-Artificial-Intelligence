@@ -46,7 +46,7 @@
 }
 
 .find-problem-button:hover {
-    background-color: #18a4ad;
+    background-color: #03645d;
 }
 
 .intro-image img {
@@ -54,7 +54,7 @@
 }
 
 .subtitle {
-    padding-left: 5%;
+    padding-left: 3%;
     margin-top: 5%;
     font-size: 30px;
     color: #0a414a;
