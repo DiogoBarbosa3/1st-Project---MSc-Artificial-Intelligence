@@ -1,0 +1,53 @@
+.toggle-wrapper {
+    margin: 0 0 20px 0;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    width: 200px;
+    height: 50px;
+    background-color: #f0f0f0;
+    border-radius: 25px;
+    position: relative;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.toggle-button {
+    position: absolute;
+    width: 100px;
+    height: 40px;
+    border-radius: 20px;
+    background-color: #007bff;
+    transition: transform 0.3s ease;
+}
+
+.toggle-button.left {
+    transform: translateX(0);
+}
+
+.toggle-button.right {
+    transform: translateX(100%);
+}
+
+.toggle-option {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    z-index: 1;
+    color: #465b50;
+    transition: color 0.3s ease;
+}
+
+.toggle-option.active {
+    color: #fff;
+}
+
+.prolog .toggle-button {
+    background-color: #03645d;
+}
+
+.drools .toggle-button {
+    background-color: #03645d;
+}

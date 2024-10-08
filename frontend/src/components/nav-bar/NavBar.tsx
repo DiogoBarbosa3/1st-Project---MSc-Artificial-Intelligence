@@ -24,12 +24,6 @@ const NavBar: React.FC = () => {
         >
           PROBLEMS
         </NavLink>
-        <NavLink
-          to="/help"
-          className={({ isActive }) => isActive ? "nav-link active-link" : "nav-link"}
-        >
-          HELP
-        </NavLink>
       </div>
     </nav>
   );

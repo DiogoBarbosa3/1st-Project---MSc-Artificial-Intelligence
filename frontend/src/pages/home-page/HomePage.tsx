@@ -1,18 +1,29 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { useNavigate } from 'react-router-dom';
 import './HomePage.css';
 import supportImage from '../../assets/home_page_support_image.png';
-import searchIcon from '../../assets/logo.png';
-import solutionIcon from '../../assets/logo.png';
-import speedIcon from '../../assets/logo.png';
+import searchIcon from '../../assets/search-problems.png';
+import solutionIcon from '../../assets/find-problems.png';
+import speedIcon from '../../assets/speed.png';
 import FeatureCard from "../../components/feature-card/FeatureCard";
+import WordToggle from "../../components/word-toggle/WordToggle";
 
 
-const HomePage: React.FC = () => {
+interface HomePageProps {
+  onToggleChange: (value: string) => void; // Define the callback prop
+}
+
+const HomePage: React.FC<HomePageProps> = ({onToggleChange}) => {
+  const [title, setTitle] = useState("Support App - Prolog")
   const navigate = useNavigate();
 
   const handleFindProblemClick = () => {
     navigate('/problems'); // Redireciona para a página de problemas
+  };
+
+  const handleToggleChange = (newValue: string) => {
+    setTitle(`Support App - ${newValue}`)
+    onToggleChange(newValue);
   };
 
   return (
@@ -21,7 +32,8 @@ const HomePage: React.FC = () => {
       <section className="home-intro">
         <div className="intro-content">
           <div className="intro-content-text">
-            <h1>Support App</h1>
+            <WordToggle onToggleChange={handleToggleChange} />
+            <h1>{title}</h1>
             <p>Helping you helping them</p>
           </div>
           <button className="find-problem-button" onClick={handleFindProblemClick}>

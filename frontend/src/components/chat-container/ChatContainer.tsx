@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import Select from 'react-select';
 import './ChatContainer.css';
 import Question from "../question/Question";
 import Answer from "../answser/Answer";
@@ -10,66 +9,21 @@ interface Option {
   value: string;
 }
 
-interface MockDataItem {
-  question: string;
-  options: Option[];
-}
-
 interface ConversationStep {
   question: string;
   options: Option[];
   selectedOption: Option | null;
 }
 
-const mockData: MockDataItem[] = [
-  {
-    question: "Qual o teu problema?",
-    options: [
-      { label: "Impressora", value: "Impressora" },
-      { label: "Scanner", value: "Scanner" }
-    ]
-  },
-  {
-    question: "A luz da impressora está acessa?",
-    options: [
-      { label: "Sim", value: "yes" },
-      { label: "Não", value: "no" }
-    ]
-  },
-  {
-    question: "Desligue e ligue a impressora. O problema foi resolvido?",
-    options: [
-      { label: "Sim", value: "yes" },
-      { label: "Não", value: "no" }
-    ]
-  },
-  {
-    question: "Verifique que todos os cabos estão devidamente ligados atrás da impressora. O problema foi resolvido?",
-    options: [
-      { label: "Sim", value: "yes" },
-      { label: "Não", value: "no" }
-    ]
-  },
-  {
-    question: "Verifique que o Ipad está a carregar. O problema foi resolvido?",
-    options: [
-      { label: "Sim", value: "yes" },
-      { label: "Não", value: "no" }
-    ]
-  },
-  {
-    question: "Neste caso será necessário reconfigurar. O Primeiro passo é remover conexão da impressora. Para isso vai aos três traços no canto superior direito",
-    options: [
-      { label: "Feito", value: "feito" },
-    ]
-  }
-];
+interface ChatContainerProps {
+  Api: string
+}
 
-const ChatContainer: React.FC = () => {
+
+const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
   // Estado para armazenar as opções selecionadas
-  const [answer, setAnswer] = useState<(Option | null)[]>(Array(mockData.length).fill(null));
+  const [answer, setAnswer] = useState<(Option | null)[]>(Array(100).fill(null));
   const [conversationSteps, setConversationSteps] = useState<ConversationStep[]>([]);
-  const [option, setOption] = useState<Option | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
   // Fetch known problems when the component mounts
@@ -77,7 +31,7 @@ const ChatContainer: React.FC = () => {
     const fetchProblems = async () => {
       setLoading(true);
       try {
-        const knownProblemsData = await fetchKnownProblems();
+        const knownProblemsData = await fetchKnownProblems(Api);
         const problemOptions = knownProblemsData.Problems.map((problem: string) => ({
           label: problem,
           value: problem,
@@ -113,7 +67,7 @@ const ChatContainer: React.FC = () => {
     if (selectedOption) {
       if (index === 0) {
         // Fetch the first question based on the selected problem
-        const question = await fetchInitialQuestion(selectedOption.value);
+        const question = await fetchInitialQuestion(Api, selectedOption.value);
         console.log(question);
         const conversationStep = {
           question: question.text,
@@ -125,7 +79,7 @@ const ChatContainer: React.FC = () => {
         setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
       } else {
         const resposta = `resposta(${conversationSteps[index].question}, ${selectedOption.value})`;
-        const question = await fetchNextQuestion("1", resposta);
+        const question = await fetchNextQuestion(Api, "1", resposta);
 
         const conversationStep = {
           question: question.text,
