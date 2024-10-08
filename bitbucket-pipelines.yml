@@ -1,0 +1,29 @@
+image: node:18.18
+
+pipelines:
+  custom:
+      deploy-to-vm:
+        - step:
+            name: Deploy Frontend
+            deployment: production
+            script:
+              - cd frontend
+              - unset CI
+              - export REACT_APP_PROLOG_API=$API_PROLOG_HOST
+              - export REACT_APP_DROOLS_API=$API_DROOLS_HOST
+              - yarn install
+              - yarn build
+              - pipe: atlassian/ssh-run:0.7.0
+                variables:
+                  SSH_USER: 'root'
+                  SERVER: $HOST_ADDRESS
+                  PORT: $HOST_PORT
+                  COMMAND: "if [ -d rai-support-fe/ ]; then rm -rf rai-support-fe/*; fi"
+              - pipe: atlassian/rsync-deploy:0.11.0
+                variables:
+                  USER: 'root'
+                  SERVER: $HOST_ADDRESS
+                  REMOTE_PATH: 'rai-support-fe/'
+                  LOCAL_PATH: 'build/*'
+                  SSH_PORT: $HOST_PORT
+                  
