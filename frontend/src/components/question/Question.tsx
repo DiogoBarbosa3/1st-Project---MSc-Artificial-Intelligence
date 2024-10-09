@@ -1,5 +1,4 @@
 import React from "react";
-import {queries} from "@testing-library/react";
 import Select from "react-select";
 import './Question.css'
 
@@ -17,17 +16,17 @@ interface QuestionProps {
 
 const Question: React.FC<QuestionProps> = ({ question, options, value, onChange }) => {
   return (
-    <div>
-      <p className="question">{question}</p>
-      {/* Render the Select dropdown only if no option is selected */}
-      {!value ? (
-        <Select
-          value={value}
-          onChange={onChange}
-          options={options}
-        />
-      ) : null}
-    </div>
+      <div>
+        <p className="question">{question}</p>
+        {/* Render the Select dropdown only if options are available */}
+        {options && options.length > 0 ? (
+            <Select
+                value={value}
+                onChange={onChange}
+                options={options}
+            />
+        ) : null}
+      </div>
   );
 };
 

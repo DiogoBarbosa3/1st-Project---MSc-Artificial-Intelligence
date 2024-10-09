@@ -8,7 +8,7 @@
     border: 1px solid #ccc;
     border-radius: 8px;
     background-color: #f9f9f9;
-    width: 50%;                       /* Adjust width as needed */
+    width: 70%;                       /* Adjust width as needed */
     margin: 20px auto;                /* Centers the container */
     position: relative;
 }
@@ -27,4 +27,31 @@
 
 .conversation-item {
     margin-bottom: 20px;
+}
+
+.container-conclusion-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.conclusion-button {
+    background-color: #0f606b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.conclusion-button:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+.conclusion-button:hover {
+    background-color: #0c8d9e;
 }

@@ -1,11 +1,11 @@
 import {appConfig} from "./ConfigService";
 import {TextDTO} from "../dtos/TextDTO";
-import {KnownProblemsDTO} from "../dtos/KnownProblemsDTO";
+import {InitialQuestionDTO} from "../dtos/InitialQuestionDTO";
 
 // Requests known problems
-export const fetchKnownProblems = async (api: string) :Promise<KnownProblemsDTO> => {
+export const fetchInitialQuestion = async (api: string) :Promise<InitialQuestionDTO> => {
   const baseURL = getBaseURL(api);
-  const response = await fetch(`${baseURL}/api/v1/RAIP/KnownProblems`);
+  const response = await fetch(`${baseURL}/api/v1/RAIP/Start`);
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -16,22 +16,10 @@ export const fetchKnownProblems = async (api: string) :Promise<KnownProblemsDTO>
 };
 
 // Requests the first question
-export const fetchInitialQuestion = async (api: string, problem: string) : Promise<TextDTO> => {
+export const fetchNextQuestion = async (api: string, question: string, option: string) : Promise<TextDTO> => {
   const baseURL = getBaseURL(api);
-  const response = await fetch(`${baseURL}/api/v1/RAIP/Start?problem=${problem}`);
-
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-
-  // Wait for the JSON to be fully parsed
-  return await response.json();
-};
-
-// Requests the next question
-export const fetchNextQuestion = async (api: string, topic: string, answer: string) : Promise<TextDTO> => {
-  const baseURL = getBaseURL(api);
-  const response = await fetch(`${baseURL}/api/v1/RAIP/Next?topic=${topic}&answer=${answer}`);
+  const answer = `resposta("${question}","${option}")`
+  const response = await fetch(`${baseURL}/api/v1/RAIP/DiagnoseAndSolve?answer=${answer}`);
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
