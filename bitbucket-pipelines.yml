@@ -26,4 +26,27 @@ pipelines:
                   REMOTE_PATH: 'rai-support-fe/'
                   LOCAL_PATH: 'build/*'
                   SSH_PORT: $HOST_PORT
-                  
+
+      deploy-prolog-to-vm:
+        - variables:
+          - name: HOST_ADDRESS
+          - name: PORT
+
+        - step:
+            name: Build Docker Image
+            script:
+              - cd prolog
+              - docker build -t prolog-app .
+
+        - step:
+            name: Deploy to VM
+            deployment: production
+            script:
+              - pipe: atlassian/ssh-run:0.7.0
+                variables:
+                  SSH_USER: ${SSH_USER} 
+                  SERVER: ${HOST_ADDRESS}
+                  PORT: ${PORT}
+                  COMMAND: |
+                    docker stop prolog-app || true && docker rm prolog-app || true
+                    docker run -d -p 2226:2226 --name prolog-app prolog-app
