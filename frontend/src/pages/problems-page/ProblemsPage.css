@@ -1,22 +1,17 @@
-/* ProblemsPage.css */
-
-.problems-header {
-    background-color: #f1f1f1;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
-}
-
-.problems-header h1 {
-    margin: 0;
-    font-size: 24px;
-    color: #333;
+.problems-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; /* Ensure there is even space around the items */
+    align-items: flex-start;
+    height: 80vh;
 }
 
 .problems-content {
-    height: 80vh;                  /* Define a altura fixa ou máxima para o conteúdo */
-    overflow: hidden;              /* Evita que o overflow do conteúdo cause scrolls */
+    flex-grow: 1; /* Allow the items to grow and fill available space */
+    max-width: 80%; /* Ensure the content doesn’t grow too large */
+    height: 80vh;
 }
+
 
 .ocupy-space {
     height: 2%;
