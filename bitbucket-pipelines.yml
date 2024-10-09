@@ -2,13 +2,7 @@ pipelines:
   custom:
     deploy-prolog-to-vm:
       - step:
-          name: Build Docker Image
-          image: docker:20.10.8
-          script:
-            - cd prolog
-            - docker build -t prolog-app .
-      - step:
-          name: Deploy to VM
+          name: Deploy Prolog Code to VM
           deployment: production
           script:
             - pipe: atlassian/ssh-run:0.7.0
@@ -17,6 +11,10 @@ pipelines:
                 SERVER: $HOST_ADDRESS_PROLOG
                 PORT: $PORT_PROLOG
                 COMMAND: |
+                  cd /prolog
+                  
+                  docker build -t prolog-app .
+
                   docker stop prolog-app || true && docker rm prolog-app || true
 
                   docker run -d -p 2226:2226 --name prolog-app prolog-app
