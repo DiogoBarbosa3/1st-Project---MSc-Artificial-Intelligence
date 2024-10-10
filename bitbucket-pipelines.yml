@@ -6,7 +6,7 @@ pipelines:
           image: docker:20.10.24
           script:
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
-            - docker build -t $DOCKER_USERNAME/prolog-app:latest .
+            - docker build -t $DOCKER_USERNAME/prolog-app:latest -f prolog/Dockerfile prolog/
             - docker push $DOCKER_USERNAME/prolog-app:latest
       - step:
           name: Deploy Prolog Code to VM
