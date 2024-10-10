@@ -4,8 +4,6 @@ pipelines:
       - step:
           name: Build and Push Prolog Docker Image
           image: docker:20.10.24
-          caches:
-            - docker
           script:
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/prolog-app:latest .
