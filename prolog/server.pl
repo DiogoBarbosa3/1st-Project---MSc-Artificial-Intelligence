@@ -39,6 +39,9 @@ inicio(Request) :-
             term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
+            % Deal with CORS
+            format('Access-Control-Allow-Origin: *~n'),
+
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
             format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON]).
@@ -55,6 +58,9 @@ diagnosticar_resolver(Request) :-
             term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
+
+            % Deal with CORS
+            format('Access-Control-Allow-Origin: *~n'),
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
