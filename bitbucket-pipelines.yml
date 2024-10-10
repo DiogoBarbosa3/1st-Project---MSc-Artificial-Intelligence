@@ -7,7 +7,6 @@ pipelines:
           services:
             - docker
           script:
-          # Obtain password trough stdin is more secure 
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/prolog-app:latest -f prolog/Dockerfile prolog/
             - docker push $DOCKER_USERNAME/prolog-app:latest
@@ -25,7 +24,7 @@ pipelines:
 
                   docker pull $DOCKER_USERNAME/prolog-app:latest
 
-                  docker run -d -p 2226:2226 --name prolog-app $DOCKER_USERNAME/prolog-app:latest
+                  docker run -d -p 2226:2226 --name prolog-app --privileged $DOCKER_USERNAME/prolog-app:latest
 
     deploy-to-vm:
       - step:

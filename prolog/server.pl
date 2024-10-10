@@ -1,5 +1,8 @@
-% Load the main.pl file
+% Load
 :- ['inference_engine.pl'].
+:- ['scanner.pl'].
+:- ['knowledge_base.pl'].
+:- ['utils.pl'].
 
 % Libraries
 :- use_module(library(http/thread_httpd)).
