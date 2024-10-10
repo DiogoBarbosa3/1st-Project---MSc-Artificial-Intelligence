@@ -1,8 +1,8 @@
 % Load
-:- ['inference_engine.pl'].
-:- ['scanner.pl'].
-:- ['knowledge_base.pl'].
-:- ['utils.pl'].
+:- [inference_engine].
+:- [scanner].
+:- [knowledge_base].
+:- [utils].
 
 % Libraries
 :- use_module(library(http/thread_httpd)).
