@@ -19,9 +19,8 @@ interface ChatContainerProps {
   Api: string
 }
 
-
-const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
-  // Estado para armazenar as opções selecionadas
+const ChatContainer: React.FC<ChatContainerProps> = ({ Api }) => {
+  const [disabled, setDisabled] = useState<boolean[]>(Array(100).fill(true));
   const [answer, setAnswer] = useState<(Option | null)[]>(Array(100).fill(null));
   const [conversationSteps, setConversationSteps] = useState<ConversationStep[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -42,34 +41,26 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
         selectedOption: null,
       };
       setConversationSteps([conversationStep]);
-
     } catch (error) {
-      console.error('Error fetching known problems:', error);
+      console.error("Error fetching known problems:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  // Fetch known problems when the component mounts
   useEffect(() => {
     fetchProblems();
   }, []);
 
-
-  // Handle option selection and question updates
   const handleSelectChange = async (index: number, selectedOption: Option | null) => {
-    console.log(conversationSteps);
-    // Set answer
     const updatedOptions = [...answer];
-    updatedOptions[index] = selectedOption; // Update the selected option
+    updatedOptions[index] = selectedOption;
     setAnswer(updatedOptions);
 
-    // Fetch the next question only if an option is selected
     if (selectedOption) {
       const question = await fetchNextQuestion(Api, conversationSteps[index].question, selectedOption.value);
 
-      // Check the question type
-      setIsConclusion(question.type === "solucao");
+      setIsConclusion(question.type === "conclusao");
 
       const conversationStep = {
         question: question.text,
@@ -78,6 +69,11 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
       };
 
       setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
+
+      // Disable previous combo box
+      const disables = [...disabled]
+      disables[index] = false
+      setDisabled(disables)
     }
   };
 
@@ -85,40 +81,41 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     setIsConclusion(false);
     setConversationSteps([]);
     setAnswer(Array(100).fill(null));
+    setDisabled(Array(100).fill(true));
     await fetchProblems();
-  }
+  };
 
   return (
-    <div className="chat-container">
-      <div className="content">
-        {conversationSteps.map((conversationStep, index) => (
-          // It only renders the question if the previous option is selected
-            <div key={index}>
-              <Question
-                question={conversationStep.question}
-                options={conversationStep.options}
-                value={answer[index]} // Current question
-                onChange={(selectedOption) => handleSelectChange(index, selectedOption)} // Updates
-              />
+      <div className="chat-container">
+        <div className="content">
+          {conversationSteps.map((conversationStep, index) => (
+              <div key={index}>
+                <Question
+                    question={conversationStep.question}
+                    options={conversationStep.options}
+                    value={answer[index]}
+                    onChange={(selectedOption) => handleSelectChange(index, selectedOption)}
+                    disabled={disabled[index]} // Disable if previous option is not selected
+                />
 
-              {/* Handler Answer */}
-              {answer[index] && (
-                <div className="user-answer">
-                  <Answer answer={answer[index]!.label} />
-                </div>
-              )}
+                {answer[index] && (
+                    <div className="user-answer">
+                      <Answer answer={answer[index]!.label} />
+                    </div>
+                )}
+              </div>
+          ))}
+        </div>
+
+        {isConclusion && (
+            <div className="container-conclusion-button">
+              <button className="conclusion-button" onClick={handleConclusion}>Finish</button>
             </div>
-        ))}
+        )}
       </div>
-
-      {isConclusion && (
-          <div className="container-conclusion-button">
-            <button className="conclusion-button" onClick={handleConclusion}>Finish</button>
-          </div>
-      )}
-    </div>
   );
 };
+
 
 
 export default ChatContainer;
