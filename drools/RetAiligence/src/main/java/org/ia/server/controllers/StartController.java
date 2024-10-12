@@ -1,20 +1,21 @@
-package org.ia.Server;
+package org.ia.server.controllers;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
+import org.ia.server.ServerUtils;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.ia.Server.ServerUtils.GET_METHOD;
-import static org.ia.Server.ServerUtils.POST_METHOD;
+import static org.ia.server.ServerUtils.GET_METHOD;
 
-public class StartHandler implements HttpHandler {
+public class StartController implements HttpHandler {
 
     private final List<String> listOfQuestions;
     private StringBuilder json;
 
-    public StartHandler() {
+    public StartController() {
         this.listOfQuestions = new ArrayList<String>();
         this.json = new StringBuilder();
     }
@@ -25,16 +26,10 @@ public class StartHandler implements HttpHandler {
         String requestMethod = exchange.getRequestMethod();
 
         // Switch the request method
-        switch (requestMethod) {
-            case GET_METHOD:
-                handleGet(exchange);
-                break;
-            case POST_METHOD:
-                handlePost(exchange);
-                break;
-            default:
-                ServerUtils.sendHttpResponse(exchange, 405, "Method Not Allowed");
-                break;
+        if (requestMethod.equals(GET_METHOD)) {
+            handleGet(exchange);
+        } else {
+            ServerUtils.sendHttpResponse(exchange, 405, "Method Not Allowed");
         }
     }
 
@@ -58,10 +53,5 @@ public class StartHandler implements HttpHandler {
 
         // Send the response
         ServerUtils.sendHttpResponse(exchange, 200, json.toString());
-    }
-
-    private void handlePost(HttpExchange exchange) throws IOException {
-        // Send the response
-        ServerUtils.sendHttpResponse(exchange, 200, "POST request received");
     }
 }

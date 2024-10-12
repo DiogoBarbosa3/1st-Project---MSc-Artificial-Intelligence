@@ -1,4 +1,4 @@
-package org.ia.Server;
+package org.ia.server;
 
 import com.sun.net.httpserver.HttpExchange;
 

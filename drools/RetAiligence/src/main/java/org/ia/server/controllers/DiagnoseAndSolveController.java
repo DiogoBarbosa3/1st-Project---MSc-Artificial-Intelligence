@@ -1,4 +1,4 @@
-package org.ia.Server;
+package org.ia.server.controllers;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 
-public class DiagnoseAndSolveHandler implements HttpHandler {
+public class DiagnoseAndSolveController implements HttpHandler {
 
     public static KieSession ks;
     public static TrackingAgendaEventListener agendaEventListener;
@@ -68,9 +68,9 @@ public class DiagnoseAndSolveHandler implements HttpHandler {
 
             kSession.insert(question);
 
-            DiagnoseAndSolveHandler.ks = kSession;
-            DiagnoseAndSolveHandler.agendaEventListener = new TrackingAgendaEventListener();
-            DiagnoseAndSolveHandler.agendaEventListener.addLhs(question);
+            DiagnoseAndSolveController.ks = kSession;
+            DiagnoseAndSolveController.agendaEventListener = new TrackingAgendaEventListener();
+            DiagnoseAndSolveController.agendaEventListener.addLhs(question);
 
             kSession.addEventListener((AgendaEventListener) agendaEventListener);
 
