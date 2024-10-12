@@ -2,18 +2,11 @@ package org.ia.model;
 
 public class Question {
 
-    // static vars
-    public static final boolean PRODUTOS_CAMPANHAS_DESC_ASSOCIADO_BO_POS = false ;
-    public static final boolean CAMPANHAS_DESC_PRAZO_VALIDADE = false ;
-    public static final boolean CAMPANHA_PRIVADA = false ;
-    public static final boolean PASSWORD_IS_PWD= false ;
-    public static final boolean NUM_PROD_ASSOCIADO_CAMPANHA_IGUAL_DB_CLIENTE = false ;
-
     // non static vars
     private String evidence;
-    private boolean value;
+    private String value;
 
-    public Question(String evidence, boolean value) {
+    public Question(String evidence, String value) {
         this.evidence = evidence;
         this.value = value;
     }
@@ -26,11 +19,11 @@ public class Question {
         this.evidence = evidence;
     }
 
-    public boolean isValue() {
+    public String isValue() {
         return value;
     }
 
-    public void setValue(boolean value) {
+    public void setValue(String value) {
         this.value = value;
     }
 
