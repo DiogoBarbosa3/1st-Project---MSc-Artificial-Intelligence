@@ -16,13 +16,13 @@ const NavBar: React.FC = () => {
           to="/"
           className={({ isActive }) => isActive ? "nav-link active-link" : "nav-link"}
         >
-          HOME
+          INÍCIO
         </NavLink>
         <NavLink
           to="/problems"
           className={({ isActive }) => isActive ? "nav-link active-link" : "nav-link"}
         >
-          PROBLEMS
+          PROBLEMAS
         </NavLink>
       </div>
     </nav>

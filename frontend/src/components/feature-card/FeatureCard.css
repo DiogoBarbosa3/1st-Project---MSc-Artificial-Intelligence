@@ -1,14 +1,13 @@
-/* components/FeatureCard.css */
-
 /* Layout do card com shadow e alinhamento horizontal */
 .feature-card {
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Align icon and text at the top */
     background-color: white;
     padding: 20px;
     border-radius: 8px;
-    flex-grow: 1; /* Faz com que o card ocupe o mesmo espaço que os outros */
+    flex-grow: 1; /* Makes the card take the same space as others */
     margin-right: 20px;
+    gap: 20px; /* Adds space between the icon and text */
 }
 
 /* Icon dentro da white box com shadow */
@@ -20,6 +19,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0; /* Prevents icon box from shrinking */
 }
 
 .feature-icon {
@@ -27,15 +27,21 @@
 }
 
 /* Título e descrição à direita do ícone */
+.feature-text {
+    text-align: left; /* Ensure text is left-aligned */
+    flex-grow: 1; /* Allow the text section to grow and take remaining space */
+    margin-top: 5px; /* Add top margin to lower the text */
+}
+
 .feature-text h3 {
-    padding-left: 20px;
+    padding-left: 0; /* Removed as gap in feature-card now handles spacing */
     font-size: 18px;
     color: #0a414a;
-    margin: 0;
+    margin: 0 0 10px 0; /* Add margin only at the bottom for spacing */
 }
 
 .feature-text p {
     font-size: 14px;
     color: #6c757d;
-    margin-top: 5px;
+    margin: 0; /* Remove top margin to make spacing consistent */
 }

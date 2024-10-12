@@ -38,10 +38,10 @@ const HomePage: React.FC<HomePageProps> = ({onToggleChange}) => {
                     <div className="intro-content-text">
                         <WordToggle onToggleChange={handleToggleChange}/>
                         <h1>{title}</h1>
-                        <p>Helping you helping them</p>
+                        <p>Mais ação, menos pressão, soluções na tua mão!</p>
                     </div>
                     <button className="find-problem-button" onClick={handleFindProblemClick}>
-                        Find Problem
+                        Solucionar problema
                     </button>
                 </div>
                 <div className="intro-image">
@@ -50,23 +50,23 @@ const HomePage: React.FC<HomePageProps> = ({onToggleChange}) => {
             </section>
 
             {/* Seção Features */}
-            <h2 className="subtitle">Features</h2>
+            <h2 className="subtitle">Vantagens</h2>
             <section className="home-features">
                 <div className="features-grid">
                     <FeatureCard
                         icon={searchIcon}
-                        title="Search Problems"
-                        description="Search Problems"
+                        title="Encontra o problema"
+                        description="Localiza facilmente o que procuras numa lista de opções"
                     />
                     <FeatureCard
                         icon={solutionIcon}
-                        title="Find Solutions"
-                        description="Find Solutions"
+                        title="Soluciona o problema"
+                        description="Encontra a solução certa com um simples passo a passo"
                     />
                     <FeatureCard
                         icon={speedIcon}
-                        title="Increase Speed"
-                        description="Increase Speed"
+                        title="Reduz tempo de resposta"
+                        description="Acelera a resolução e reduz o tempo de espera"
                     />
                 </div>
             </section>
