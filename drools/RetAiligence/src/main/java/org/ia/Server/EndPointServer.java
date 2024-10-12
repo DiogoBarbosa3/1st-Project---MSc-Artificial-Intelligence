@@ -7,22 +7,21 @@ import java.net.InetSocketAddress;
 
 public class EndPointServer {
 
-    public void start() throws IOException {
+    public void start(){
 
         try {
-
+            // Create the server
             HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 8080), 0);
-
-            server.createContext("/api/v1/RAIP/Start", new Start());
-
-            server.createContext("/api/v1/RAIP/DiagnoseAndSolve", new DiagnoseAndSolve());
-
             server.setExecutor(null);
-            server.start();
 
+            // Create the EndPoints
+            server.createContext("/api/v1/RAIP/Start", new StartHandler());
+            server.createContext("/api/v1/RAIP/DiagnoseAndSolve", new DiagnoseAndSolveHandler());
+
+            // Start the server
+            server.start();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
 }

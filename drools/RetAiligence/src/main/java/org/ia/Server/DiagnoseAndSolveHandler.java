@@ -2,7 +2,6 @@ package org.ia.Server;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
-import org.ia.Main;
 import org.ia.TrackingAgendaEventListener;
 import org.ia.model.NextQuestion;
 import org.ia.model.Question;
@@ -23,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 
-public class DiagnoseAndSolve implements HttpHandler {
+public class DiagnoseAndSolveHandler implements HttpHandler {
 
     public static KieSession ks;
     public static TrackingAgendaEventListener agendaEventListener;
@@ -69,9 +68,9 @@ public class DiagnoseAndSolve implements HttpHandler {
 
             kSession.insert(question);
 
-            DiagnoseAndSolve.ks = kSession;
-            DiagnoseAndSolve.agendaEventListener = new TrackingAgendaEventListener();
-            DiagnoseAndSolve.agendaEventListener.addLhs(question);
+            DiagnoseAndSolveHandler.ks = kSession;
+            DiagnoseAndSolveHandler.agendaEventListener = new TrackingAgendaEventListener();
+            DiagnoseAndSolveHandler.agendaEventListener.addLhs(question);
 
             kSession.addEventListener((AgendaEventListener) agendaEventListener);
 
