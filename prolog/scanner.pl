@@ -1,5 +1,5 @@
 regra s0
-    se [resposta("Qual e o problema?","Scanner esta avariado")]
+    se [resposta("Qual e o problema?","Scanner não funciona")]
     entao [cria_facto(pergunta("Impressora foi reiniciada?", 2))].
 
 regra s1

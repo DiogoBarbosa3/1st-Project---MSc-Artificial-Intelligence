@@ -1,0 +1,21 @@
+package org.ia;
+import org.ia.model.Question
+import org.ia.model.StartCommand
+import org.ia.model.Response
+import java.util.Arrays
+import java.util.List
+
+rule "A0 - Generate First Question"
+when
+    $start : StartCommand()
+then
+    // Create the options list
+    List<String> options = Arrays.asList("Impressora não funciona", "Scanner não funciona");
+    // Create and insert the first question
+    Question question = new Question("Qual é o problema?", options);
+    insert(question);
+end
+
+
+
+

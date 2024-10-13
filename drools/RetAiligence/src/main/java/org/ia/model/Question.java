@@ -1,37 +1,35 @@
 package org.ia.model;
 
+import java.util.List;
+
 public class Question {
+    // The question text
+    private final String text;
+    // The options for the question
+    private final List<String> options;
+    // The timestamp for the question
+    private final long timestamp;
 
-    // non static vars
-    private String evidence;
-    private String value;
-
-    public Question(String evidence, String value) {
-        this.evidence = evidence;
-        this.value = value;
+    public Question(String text, List<String> options) {
+        this.text = text;
+        this.options = options;
+        this.timestamp = System.currentTimeMillis();
     }
 
-    public String getEvidence() {
-        return evidence;
+    // Getters
+    public String getText() {
+        return text;
     }
 
-    public void setEvidence(String evidence) {
-        this.evidence = evidence;
+    public List<String> getOptions() {
+        return options;
     }
 
-    public String isValue() {
-        return value;
+    public long getTimestamp() {
+        return timestamp;
     }
 
-    public void setValue(String value) {
-        this.value = value;
-    }
-
-    @Override
     public String toString() {
-        return "Question{" +
-                "evidence='" + evidence + '\'' +
-                ", value=" + value +
-                '}';
+        return "Text: " + text + " Options: " + options;
     }
 }

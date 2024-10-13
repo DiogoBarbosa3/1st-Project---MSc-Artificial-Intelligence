@@ -2,176 +2,102 @@ package org.ia.server.controllers;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
-import org.ia.TrackingAgendaEventListener;
-import org.ia.model.NextQuestion;
+
+import org.ia.model.Conclusion;
 import org.ia.model.Question;
-import org.ia.model.Solution;
-import org.kie.api.KieServices;
-import org.kie.api.event.rule.AgendaEventListener;
-import org.kie.api.runtime.KieContainer;
-import org.kie.api.runtime.KieSession;
-import org.kie.api.runtime.rule.LiveQuery;
-import org.kie.api.runtime.rule.Row;
-import org.kie.api.runtime.rule.ViewChangedEventListener;
+import org.ia.model.Response;
+import org.ia.server.DroolsSingleton;
+import org.ia.server.DroolsUtils;
+import org.ia.server.ServerUtils;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
-import java.io.OutputStream;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
 
 
 public class DiagnoseAndSolveController implements HttpHandler {
 
-    public static KieSession ks;
-    public static TrackingAgendaEventListener agendaEventListener;
-
-    private OutputStream os;
-
-    private NextQuestion nextQuestion;
-
-    // Convert link to important data
-    private Map<String, String> queryToMap(String query) {
-        Map<String, String> result = new HashMap<>();
-        if (query != null) {
-            for (String param : query.split("&")) {
-                String[] entry = param.split("=");
-                if (entry.length > 1) {
-                    result.put(entry[0], entry[1]);
-                } else {
-                    result.put(entry[0], "");
-                }
-            }
-        }
-        return result;
-    }
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(DiagnoseAndSolveController.class);
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
-
-        if ("POST".equals(exchange.getRequestMethod())) {
-
-            String requestUri = exchange.getRequestURI().getQuery();
-            Map<String, String> queryParams = queryToMap(requestUri);
-
-            // extract values of question and awnser
-            Set<String> quest =  queryParams.keySet();
-            Collection<String> awnser = queryParams.values();
-
-            Question question = new Question(quest.toString(), awnser.toString());
-
-            KieServices ks = KieServices.Factory.get();
-            KieContainer kContainer = ks.getKieClasspathContainer();
-            final KieSession kSession = kContainer.newKieSession("ksession-rules");
-
-            kSession.insert(question);
-
-            DiagnoseAndSolveController.ks = kSession;
-            DiagnoseAndSolveController.agendaEventListener = new TrackingAgendaEventListener();
-            DiagnoseAndSolveController.agendaEventListener.addLhs(question);
-
-            kSession.addEventListener((AgendaEventListener) agendaEventListener);
-
-            // Case Find Solution
-            ViewChangedEventListener solutionListener = new ViewChangedEventListener() {
-                @Override
-                public void rowInserted(Row row) {
-                    Solution solution = (Solution) row.get("$solution");
-
-                    StringBuilder json = new StringBuilder();
-
-                    //Build json to send
-                    json.append("{");
-                    json.append("\"type\": \"").append("solucao").append("\",");
-                    json.append("\"text\": \"").append(solution.getDescription()).append("\",");
-                    json.append("\"options\": ");
-                    json.append("[]");
-                    json.append("}");
-
-                    try {
-                        exchange.sendResponseHeaders(200, json.toString().getBytes().length);
-                        os = exchange.getResponseBody();
-                        os.write(json.toString().getBytes());
-                        os.close();
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    }
-
-
-                    kSession.halt();
-                }
-
-                @Override
-                public void rowDeleted(Row row) {
-
-                }
-
-                @Override
-                public void rowUpdated(Row row) {
-
-                }
-            };
-
-            // Case Find next question
-            ViewChangedEventListener nextQuestionListener = new ViewChangedEventListener() {
-                @Override
-                public void rowInserted(Row row) {
-                    nextQuestion = (NextQuestion) row.get("$nextQuestion");
-                    StringBuilder json = new StringBuilder();
-
-                    //Build json to send
-                    json.append("{");
-                    json.append("\"type\": \"").append("pergunta").append("\",");
-                    json.append("\"text\": \"").append(nextQuestion.getQuest()).append("\",");
-                    json.append("\"options\": ");
-                    json.append("[");
-
-                    for (int i=0; i < nextQuestion.getOptions().size(); i++) {
-
-                        if (i == nextQuestion.getOptions().size() - 1) {
-                            json.append("\"").append(nextQuestion.getOptions().get(i)).append("\"");
-                        }
-                        json.append("\"").append(nextQuestion.getOptions().get(i)).append("\"").append("\",");
-                    }
-                    json.append("]");
-                    json.append("}");
-
-                    //Send next question into body
-                    try {
-                        exchange.sendResponseHeaders(200, json.toString().getBytes().length);
-                        os = exchange.getResponseBody();
-                        os.write(json.toString().getBytes());
-                        os.close();
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    }
-
-                    kSession.halt();
-
-                }
-
-                @Override
-                public void rowDeleted(Row row) {
-
-                }
-
-                @Override
-                public void rowUpdated(Row row) {
-
-                }
-            };
-
-            LiveQuery query = kSession.openLiveQuery("Solutions",null, solutionListener);
-            LiveQuery nextQuestionQuery = kSession.openLiveQuery("NextQuestion",null, nextQuestionListener);
-
-            // shot all rules
-            kSession.fireAllRules();
-
-            query.close();
-            nextQuestionQuery.close();
-
+        try {
+            handleRequest(exchange);
+        } catch (Exception e) {
+            LOGGER.error("Internal Server Error", e);
+            ServerUtils.sendHttpResponse(exchange, 500, "Internal Server Error");
         }
+    }
+
+    private void handleRequest(HttpExchange exchange) throws IOException {
+        // Get the request method
+        String requestMethod = exchange.getRequestMethod();
+
+        // Switch the request method
+        if (requestMethod.equals(ServerUtils.POST_METHOD)) {
+            // Check if there is any Kie session running
+            if (DroolsSingleton.getInstance().getKieSession() == null) {
+                LOGGER.error("Internal Server Error - No KieSession Found");
+                ServerUtils.sendHttpResponse(exchange, 500, "No KieSession Found");
+                return;
+            }
+
+            try {
+                handlePost(exchange);
+            } catch (Exception e) {
+                LOGGER.error("Internal Server Error", e);
+                ServerUtils.sendHttpResponse(exchange, 500, "Internal Server Error - IOException");
+            }
+        } else {
+            LOGGER.warn("Method Not Allowed - Method: {}", requestMethod);
+            ServerUtils.sendHttpResponse(exchange, 405, "Method Not Allowed");
+        }
+    }
+
+    private void handlePost(HttpExchange exchange) throws IOException {
+        // Get the user's response and handle errors if no response is found
+        Response response = getUserResponse(exchange);
+        if (response == null) {
+            return;
+        }
+
+        // Handle the user's response
+        handleUserResponse(response, exchange);
+    }
+
+    // Retrieves the user's response from the HTTP exchange
+    private Response getUserResponse(HttpExchange exchange) throws IOException {
+        try {
+            Response response = ServerUtils.getResponse(exchange);
+            LOGGER.info("Response received: {}", response);
+            return response;
+        } catch (IllegalArgumentException e) {
+            LOGGER.error("Bad Request", e);
+            ServerUtils.sendHttpResponse(exchange, 400, "A Response is required");
+            return null;
+        }
+    }
+
+    // Adds the user's response to the Drools working memory
+    private void handleUserResponse(Response response, HttpExchange exchange) throws IOException {
+        Object questionOrConclusion = DroolsUtils.handleResponseInput(response);
+        // Check if a question or conclusion was returned
+        if (questionOrConclusion == null) {
+            LOGGER.error("Internal Server Error - No Question or Conclusion Found");
+            ServerUtils.sendHttpResponse(exchange, 500, "No Question or Conclusion Found");
+        }
+
+        // Check if the returned object is a conclusion
+        if (questionOrConclusion instanceof Conclusion) {
+            String conclusionJson = ServerUtils.createJsonResponse(questionOrConclusion);
+            ServerUtils.sendHttpResponse(exchange, 200, conclusionJson);
+            LOGGER.info("Conclusion sent: {}", conclusionJson);
+            return;
+        }
+
+        // Send the next question
+        ServerUtils.sendHttpResponse(exchange, 200, ServerUtils.createJsonResponse(questionOrConclusion));
+        LOGGER.info("Question sent: {}", questionOrConclusion);
     }
 }

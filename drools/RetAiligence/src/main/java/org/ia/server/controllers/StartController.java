@@ -2,26 +2,34 @@ package org.ia.server.controllers;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
+import org.ia.model.Question;
+
+import org.ia.server.DroolsSingleton;
+import org.ia.server.DroolsUtils;
 import org.ia.server.ServerUtils;
+import org.kie.api.runtime.KieSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.ia.server.ServerUtils.GET_METHOD;
 
 public class StartController implements HttpHandler {
 
-    private final List<String> listOfQuestions;
-    private StringBuilder json;
-
-    public StartController() {
-        this.listOfQuestions = new ArrayList<String>();
-        this.json = new StringBuilder();
-    }
+    private static final Logger LOGGER = LoggerFactory.getLogger(StartController.class);
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
+        try {
+            handleRequest(exchange);
+        } catch (Exception e) {
+            LOGGER.error("Internal Server Error", e);
+            ServerUtils.sendHttpResponse(exchange, 500, "Internal Server Error");
+        }
+    }
+
+    private void handleRequest(HttpExchange exchange) throws IOException {
         // Get the request method
         String requestMethod = exchange.getRequestMethod();
 
@@ -29,29 +37,27 @@ public class StartController implements HttpHandler {
         if (requestMethod.equals(GET_METHOD)) {
             handleGet(exchange);
         } else {
+            LOGGER.warn("Method Not Allowed - Method: {}", requestMethod);
             ServerUtils.sendHttpResponse(exchange, 405, "Method Not Allowed");
         }
     }
 
     private void handleGet(HttpExchange exchange) throws IOException {
-        listOfQuestions.add("Problema com a impressora ?");
-        listOfQuestions.add("Preço da loja diferente do que o sistema ?");
-        listOfQuestions.add("Problema com o scanner?");
+        // Create a new Kie Session
+        KieSession session = DroolsSingleton.getInstance().createKeySession();
+        LOGGER.info("Session created: {}", session.getIdentifier());
 
-        json.append("{ ");
-        json.append("\"text\" : \"Qual é o problema?\", ");
-        json.append("\"options\" : [");
+        // Trigger the start
+        DroolsUtils.triggerStart();
 
-        for (int i = 0; i < listOfQuestions.size(); i++) {
-            json.append("\"").append(listOfQuestions.get(i)).append("\"");
+        // Get the latest question
+        Question question = DroolsUtils.getLatestQuestion();
 
-            if (i < listOfQuestions.size() - 1) {
-                json.append(", ");
-            }
-        }
-        json.append("] }");
+        // Question to json
+        String questionJson = ServerUtils.createJsonResponse(question);
 
         // Send the response
-        ServerUtils.sendHttpResponse(exchange, 200, json.toString());
+        ServerUtils.sendHttpResponse(exchange, 200, questionJson);
+        LOGGER.info("Start Question sent: {}", questionJson);
     }
 }

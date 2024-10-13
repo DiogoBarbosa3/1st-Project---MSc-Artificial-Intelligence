@@ -3,11 +3,15 @@ package org.ia.server;
 import com.sun.net.httpserver.HttpServer;
 import org.ia.server.controllers.DiagnoseAndSolveController;
 import org.ia.server.controllers.StartController;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 
 public class EndpointServer {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(EndpointServer.class);
 
     private final String host;
     private final int port;
@@ -29,6 +33,7 @@ public class EndpointServer {
 
             // Start the server
             server.start();
+            LOGGER.info("Server started on http://{}:{}", host, port);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
