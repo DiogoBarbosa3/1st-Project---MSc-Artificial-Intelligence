@@ -26,7 +26,7 @@ pipelines:
 
                   docker run -d -p 2226:2226 --name prolog-app --privileged $DOCKER_USERNAME/prolog-app:latest
 
-    deploy-to-vm:
+    deploy-frontend-to-vm:
       - step:
           name: Deploy Frontend
           image: node:18.18
