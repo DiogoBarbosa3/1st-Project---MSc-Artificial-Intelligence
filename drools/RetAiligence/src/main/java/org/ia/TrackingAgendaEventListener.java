@@ -1,6 +1,7 @@
 package org.ia;
 
 import org.drools.core.event.DefaultAgendaEventListener;
+import org.ia.explanation.HowExplanation;
 import org.ia.model.Question;
 import org.kie.api.definition.rule.Rule;
 import org.kie.api.event.rule.AfterMatchFiredEvent;
@@ -12,6 +13,7 @@ public class TrackingAgendaEventListener extends DefaultAgendaEventListener {
 
     private List<Question> lhs = new ArrayList<Question>();
     private List<Question> rhs = new ArrayList<Question>();
+    private HowExplanation howExplanation;
 
     public void resetLhs() {
         lhs.clear();
@@ -34,12 +36,24 @@ public class TrackingAgendaEventListener extends DefaultAgendaEventListener {
         Rule rule = event.getMatch().getRule();
         String ruleName = rule.getName();
 
-        //System.out.println("LHS:");
+
         List <Object> list = event.getMatch().getObjects();
+
         for (Object e : list) {
             if (e instanceof Question) {
                 lhs.add((Question) e);
             }
         }
+
+        for (Question q : rhs){
+            howExplanation = new HowExplanation();
+            String how = howExplanation.buildMessageExplanation(ruleName,lhs);
+
+
+        }
+
+        resetLhs();
+        resetRhs();
+
     }
 }
