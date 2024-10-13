@@ -1,78 +1,71 @@
-regra s0
-    se [resposta("Qual e o problema?","Scanner não funciona")]
-    entao [cria_facto(pergunta("Impressora foi reiniciada?", 2))].
+regra s01
+    se [resposta("Qual é o problema?","Scanner não lê artigo")]
+    entao [cria_facto(pergunta("A impressora foi reiniciada?", 2))].
+
+regra s02
+    se [resposta("Qual é o problema?","Scanner não funciona")]
+    entao [cria_facto(pergunta("A impressora foi reiniciada?", 2))].
 
 regra s1
-    se [resposta("Impressora foi reiniciada?","sim")]
-    entao [cria_facto(pergunta("Cabos ligados corretamente?", 2))].
+    se [resposta("A impressora foi reiniciada?","Sim")]
+    entao [cria_facto(pergunta("Os cabos estão ligados corretamente?", 2))].
 
 regra s2
-    se [resposta("Impressora foi reiniciada?","nao")]
-    entao [cria_facto(pergunta("Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?", 2))].
+    se [resposta("A impressora foi reiniciada?","Não")]
+    entao [cria_facto(pergunta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Resolveu?", 2))].
 
-% Se pergunta cabos ligados corretamente e resposta nao, então pergunta ligar cabos corretamente resolveu?
 regra s3
-    se [resposta("Cabos ligados corretamente?","nao")]
-    entao [cria_facto(pergunta("Ligar cabos corretamente. Resolveu?", 2))].
+    se [resposta("Os cabos estão ligados corretamente?","Não")]
+    entao [cria_facto(pergunta("Ligar os cabos corretamente. Resolveu?", 2))].
 
-% Se pergunta cabos ligados corretamente e resposta sim, então perguntar Som anomalo ao picar artigos?
 regra s4
-    se [resposta("Cabos ligados corretamente?","sim")]
-    entao [cria_facto(pergunta("Som anomalo ao picar artigos?", 2))].
+    se [resposta("Os cabos estão ligados corretamente?","Sim")]
+    entao [cria_facto(pergunta("Existe um som anómalo ao ler artigos?", 2))].
 
-% Se pergunta som anomalo ao picar artigos e resposta sim, então perguntar Reiniciar impressora novamente resolveu?
 regra s5
-    se [resposta("Som anomalo ao picar artigos?","sim")]
-    entao [cria_facto(pergunta("Reiniciar impressora novamente. Resolveu?", 2))].
+    se [resposta("Existe um som anómalo ao ler artigos?","Sim")]
+    entao [cria_facto(pergunta("Reiniciar a impressora novamente. Resolveu?", 2))].
 
-% Se pergunta som anomalo ao picar artigos e resposta nao, então reconfigurar o scanner segundo o manual, resolveu?
 regra s6
-    se [resposta("Som anomalo ao picar artigos?","nao")]
+    se [resposta("Existe um som anómalo ao ler artigos?","Não")]
     entao [cria_facto(pergunta("Reconfigurar o scanner segundo o manual. Resolveu?", 2))].
 
-% Se reiniciar impressora novamente resolveu, então caso resolvido
 regra s7
-    se [resposta("Reiniciar impressora novamente. Resolveu?","sim")]
+    se [resposta("Reiniciar a impressora novamente. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso resolvido"))].
 
-% Se reiniciar impressora novamente não resolveu, então reconfigurar o scanner segundo o manual, resolveu?
 regra s8
-    se [resposta("Reiniciar impressora novamente. Resolveu?","nao")]
+    se [resposta("Reiniciar a impressora novamente. Resolveu?","Não")]
     entao [cria_facto(pergunta("Reconfigurar o scanner segundo o manual. Resolveu?", 2))].
 
-% Se reconfigurar o scanner segundo o manual resolveu, então caso resolvido
 regra s9
-    se [resposta("Reconfigurar o scanner segundo o manual. Resolveu?","sim")]
+    se [resposta("Reconfigurar o scanner segundo o manual. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso resolvido"))].
 
-% Se reconfigurar o scanner segundo o manual não resolveu, então remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual, resolveu?
 regra s10
-    se [resposta("Reconfigurar o scanner segundo o manual. Resolveu?","nao")]
-    entao [cria_facto(pergunta("Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?", 2))].
+    se [resposta("Reconfigurar o scanner segundo o manual. Resolveu?","Não")]
+    entao [cria_facto(pergunta("Remover a bateria do scanner, voltar a colocá-la e reconfigurar segundo o manual. Resolveu?", 2))].
 
-% Se remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual resolveu, então caso resolvido
 regra s11
-    se [resposta("Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?","sim")]
+    se [resposta("Remover a bateria do scanner, voltar a colocá-la e reconfigurar segundo o manual. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso resolvido"))].
 
-% Se remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual não resolveu, então entrar em contacto com a equipa de peritos
 regra s12
-    se [resposta("Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?","nao")]
+    se [resposta("Remover a bateria do scanner, voltar a colocá-la e reconfigurar segundo o manual. Resolveu?","Não")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos"))].
 
 regra s13
-    se [resposta("Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?","sim")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso resolvido"))].
 
 regra s14
-    se [resposta("Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?","nao")]
-    entao [cria_facto(pergunta("Ligar cabos corretamente. Resolveu?", 2))].
+    se [resposta("Desligar impressora, aguardar 10 segundos e ligá-la novamente. Resolveu?","Não")]
+    entao [cria_facto(pergunta("Ligar os cabos corretamente. Resolveu?", 2))].
 
 regra s15
-    se [resposta("Ligar cabos corretamente. Resolveu?","sim")]
+    se [resposta("Ligar os cabos corretamente. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso resolvido"))].
 
-% Se ligar cabos corretamente não resolveu, então perguntar se som anomalo ao picar artigos
 regra s16
-    se [resposta("Ligar cabos corretamente. Resolveu?","nao")]
-    entao [cria_facto(pergunta("Som anomalo ao picar artigos?", 2))].
+    se [resposta("Ligar os cabos corretamente. Resolveu?","Não")]
+    entao [cria_facto(pergunta("Existe um som anómalo ao ler artigos?", 2))].

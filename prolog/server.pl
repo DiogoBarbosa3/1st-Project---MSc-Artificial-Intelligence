@@ -1,8 +1,5 @@
 % Load
 :- [inference_engine].
-:- [scanner].
-:- [knowledge_base].
-:- [utils].
 
 % Libraries
 :- use_module(library(http/thread_httpd)).
@@ -84,11 +81,6 @@ server(Port) :-
 stop_server(Port) :-
     retract(server(Port)),
     http_stop_server(Port,[]).
-
-% Utils
-handle_http_error(error(existence_error(url,URL),_Context)) :-
-  format('Custom error message: Resource with the following URL does not exist: ~w',[URL]),
-  nl,!.
 
 prolog_string_list_to_json(List,JSON) :-
     atom_json_term(JSON,List,[]).
