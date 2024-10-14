@@ -13,6 +13,7 @@ pipelines:
           services:
             - docker
           script:
+            - ls
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/drools-app:latest -f drools/RetAiligence/Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
