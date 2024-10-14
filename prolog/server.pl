@@ -4,7 +4,7 @@
 % Libraries
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_dispatch)).
-:- use_module(library(http/http_unix_daemon)).
+% :- use_module(library(http/http_unix_daemon)).
 :- use_module(library(http/http_parameters)).
 :- use_module(library(http/http_open)).
 :- use_module(library(http/http_client)).
@@ -31,7 +31,7 @@ inicio(Request) :-
         http_parameters(Request,
                         []),
 
-        ( apresentar_problemas(Texto,Opcoes),
+        ( apresentar_problemas(Texto,Opcoes)
         ->  term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
@@ -52,7 +52,7 @@ diagnosticar_resolver(Request) :-
             
         term_string(Resposta, RespostaURL),
 
-        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes),
+        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes)
         ->  term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
