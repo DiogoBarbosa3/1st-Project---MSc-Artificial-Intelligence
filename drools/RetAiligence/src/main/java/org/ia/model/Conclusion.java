@@ -2,19 +2,18 @@ package org.ia.model;
 
 public class Conclusion {
     // The conclusion message
-    private final String message;
-    // Martelo para o type funcionar na Frontend por causa do prolog
+    private final String text;
     public String type;
 
     public Conclusion(String message) {
-        this.message = message;
+        this.text = message;
     }
 
     public String getMessage() {
-        return message;
+        return text;
     }
 
     public String toString() {
-        return "Message: " + message;
+        return "Message: " + text;
     }
 }

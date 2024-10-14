@@ -5,7 +5,6 @@ import org.ia.model.Conclusion;
 import org.ia.model.Question;
 import org.ia.model.Response;
 import org.ia.model.StartCommand;
-import org.ia.server.controllers.StartController;
 import org.kie.api.runtime.KieSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,8 +35,6 @@ public class DroolsUtils {
                 .map(Question.class::cast)
                 .sorted(Comparator.comparingLong(Question::getTimestamp))
                 .collect(Collectors.toList());
-
-        LOGGER.info("Questions found (sorted): {}", questions);
 
         return questions.isEmpty() ? null : questions.get(questions.size() - 1);
     }
