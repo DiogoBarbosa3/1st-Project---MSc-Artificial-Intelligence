@@ -1,0 +1,171 @@
+{
+	"info": {
+		"_postman_id": "7e9aa114-db69-465f-9558-a70a02f08bb3",
+		"name": "0 - AAAMEIA",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38401947"
+	},
+	"item": [
+		{
+			"name": "Scanner Full Case",
+			"item": [
+				{
+					"name": "Start",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/RAID/Start",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"RAID",
+								"Start"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ScannerNaoFunciona",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/RAID/DiagnoseAndSolve?answer=resposta(\"Qual é o problema?,\"Scanner não funciona\")",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"RAID",
+								"DiagnoseAndSolve"
+							],
+							"query": [
+								{
+									"key": "answer",
+									"value": "resposta(\"Qual é o problema?,\"Scanner não funciona\")"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ImpressoraRRsim",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/RAID/DiagnoseAndSolve?answer=resposta(\"Impressora foi reiniciada?,\"Sim\")",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"RAID",
+								"DiagnoseAndSolve"
+							],
+							"query": [
+								{
+									"key": "answer",
+									"value": "resposta(\"Impressora foi reiniciada?,\"Sim\")"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CabosLigadosNao",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/RAID/DiagnoseAndSolve?answer=resposta(\"Cabos ligados corretamente?,\"Não\")",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"RAID",
+								"DiagnoseAndSolve"
+							],
+							"query": [
+								{
+									"key": "answer",
+									"value": "resposta(\"Cabos ligados corretamente?,\"Não\")"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LigarResolveuSim",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/RAID/DiagnoseAndSolve?answer=resposta(\"Ligar cabos corretamente. Resolveu?,\"Sim\")",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"RAID",
+								"DiagnoseAndSolve"
+							],
+							"query": [
+								{
+									"key": "answer",
+									"value": "resposta(\"Ligar cabos corretamente. Resolveu?,\"Sim\")"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Start",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/RAID/Start",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"RAID",
+						"Start"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
