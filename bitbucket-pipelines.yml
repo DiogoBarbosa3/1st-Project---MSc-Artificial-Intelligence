@@ -10,7 +10,7 @@ pipelines:
             - ls > file1.txt
             - cat file1.txt
           artifacts:
-            - file1.txt
+            - drools/RetAiligence/target/** 
       - step:
           name: Build and Push Drools Docker Image
           image: docker:20.10.24
