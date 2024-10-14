@@ -7,7 +7,7 @@ pipelines:
           script:
             - cd drools/RetAiligence
             - mvn clean package
-            - ls
+            - ls > file1.txt
       - step:
           name: Build and Push Drools Docker Image
           image: docker:20.10.24
@@ -15,7 +15,7 @@ pipelines:
             - docker
           script:
             - cd drools/RetAiligence
-            - ls
+            - ls > file.txt
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/drools-app:latest -f Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
