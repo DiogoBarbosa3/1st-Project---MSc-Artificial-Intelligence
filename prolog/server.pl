@@ -31,9 +31,8 @@ inicio(Request) :-
         http_parameters(Request,
                         []),
 
-            apresentar_problemas(Texto,Opcoes),
-
-            term_string(Texto,TextoString),
+        ( apresentar_problemas(Texto,Opcoes),
+        ->  term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
             % Deal with CORS
@@ -41,18 +40,20 @@ inicio(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON]).
+            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
+        ; % Error
+            throw(http_reply(bad_request('Inference failed for presenting problems')))
+        ).
 
 diagnosticar_resolver(Request) :-
         http_parameters(Request,
                         [ answer(RespostaURL, [])
                         ]),
             
-            term_string(Resposta, RespostaURL),
+        term_string(Resposta, RespostaURL),
 
-            diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes),
-
-            term_string(Tipo,TipoString),
+        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes),
+        ->  term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
@@ -61,13 +62,10 @@ diagnosticar_resolver(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON]).
-
-% Error handler
-handle_error(E) :-
-    format('Status: 400 Bad Request~n'),
-    format('Content-type: application/json~n~n'),
-    format('{"error": "~w"}',[E]).
+            format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON])
+        ; % Error
+            throw(http_reply(bad_request('Inference failed for diagnosing and solving')))
+        ).
 
 % Start the server at port: Port
 server(Port) :-

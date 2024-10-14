@@ -59,7 +59,7 @@ regra s13
     entao [cria_facto(conclusao("Caso resolvido"))].
 
 regra s14
-    se [resposta("Desligar impressora, aguardar 10 segundos e ligá-la novamente. Resolveu?","Não")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Resolveu?","Não")]
     entao [cria_facto(pergunta("Ligar os cabos corretamente. Resolveu?", 2))].
 
 regra s15

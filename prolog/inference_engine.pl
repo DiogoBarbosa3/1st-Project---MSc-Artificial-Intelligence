@@ -11,18 +11,20 @@
 % Obter a 1ª questão (Seleção de Problema)
 apresentar_problemas(Texto,Opcoes) :-
     reset,
-    facto(1,FactoInicial),
+    (facto(1,FactoInicial),
     obter_informacao_facto(FactoInicial,_,Texto,Opcoes),
-    criar_ultimo_facto.
+    criar_ultimo_facto;
+    ).
 
 diagnosticar_resolver_problema(resposta(Q,A),Tipo,Texto,Opcoes) :-
-    cria_facto(resposta(Q,A),_,_),
+    (cria_facto(resposta(Q,A),_,_),
     regra ID se LHS entao RHS,
     dispara_regra(resposta(Q,A),ID,LHS,RHS),
     ultimo_facto(N),
     facto(N,ProximoPasso),
     obter_informacao_facto(ProximoPasso,Tipo,Texto,Opcoes),
-    !.
+    !;
+    ).
 
 % Criar facto do tipo ultimo_facto_tema
 criar_ultimo_facto :-
