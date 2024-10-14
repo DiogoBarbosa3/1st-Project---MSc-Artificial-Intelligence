@@ -5,7 +5,7 @@ FROM eclipse-temurin:11-jre
 WORKDIR /app
 
 # Copy the JAR file into the container
-COPY target/RetAiligence-1.0.jar /app/RetAiligence-1.0.jar
+COPY /target/RetAiligence-1.0.jar /app/RetAiligence-1.0.jar
 
 # Expose the port your server will run on (adjust as needed)
 EXPOSE 2226
