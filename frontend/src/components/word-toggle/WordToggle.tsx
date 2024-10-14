@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './WordToggle.css';
 
+
 interface WordToggleProps {
+  value: string;
   onToggleChange: (value: string) => void; // Define the callback prop
 }
 
-const WordToggle: React.FC<WordToggleProps> = ({ onToggleChange }) => {
-  const [isProlog, setIsProlog] = useState(true);
+const WordToggle: React.FC<WordToggleProps> = ({ value, onToggleChange }) => {
+  const isProlog = value === 'Prolog';
 
   const handleToggle = () => {
     const newValue = isProlog ? 'Drools' : 'Prolog';
-    setIsProlog(!isProlog);
     onToggleChange(newValue); // Call the parent callback with the new value
   };
 
@@ -24,5 +25,6 @@ const WordToggle: React.FC<WordToggleProps> = ({ onToggleChange }) => {
     </div>
   );
 };
+
 
 export default WordToggle;

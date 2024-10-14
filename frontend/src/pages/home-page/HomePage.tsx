@@ -12,10 +12,11 @@ import WordToggle from "../../components/word-toggle/WordToggle";
 
 
 interface HomePageProps {
-    onToggleChange: (value: string) => void; // Define the callback prop
+    value: string;
+    onToggleChange: (value: string) => void;
 }
 
-const HomePage: React.FC<HomePageProps> = ({onToggleChange}) => {
+const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
     const [selected, setSelected] = useState<boolean>(true)
     const [title, setTitle] = useState("Support App - Prolog")
     const navigate = useNavigate();
@@ -36,7 +37,7 @@ const HomePage: React.FC<HomePageProps> = ({onToggleChange}) => {
             <section className="home-intro">
                 <div className="intro-content">
                     <div className="intro-content-text">
-                        <WordToggle onToggleChange={handleToggleChange}/>
+                        <WordToggle value={value} onToggleChange={handleToggleChange}/>
                         <h1>{title}</h1>
                         <p>Mais ação, menos pressão, soluções na tua mão!</p>
                     </div>
