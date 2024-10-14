@@ -17,7 +17,6 @@ public class ServerUtils {
     private static final Logger LOGGER = LoggerFactory.getLogger(ServerUtils.class);
 
     public static final String GET_METHOD = "GET";
-    public static final String POST_METHOD = "POST";
 
     /**
      * Sends an HTTP response with the provided status code and response.
@@ -33,7 +32,7 @@ public class ServerUtils {
 
         // Set the response headers
         exchange.getResponseHeaders().add("Content-Type", "application/json");
-        // Fix CORS
+        // Cors headers
         exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
         exchange.sendResponseHeaders(statusCode, responseBytes.length);
 

@@ -34,7 +34,7 @@ public class DiagnoseAndSolveController implements HttpHandler {
         String requestMethod = exchange.getRequestMethod();
 
         // Switch the request method
-        if (requestMethod.equals(ServerUtils.POST_METHOD)) {
+        if (requestMethod.equals(ServerUtils.GET_METHOD)) {
             // Check if there is any Kie session running
             if (DroolsSingleton.getInstance().getKieSession() == null) {
                 LOGGER.error("Internal Server Error - No KieSession Found");
