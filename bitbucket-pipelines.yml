@@ -8,6 +8,7 @@ pipelines:
             - cd drools/RetAiligence
             - mvn clean install
             - ls > file1.txt
+            - cat file1.txt
           artifacts:
             - file1.txt
       - step:
