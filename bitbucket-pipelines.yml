@@ -7,8 +7,6 @@ pipelines:
           script:
             - cd drools/RetAiligence
             - mvn clean install
-            - ls > file1.txt
-            - cat file1.txt
           artifacts:
             - drools/RetAiligence/target/** 
       - step:
@@ -21,8 +19,6 @@ pipelines:
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/drools-app:latest -f Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
-          artifacts:
-            - file.txt
       - step:
           name: Deploy Drools Code to VM
           deployment: production
