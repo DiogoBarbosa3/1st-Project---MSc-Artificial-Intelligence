@@ -2,6 +2,11 @@ pipelines:
   custom:
     deploy-drools-to-vm:
       - step:
+        name: Build Drools Application
+        image: maven:3.8.6-openjdk-11
+        script:
+          - mvn clean package
+      - step:
           name: Build and Push Drools Docker Image
           image: docker:20.10.24
           services:
