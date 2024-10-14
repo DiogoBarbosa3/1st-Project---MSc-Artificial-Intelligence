@@ -18,6 +18,11 @@ pipelines:
             - docker
           script:
             - cd drools/RetAiligence
+            - ls > file.txt
+            - cat file.txt
+            - cd target
+            - ls > file2.txt
+            - cat file2.txt
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/drools-app:latest -f Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
