@@ -1,5 +1,5 @@
 # Use a specific OpenJDK 11.0.24 base image
-FROM eclipse-temurin:11.0.24_7-jre
+FROM 11.0.24_8-jre
 
 # Set the working directory
 WORKDIR /app
