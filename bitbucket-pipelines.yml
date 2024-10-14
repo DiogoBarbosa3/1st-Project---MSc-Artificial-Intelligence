@@ -7,15 +7,17 @@ pipelines:
           script:
             - cd drools/RetAiligence
             - mvn clean package
+            - ls
       - step:
           name: Build and Push Drools Docker Image
           image: docker:20.10.24
           services:
             - docker
           script:
-            - docker ls
+            - cd drools/RetAiligence
+            - ls
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
-            - docker build -t $DOCKER_USERNAME/drools-app:latest -f drools/RetAiligence/Dockerfile .
+            - docker build -t $DOCKER_USERNAME/drools-app:latest -f Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
       - step:
           name: Deploy Drools Code to VM
