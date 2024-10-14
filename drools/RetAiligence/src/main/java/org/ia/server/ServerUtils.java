@@ -74,7 +74,7 @@ public class ServerUtils {
         // Split the answer string into the question and answer
         String question = answerString.split(",")[0];
         String answer = answerString.split(",")[1];
-        LOGGER.info("Method getResponse -> Question: {} Answer: {}", question, answer);
+        LOGGER.info("Method getResponse -> Question: '{}' Answer: '{}'", question, answer);
 
         // Return a new Response object
         return new Response(question, answer);

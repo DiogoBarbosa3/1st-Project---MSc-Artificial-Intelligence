@@ -4,7 +4,6 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 import org.ia.model.Conclusion;
-import org.ia.model.Question;
 import org.ia.model.Response;
 import org.ia.server.DroolsSingleton;
 import org.ia.server.DroolsUtils;

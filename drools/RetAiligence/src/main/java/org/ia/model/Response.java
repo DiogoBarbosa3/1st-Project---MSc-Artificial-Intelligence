@@ -21,6 +21,6 @@ public class Response {
     }
 
     public String toString() {
-        return "Question: " + question + " Answer: " + answer;
+        return "Question: '" + question + "' Answer: '" + answer + "'";
     }
 }
