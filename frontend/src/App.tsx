@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import React, {useEffect, useState} from 'react';
+import {BrowserRouter as Router, Route, Routes} from 'react-router-dom';
 import NavBar from './components/nav-bar/NavBar';
 import HomePage from "./pages/home-page/HomePage";
 import ProblemsPage from "./pages/problems-page/ProblemsPage";
@@ -13,17 +13,31 @@ initializeConfig(
 );
 
 const App: React.FC = () => {
-  const [selectedOption, setSelectedOption] = useState('Prolog');
+  // Keep the selectedOption across page refreshes using localStorage
+  const [selectedOption, setSelectedOption] = useState(() => {
+    return localStorage.getItem('selectedOption') || 'Prolog';
+  });
+
+  // Update localStorage whenever selectedOption changes
+  useEffect(() => {
+    localStorage.setItem('selectedOption', selectedOption);
+  }, [selectedOption]);
 
   return (
     <Router>
-      <NavBar />
+      <NavBar/>
       <Routes>
-        <Route path="/" element={<HomePage onToggleChange={setSelectedOption}/> } />
-        <Route path="/problems" element={<ProblemsPage Api={selectedOption}/>} />
+        <Route
+          path="/"
+          element={<HomePage value={selectedOption} onToggleChange={setSelectedOption}/>}
+        />
+        <Route
+          path="/problems"
+          element={<ProblemsPage Api={selectedOption}/>}
+        />
       </Routes>
     </Router>
   );
-}
+};
 
 export default App;
