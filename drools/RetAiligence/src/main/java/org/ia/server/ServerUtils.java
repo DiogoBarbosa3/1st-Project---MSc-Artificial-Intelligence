@@ -33,6 +33,8 @@ public class ServerUtils {
 
         // Set the response headers
         exchange.getResponseHeaders().add("Content-Type", "application/json");
+        // Fix CORS
+        exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
         exchange.sendResponseHeaders(statusCode, responseBytes.length);
 
         // Write the response to the output stream
