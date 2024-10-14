@@ -1,6 +1,9 @@
+% Ficheiros auxiliares
+:- [scanner].
+
 % opcoes_resposta(Numero, [Opcoes])
-opcoes_resposta(1, ["Scanner esta avariado", "Impressora esta avariada"]).
-opcoes_resposta(2, ["sim", "nao"]).
+opcoes_resposta(1, ["Scanner não lê artigo", "Scanner não funciona"]).
+opcoes_resposta(2, ["Sim", "Não"]).
 
 % facto(Numero, Pergunta/Conclusao)
-facto(1, pergunta("Qual e o problema?", 1)).
+facto(1, pergunta("Qual é o problema?", 1)).

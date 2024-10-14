@@ -1,13 +1,10 @@
 % Load
 :- [inference_engine].
-:- [scanner].
-:- [knowledge_base].
-:- [utils].
 
 % Libraries
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_dispatch)).
-:- use_module(library(http/http_unix_daemon)).
+% :- use_module(library(http/http_unix_daemon)).
 :- use_module(library(http/http_parameters)).
 :- use_module(library(http/http_open)).
 :- use_module(library(http/http_client)).
@@ -34,9 +31,8 @@ inicio(Request) :-
         http_parameters(Request,
                         []),
 
-            apresentar_problemas(Texto,Opcoes),
-
-            term_string(Texto,TextoString),
+        ( apresentar_problemas(Texto,Opcoes)
+        ->  term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
             % Deal with CORS
@@ -44,18 +40,20 @@ inicio(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON]).
+            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
+        ; % Error
+            throw(http_reply(bad_request('Inference failed for presenting problems')))
+        ).
 
 diagnosticar_resolver(Request) :-
         http_parameters(Request,
                         [ answer(RespostaURL, [])
                         ]),
             
-            term_string(Resposta, RespostaURL),
+        term_string(Resposta, RespostaURL),
 
-            diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes),
-
-            term_string(Tipo,TipoString),
+        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes)
+        ->  term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
@@ -64,13 +62,10 @@ diagnosticar_resolver(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON]).
-
-% Error handler
-handle_error(E) :-
-    format('Status: 400 Bad Request~n'),
-    format('Content-type: application/json~n~n'),
-    format('{"error": "~w"}',[E]).
+            format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON])
+        ; % Error
+            throw(http_reply(bad_request('Inference failed for diagnosing and solving')))
+        ).
 
 % Start the server at port: Port
 server(Port) :-
@@ -84,11 +79,6 @@ server(Port) :-
 stop_server(Port) :-
     retract(server(Port)),
     http_stop_server(Port,[]).
-
-% Utils
-handle_http_error(error(existence_error(url,URL),_Context)) :-
-  format('Custom error message: Resource with the following URL does not exist: ~w',[URL]),
-  nl,!.
 
 prolog_string_list_to_json(List,JSON) :-
     atom_json_term(JSON,List,[]).

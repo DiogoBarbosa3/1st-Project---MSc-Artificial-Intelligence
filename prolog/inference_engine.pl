@@ -5,6 +5,9 @@
 
 :- dynamic justifica/3, facto/2, ultimo_facto/1, opcoes_resposta/2.
 
+:- [knowledge_base].
+:- [utils].
+
 % Obter a 1ª questão (Seleção de Problema)
 apresentar_problemas(Texto,Opcoes) :-
     reset,
