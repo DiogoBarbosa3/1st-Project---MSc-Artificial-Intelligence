@@ -42,7 +42,7 @@ inicio(Request) :-
             format('Content-type: application/json~n~n'),
             format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
         ; % Error
-            throw(http_reply(bad_request('Inference failed for presenting problems')))
+            error_handler('Inference failed for presenting problems')
         ).
 
 diagnosticar_resolver(Request) :-
@@ -64,7 +64,7 @@ diagnosticar_resolver(Request) :-
             format('Content-type: application/json~n~n'),
             format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON])
         ; % Error
-            throw(http_reply(bad_request('Inference failed for diagnosing and solving')))
+            error_handler('Inference failed for diagnosing and solving')
         ).
 
 % Start the server at port: Port
@@ -82,3 +82,9 @@ stop_server(Port) :-
 
 prolog_string_list_to_json(List,JSON) :-
     atom_json_term(JSON,List,[]).
+
+error_handler(Mensagem) :-
+    format('Access-Control-Allow-Origin: *~n'),
+    format('Status: 400 Bad Request~n'),
+    format('Content-type: application/json~n~n'),
+    format('{"code": 400, "message": "~w"}', [Mensagem]).
