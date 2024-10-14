@@ -1,5 +1,31 @@
 pipelines:
   custom:
+    deploy-drools-to-vm:
+      - step:
+          name: Build and Push Drools Docker Image
+          image: docker:20.10.24
+          services:
+            - docker
+          script:
+            - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+            - docker build -t $DOCKER_USERNAME/drools-app:latest -f drools/RetAiligence/Dockerfile drools/RetAiligence/
+            - docker push $DOCKER_USERNAME/drools-app:latest
+      - step:
+          name: Deploy Drools Code to VM
+          deployment: production
+          script:
+            - pipe: atlassian/ssh-run:0.7.0
+              variables:
+                SSH_USER: $SSH_USER_DROOLS
+                SERVER: $HOST_ADDRESS_DROOLS
+                PORT: $PORT_DROOLS
+                COMMAND: |
+                  docker stop drools-app || true && docker rm drools-app || true
+
+                  docker pull $DOCKER_USERNAME/drools-app:latest
+
+                  docker run -d -p 2226:2226 --name drools-app --privileged $DOCKER_USERNAME/drools-app:latest
+
     deploy-prolog-to-vm:
       - step:
           name: Build and Push Prolog Docker Image
