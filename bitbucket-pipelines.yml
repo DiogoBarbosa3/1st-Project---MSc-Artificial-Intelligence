@@ -6,10 +6,9 @@ pipelines:
           image: maven:3.8.6-openjdk-11
           script:
             - cd drools/RetAiligence
-            - mvn clean package
+            - mvn clean install
             - ls > file1.txt
           artifacts:
-            - drools/RetAiligence/target/RetAiligence-0.0.1-SNAPSHOT.jar
             - file1.txt
       - step:
           name: Build and Push Drools Docker Image
@@ -18,12 +17,10 @@ pipelines:
             - docker
           script:
             - cd drools/RetAiligence
-            - ls > file.txt
             - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
             - docker build -t $DOCKER_USERNAME/drools-app:latest -f Dockerfile .
             - docker push $DOCKER_USERNAME/drools-app:latest
           artifacts:
-            - drools/RetAiligence/target/RetAiligence-0.0.1-SNAPSHOT.jar
             - file.txt
       - step:
           name: Deploy Drools Code to VM
