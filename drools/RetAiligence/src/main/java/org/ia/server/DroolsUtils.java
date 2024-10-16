@@ -64,4 +64,12 @@ public class DroolsUtils {
         // Get the conclusion
         return (Conclusion) session.getObjects(new ClassObjectFilter(Conclusion.class)).stream().findFirst().orElse(null);
     }
+
+    public static List<Response> getAllResponses() {
+        KieSession session = DroolsSingleton.getInstance().getKieSession();
+        return session.getObjects(new ClassObjectFilter(Response.class))
+                .stream()
+                .map(Response.class::cast)
+                .collect(Collectors.toList());
+    }
 }
