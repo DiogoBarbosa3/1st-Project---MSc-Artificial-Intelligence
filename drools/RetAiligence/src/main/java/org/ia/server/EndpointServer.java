@@ -3,6 +3,7 @@ package org.ia.server;
 import com.sun.net.httpserver.HttpServer;
 import org.ia.server.controllers.DiagnoseAndSolveController;
 import org.ia.server.controllers.StartController;
+import org.ia.server.controllers.WhyController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,6 +31,7 @@ public class EndpointServer {
             // Create the EndPoints
             server.createContext("/api/v1/RAID/Start", new StartController());
             server.createContext("/api/v1/RAID/DiagnoseAndSolve", new DiagnoseAndSolveController());
+            server.createContext("/api/v1/RAID/WhyExplanation", new WhyController());
 
             // Start the server
             server.start();

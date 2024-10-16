@@ -18,6 +18,7 @@ public class DroolsSingleton {
 
     // Singleton Logic
     private static DroolsSingleton instance;
+
     private DroolsSingleton() {
         KieServices kieServices = KieServices.Factory.get();
 
@@ -41,6 +42,7 @@ public class DroolsSingleton {
         // Set the Kie Container
         this.kieContainer = kieContainer;
     }
+
     public static DroolsSingleton getInstance() {
         if (instance == null) {
             instance = new DroolsSingleton();
@@ -56,11 +58,19 @@ public class DroolsSingleton {
         }
         // Create a new Kie Session
         this.kieSession = getInstance().kieContainer.newKieSession();
+        RuleExecutionListener listener = new RuleExecutionListener();
+        this.kieSession.addEventListener(listener);
         return this.kieSession;
     }
 
     // Get the Kie Session
     public KieSession getKieSession() {
         return this.kieSession;
+    }
+
+    // Get the EventListener of the session
+    public RuleExecutionListener getRuleExecutionListener() {
+        return (RuleExecutionListener) this.kieSession.getAgendaEventListeners().stream()
+                .filter(RuleExecutionListener.class::isInstance);
     }
 }

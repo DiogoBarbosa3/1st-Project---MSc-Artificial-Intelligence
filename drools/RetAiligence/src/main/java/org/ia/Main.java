@@ -9,6 +9,7 @@ public class Main {
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
+        args = new String[]{"localhost", "8080"};
         // Check the arguments
         checkArguments(args);
 

@@ -5,6 +5,7 @@ import org.ia.model.Conclusion;
 import org.ia.model.Question;
 import org.ia.model.Response;
 import org.ia.model.StartCommand;
+import org.kie.api.definition.rule.Rule;
 import org.kie.api.runtime.KieSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,11 +66,24 @@ public class DroolsUtils {
         return (Conclusion) session.getObjects(new ClassObjectFilter(Conclusion.class)).stream().findFirst().orElse(null);
     }
 
-    public static List<Response> getAllResponses() {
-        KieSession session = DroolsSingleton.getInstance().getKieSession();
-        return session.getObjects(new ClassObjectFilter(Response.class))
-                .stream()
-                .map(Response.class::cast)
-                .collect(Collectors.toList());
+
+    public static String getExplanation() {
+        // Get the listener
+        RuleExecutionListener listener = DroolsSingleton.getInstance().getRuleExecutionListener();
+
+        // Get the last rule fired
+        Rule lastRule = listener.getLastRuleFired();
+
+        if (lastRule != null) {
+            String explanation = (String) lastRule.getMetaData().get("explanation");
+
+            if (explanation != null) {
+                return explanation;
+            }
+        }
+
+        // TODO: Change this message later on (alinhar com o Prolog)
+        return "A pergunta foi feita para avançar o diagnóstico. Verifique o próximo passo recomendado.";
+
     }
 }

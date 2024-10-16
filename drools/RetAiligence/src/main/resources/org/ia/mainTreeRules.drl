@@ -6,6 +6,7 @@ import java.util.Arrays
 import java.util.List
 
 rule "A0 - Generate First Question"
+@explanation("Esta pergunta verifica se uma reinicialização simples resolve problemas de hardware temporários.")
 when
     $start : StartCommand()
 then
