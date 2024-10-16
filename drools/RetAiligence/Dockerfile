@@ -11,4 +11,4 @@ COPY target/RetAiligence-1.0.jar /app/RetAiligence-1.0.jar
 EXPOSE 2226
 
 # Run the JAR file with 2 args
-CMD ["java", "-jar", "RetAiligence-1.0.jar", "localhost", "2226"]
+CMD ["java", "-jar", "RetAiligence-1.0.jar", "0.0.0.0", "2226"]

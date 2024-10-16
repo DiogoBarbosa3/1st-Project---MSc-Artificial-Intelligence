@@ -1,5 +1,6 @@
 % Ficheiros auxiliares
 :- [scanner].
+:- [funcionario_venda].
 
 % opcoes_resposta(Numero, [Opcoes])
 opcoes_resposta(1, ["Scanner não lê artigo", "Scanner não funciona"]).
