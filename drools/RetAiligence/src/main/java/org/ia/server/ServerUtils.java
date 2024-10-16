@@ -66,15 +66,19 @@ public class ServerUtils {
         // Get the request uri
         String answerString = exchange.getRequestURI().getQuery();
 
-        // Remove any present double quotes
-        answerString = answerString.replace("\"", "");
+        // Split by "," (use the quotes to split the string)
+        String[] questionAndAnswer = answerString.split("\",\"");
+
+        // Remove any present double quotes on both ends
+        String question = questionAndAnswer[0].replace("\"", "");
+        String answer = questionAndAnswer[1].replace("\"", "");
 
         // Replace answer=resposta( with an empty string
-        answerString = answerString.replace("answer=resposta(", "").replace(")", "");
+        question = question.replace("answer=resposta(", "");
+        // Replace ) with an empty string
+        answer = answer.replace(")", "");
 
         // Split the answer string into the question and answer
-        String question = answerString.split(",")[0];
-        String answer = answerString.split(",")[1];
         LOGGER.info("Method getResponse -> Question: '{}' Answer: '{}'", question, answer);
 
         // Return a new Response object
