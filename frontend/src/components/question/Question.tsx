@@ -16,7 +16,6 @@ interface QuestionProps {
 }
 
 const Question: React.FC<QuestionProps> = ({ question, options, value, onChange, disabled }) => {
-    console.log(disabled)
     return (
         <div>
             <p className="question">{question}</p>
