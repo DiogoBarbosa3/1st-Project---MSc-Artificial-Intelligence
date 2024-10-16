@@ -60,11 +60,15 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ Api }) => {
     if (selectedOption) {
       const question = await fetchNextQuestion(Api, conversationSteps[index].question, selectedOption.value);
 
+      console.log(question)
+
       setIsConclusion(question.type === "conclusao");
 
       const conversationStep = {
         question: question.text,
-        options: question.options.map((option) => ({ label: option, value: option })),
+        options: question.options
+          ? question.options.map((option) => ({ label: option, value: option }))
+          : [],
         selectedOption: null,
       };
 
@@ -109,7 +113,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ Api }) => {
 
         {isConclusion && (
             <div className="container-conclusion-button">
-              <button className="conclusion-button" onClick={handleConclusion}>Finish</button>
+              <button className="conclusion-button" onClick={handleConclusion}>Próximo caso</button>
             </div>
         )}
       </div>
