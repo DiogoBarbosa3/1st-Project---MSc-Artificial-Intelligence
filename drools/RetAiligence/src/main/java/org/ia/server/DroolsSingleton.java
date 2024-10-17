@@ -5,6 +5,7 @@ import org.kie.api.builder.Message;
 import org.kie.api.builder.Results;
 import org.kie.api.definition.KiePackage;
 import org.kie.api.definition.rule.Rule;
+import org.kie.api.event.rule.DefaultAgendaEventListener;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.slf4j.Logger;
@@ -71,6 +72,8 @@ public class DroolsSingleton {
     // Get the EventListener of the session
     public RuleExecutionListener getRuleExecutionListener() {
         return (RuleExecutionListener) this.kieSession.getAgendaEventListeners().stream()
-                .filter(RuleExecutionListener.class::isInstance);
+                .filter(RuleExecutionListener.class::isInstance)
+                .findFirst()
+                .orElse(null);
     }
 }
