@@ -64,11 +64,11 @@ regra i14
 
 regra i15
     se [resposta("Cabos estão bem ligados atrás da impressora?","Sim")]
-    entao [cria_facto(pergunta("Ipad está a carregar?", 2))]
+    entao [cria_facto(pergunta("Ipad está a carregar?", 2))].
 
 regra i16
     se [resposta("Cabos estão bem ligados atrás da impressora?","Não")]
-    entao [cria_facto(pergunta("Ligar os cabos atrás da impressora. Resolveu?", 2))]
+    entao [cria_facto(pergunta("Ligar os cabos atrás da impressora. Resolveu?", 2))].
     
 regra i17
     se [resposta("Ligar os cabos atrás da impressora. Resolveu?","Sim")]
@@ -76,15 +76,15 @@ regra i17
 
 regra i18
     se [resposta("Ligar os cabos atrás da impressora. Resolveu?","Não")]
-    entao [cria_facto(pergunta("Ipad está a carregar?", 2))]
+    entao [cria_facto(pergunta("Ipad está a carregar?", 2))].
 
 regra i19
     se [resposta("Ipad está a carregar?","Sim")]
-    entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2))]
+    entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2))].
 
 regra i20
     se [resposta("Ipad está a carregar?","Não")]
-    entao [cria_facto(pergunta("Ligar cabo entre o Ipad e a impressora. Resolveu?", 2))]
+    entao [cria_facto(pergunta("Ligar cabo entre o Ipad e a impressora. Resolveu?", 2))].
 
 regra i21 
     se [resposta("Ligar cabo entre o Ipad e a impressora. Resolveu?","Sim")]
@@ -92,7 +92,7 @@ regra i21
 
 regra i22 
     se [resposta("Ligar cabo entre o Ipad e a impressora. Resolveu?","Não")]
-    entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2))]
+    entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2))].
 
 regra i23
     se [resposta("A impressora e o POS têm ligação entre elas?","Sim")]
@@ -100,7 +100,7 @@ regra i23
 
 regra i24
     se [resposta("A impressora e o POS têm ligação entre elas?","Não")]
-    entao [cria_facto(pergunta("Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", 2))]
+    entao [cria_facto(pergunta("Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", 2))].
 
 regra i25
     se [resposta("Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?","Sim")]

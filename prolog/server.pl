@@ -31,8 +31,9 @@ inicio(Request) :-
         http_parameters(Request,
                         []),
 
-        ( apresentar_problemas(Texto,Opcoes)
+        ( apresentar_problemas(Texto,Opcoes,Explicacao)
         ->  term_string(Texto,TextoString),
+            term_string(Explicacao,ExplicacaoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
             % Deal with CORS
@@ -40,7 +41,7 @@ inicio(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
+            format('{"text": ~w, "options": ~w, "explanation": ~w}',[TextoString,OpcoesJSON,ExplicacaoString])
         ; % Error
             error_handler('Inference failed for presenting problems')
         ).
@@ -52,9 +53,10 @@ diagnosticar_resolver(Request) :-
             
         term_string(Resposta, RespostaURL),
 
-        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes)
+        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes,Explicacao)
         ->  term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
+            term_string(Explicacao,ExplicacaoString),
             prolog_string_list_to_json(Opcoes,OpcoesJSON),
 
             % Deal with CORS
@@ -62,7 +64,7 @@ diagnosticar_resolver(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"type": ~w, "text": ~w, "options": ~w}',[TipoString,TextoString,OpcoesJSON])
+            format('{"type": ~w, "text": ~w, "options": ~w, "explanation": ~w}',[TipoString,TextoString,OpcoesJSON,ExplicacaoString])
         ; % Error
             error_handler('Inference failed for diagnosing and solving')
         ).

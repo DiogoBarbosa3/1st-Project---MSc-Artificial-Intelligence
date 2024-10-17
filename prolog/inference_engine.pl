@@ -3,25 +3,25 @@
 :- op(240,fx,regra).
 :- op(600,xfy,e).
 
-:- dynamic justifica/3, facto/2, ultimo_facto/1, opcoes_resposta/2.
+:- dynamic justifica/3, facto/2, ultimo_facto/1, opcoes_resposta/2, regra/1.
 
 :- [rules/knowledge_base].
 :- [utils].
 
 % Obter a 1ª questão (Seleção de Problema)
-apresentar_problemas(Texto,Opcoes) :-
+apresentar_problemas(Texto,Opcoes,Explicacao) :-
     reset,
     facto(1,FactoInicial),
-    obter_informacao_facto(FactoInicial,_,Texto,Opcoes),
+    obter_informacao_facto(FactoInicial,_,Texto,Opcoes,Explicacao),
     criar_ultimo_facto.
 
-diagnosticar_resolver_problema(resposta(Q,A),Tipo,Texto,Opcoes) :-
+diagnosticar_resolver_problema(resposta(Q,A),Tipo,Texto,Opcoes,Explicacao) :-
     cria_facto(resposta(Q,A),_,_),
     regra ID se LHS entao RHS,
     dispara_regra(resposta(Q,A),ID,LHS,RHS),
     ultimo_facto(N),
     facto(N,ProximoPasso),
-    obter_informacao_facto(ProximoPasso,Tipo,Texto,Opcoes),
+    obter_informacao_facto(ProximoPasso,Tipo,Texto,Opcoes,Explicacao),
     !.
 
 % Criar facto do tipo ultimo_facto_tema
@@ -32,10 +32,11 @@ criar_ultimo_facto :-
     asserta(ultimo_facto(Max)).
 
 % Obter o próximo passo para um dado tema e resposta
-obter_informacao_facto(Passo,Tipo,Texto,Opcoes) :-
-    (Passo = pergunta(Texto,NumeroOpcao) ->
+obter_informacao_facto(Passo,Tipo,Texto,Opcoes,Explicacao) :-
+    (Passo = pergunta(Texto,NumeroOpcao,NumeroExplicacao) ->
         Tipo = "pergunta",
-        opcoes_resposta(NumeroOpcao,Opcoes)
+        opcoes_resposta(NumeroOpcao,Opcoes),
+        explicacao_porque(NumeroExplicacao,Explicacao)
     ; Passo = conclusao(Texto) ->
         Tipo = "conclusao",
         Opcoes = []). % Não há opções para uma conclusão
