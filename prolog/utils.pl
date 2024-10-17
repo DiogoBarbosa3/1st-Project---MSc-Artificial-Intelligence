@@ -1,5 +1,5 @@
 % Clear dinamic factos
-reset :- retractall(facto(_,_)),retractall(ultimo_facto(_)),retractall(justifica(_,_,_)),consult('knowledge_base.pl').
+reset :- retractall(facto(_,_)),retractall(ultimo_facto(_)),retractall(justifica(_,_,_)),consult(rules/knowledge_base).
 
 % Visualização da base de factos
 mostra_factos :- findall(N, facto(N, _), LFactos), escreve_factos(LFactos).
