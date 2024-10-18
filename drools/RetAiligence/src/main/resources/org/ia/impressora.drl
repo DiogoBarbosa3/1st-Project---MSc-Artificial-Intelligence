@@ -213,6 +213,7 @@ then
     insert(nextQuestion);
 end
 
+/*
 rule "I25 - Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu? sim"
 when
     $response : Response(question = "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Sim")
@@ -227,4 +228,4 @@ when
 then
     Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
     insert(conclusion);
-end
+end*/
