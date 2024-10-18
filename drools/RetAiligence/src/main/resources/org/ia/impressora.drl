@@ -215,16 +215,16 @@ end
 
 rule "I25 - Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu? sim"
 when
-    $response : Response(question = "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Sim")
+    $response : Response(question == "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Sim")
 then
     Conclusion conclusion = new Conclusion("Caso Resolvido");
     insert(conclusion);
 end
-/*
+
 rule "I26 - Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu? não"
 when
-    $response : Response(question = "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Não")
+    $response : Response(question == "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Não")
 then
     Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
     insert(conclusion);
-end*/
+end
