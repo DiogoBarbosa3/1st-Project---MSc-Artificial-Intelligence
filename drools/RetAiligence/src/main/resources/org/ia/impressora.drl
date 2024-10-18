@@ -1,0 +1,7 @@
+package org.ia;
+dialect  "mvel"
+
+rule "impressora"
+    when
+    then
+end

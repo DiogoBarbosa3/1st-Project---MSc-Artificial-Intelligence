@@ -11,7 +11,11 @@ when
     $start : StartCommand()
 then
     // Create the options list
-    List<String> options = Arrays.asList("Impressora não funciona", "Scanner não funciona");
+    List<String> options = Arrays.asList("Scanner não funciona",
+                                         //Impressora
+                                         "Impressora não imprime/funciona",
+                                         "Luz da impressora apagada"
+                                         );
     // Create and insert the first question
     Question question = new Question("Qual é o problema?", options);
     insert(question);
