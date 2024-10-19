@@ -14,7 +14,8 @@ then
     List<String> options = Arrays.asList("Scanner não funciona",
                                          //Impressora
                                          "Impressora não imprime/funciona",
-                                         "Luz da impressora apagada"
+                                         "Luz da impressora apagada",
+                                         "Preço Loja Diferente Do Sistema"
                                          );
     // Create and insert the first question
     Question question = new Question("Qual é o problema?", options);
