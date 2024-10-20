@@ -4,7 +4,7 @@ regra i01
 
 regra i02
     se [resposta("Qual é o problema?","Luz da impressora apagada")]
-    entao [cria_facto(pergunta("A luz da impressora está ligada?", 2, 1))].
+    entao [cria_facto(pergunta("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", 2, 1))].
 
 regra i1
     se [resposta("A luz da impressora está ligada?","Sim")]

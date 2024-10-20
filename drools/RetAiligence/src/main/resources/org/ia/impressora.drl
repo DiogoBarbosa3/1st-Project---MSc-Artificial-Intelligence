@@ -17,7 +17,7 @@ rule "I02 - Luz da impressora apagada"
 when
     $response : Response(question == "Qual é o problema?", answer == "Luz da impressora apagada")
 then
-    Question nextQuestion = new Question("A luz da impressora está ligada?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
 
