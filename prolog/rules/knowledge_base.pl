@@ -19,5 +19,5 @@ opcoes_resposta(2, ["Sim", "Não"]).
 % explicacao_porque(Numero, Explicacao)
 explicacao_porque(1, "É necessário associar um problema a um tema para serem determinados os passos a seguir.").
 
-% facto(Numero, Pergunta/Conclusao) - Pergunta = (Texto,Opcoes,Explicacao)
+% facto(Numero, Pergunta/Conclusao/Sugestao/Sugestao_ACK)
 facto(1, pergunta("Qual é o problema?", 1, 1)).

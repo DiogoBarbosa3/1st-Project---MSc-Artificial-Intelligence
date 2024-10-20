@@ -28,14 +28,14 @@ regra i5
 
 regra i6
     se [resposta("A impressora tem papel?","Não")]
-    entao [cria_facto(pergunta("Colocar novo rolo. Resolveu?", 2, 1))].
+    entao [cria_facto(pergunta("Colocar novo rolo de papel. Resolveu?", 2, 1))].
 
 regra i7
-    se [resposta("Colocar novo rolo. Resolveu?","Sim")]
+    se [resposta("Colocar novo rolo de papel. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra i8
-    se [resposta("Colocar novo rolo. Resolveu?","Não")]
+    se [resposta("Colocar novo rolo de papel. Resolveu?","Não")]
     entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", 2, 1))].
 
 regra i9

@@ -17,10 +17,20 @@ apresentar_problemas(Texto,Opcoes,Explicacao) :-
     obter_informacao_facto(FactoInicial,_,Texto,Opcoes,Explicacao),
     criar_ultimo_facto.
 
+% Obter a próxima questão ou conclusão
+diagnosticar_resolver_problema(sugestao_ack(S),Tipo,Texto,Opcoes,Explicacao) :-
+    cria_facto(sugestao_ack(S),_,_),
+    processar_acao(sugestao_ack(S),Tipo,Texto,Opcoes,Explicacao).
+
+% Obter a próxima questão ou conclusão
 diagnosticar_resolver_problema(resposta(Q,A),Tipo,Texto,Opcoes,Explicacao) :-
     cria_facto(resposta(Q,A),_,_),
+    processar_acao(resposta(Q,A),Tipo,Texto,Opcoes,Explicacao).
+
+% Processar ação (pode ser uma resposta ou sugestão)
+processar_acao(Acao,Tipo,Texto,Opcoes,Explicacao) :-
     regra ID se LHS entao RHS,
-    dispara_regra(resposta(Q,A),ID,LHS,RHS),
+    dispara_regra(Acao,ID,LHS,RHS),
     ultimo_facto(N),
     facto(N,ProximoPasso),
     obter_informacao_facto(ProximoPasso,Tipo,Texto,Opcoes,Explicacao),

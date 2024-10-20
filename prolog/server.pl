@@ -48,12 +48,12 @@ inicio(Request) :-
 
 diagnosticar_resolver(Request) :-
         http_parameters(Request,
-                        [ answer(RespostaURL, [])
+                        [ action(AcaoURL, [])
                         ]),
             
-        term_string(Resposta, RespostaURL),
+        term_string(Acao, AcaoURL),
 
-        (   diagnosticar_resolver_problema(Resposta,Tipo,Texto,Opcoes,Explicacao)
+        (   diagnosticar_resolver_problema(Acao,Tipo,Texto,Opcoes,Explicacao)
         ->  term_string(Tipo,TipoString),
             term_string(Texto,TextoString),
             term_string(Explicacao,ExplicacaoString),
