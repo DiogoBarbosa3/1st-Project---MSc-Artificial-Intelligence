@@ -1,5 +1,6 @@
 export interface TextDTO {
   text: string,
   options: string[],
-  type: string
+  type: string,
+  explanation: string
 }

@@ -16,10 +16,14 @@ export const fetchInitialQuestion = async (api: string) :Promise<InitialQuestion
 };
 
 // Requests the first question
-export const fetchNextQuestion = async (api: string, question: string, option: string) : Promise<TextDTO> => {
+export const fetchNextQuestion = async (api: string, question: string, option: string, type: string = 'pergunta') : Promise<TextDTO> => {
+  console.log(type);
   const baseURL = getBaseURL(api);
-  const answer = `resposta("${question}","${option}")`
-  const response = await fetch(`${baseURL}/DiagnoseAndSolve?action=${answer}`);
+  const parameter = getParamenter(type);
+  const action = `action=${parameter}("${question}","${option}")`
+  console.log(parameter);
+  console.log(action);
+  const response = await fetch(`${baseURL}/DiagnoseAndSolve?${action}`);
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -34,3 +38,13 @@ const getBaseURL = (api: string) : string => {
   else return <string>appConfig.DroolsApi;
 }
 
+const getParamenter = (type: string) : string => {
+  switch (type) {
+    case 'sugestao':
+      return 'sugestao_ack'
+    case 'pergunta':
+      return 'resposta'
+    default:
+      return ''
+  }
+}

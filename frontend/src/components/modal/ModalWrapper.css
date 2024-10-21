@@ -1,0 +1,40 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Gray out the background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-container {
+    background-color: white;
+    border-radius: 8px;
+    width: 300px; /* Default for smaller screens */
+    max-width: 90%; /* Ensures modal doesn't exceed 90% of the screen width */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Media query for larger screens */
+@media (min-width: 768px) {
+    .modal-container {
+        width: 60%; /* Adjust width for tablet-sized screens */
+    }
+}
+
+@media (min-width: 1024px) {
+    .modal-container {
+        width: 40%; /* Adjust width for larger screens */
+    }
+}
+
+@media (min-width: 1440px) {
+    .modal-container {
+        width: 30%; /* Adjust width for very large screens */
+    }
+}
+

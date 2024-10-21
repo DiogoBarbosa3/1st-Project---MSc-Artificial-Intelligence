@@ -3,3 +3,21 @@
     color: #0a414a;
     font-size: 130%;
 }
+
+.question-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Keeps both icon and answer aligned to the right */
+}
+
+.info-button {
+    margin-left: 10px; /* Optional: Space between question and button */
+    background: none; /* Remove default button styles */
+    border: none; /* Remove border */
+    cursor: pointer; /* Change cursor to pointer */
+}
+
+.info-button img {
+    width: 20px;
+    height: 20px;
+}

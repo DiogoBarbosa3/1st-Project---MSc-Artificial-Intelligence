@@ -1,0 +1,17 @@
+.modal-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.modal-footer button {
+    padding: 10px 20px;
+    background-color: #0f606b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-footer button:hover {
+    background-color: #0c8d9e;
+}

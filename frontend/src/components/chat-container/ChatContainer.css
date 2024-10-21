@@ -54,3 +54,7 @@
 .conclusion-button:hover {
     background-color: #0c8d9e;
 }
+
+body.modal-open {
+    overflow: hidden;
+}
