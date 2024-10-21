@@ -32,8 +32,6 @@ public class DroolsUtils {
 
     public static Object getLatestOutput() {
         KieSession session = DroolsSingleton.getInstance().getKieSession();
-     // GET all objs
-        List<Object> all = new ArrayList<>(session.getObjects());
 
         List<Object> outputs = session.getObjects()
                 .stream()
@@ -61,7 +59,6 @@ public class DroolsUtils {
         // Try to get the conclusion
         Conclusion conclusion = getConclusion();
         if (conclusion != null) {
-            conclusion.type = "conclusao";
             LOGGER.info("Conclusion found: {}", conclusion);
             return conclusion;
         }

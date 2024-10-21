@@ -9,6 +9,7 @@ public class Question {
     private final List<String> options;
     // The timestamp for the question
     private final long timestamp;
+    private final String type = "pergunta";
 
     public Question(String text, List<String> options) {
         this.text = text;
