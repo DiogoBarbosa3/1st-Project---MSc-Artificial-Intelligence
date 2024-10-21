@@ -1,9 +1,9 @@
 regra f01
-    se [resposta("Qual é o problema?","Funcionário, associado a uma venda, não reconhecido pelo sistema")]
+    se [resposta("Qual é o problema?","Funcionário, associado a uma venda, não é reconhecido pelo sistema")]
     entao [cria_facto(pergunta("Possui dados referentes à fatura?", 2, 1))].
 
 regra f02
-    se [resposta("Qual é o problema?","Não consegue efetuar devolução, sistema não reconhece funcionário")]
+    se [resposta("Qual é o problema?","Não é possível efetuar devolução, sistema não reconhece funcionário")]
     entao [cria_facto(pergunta("Possui dados referentes à fatura?", 2, 1))].
 
 regra f1

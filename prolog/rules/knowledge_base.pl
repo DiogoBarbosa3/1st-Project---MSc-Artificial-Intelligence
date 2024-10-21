@@ -2,17 +2,20 @@
 :- [scanner].
 :- [funcionario_venda].
 :- [impressora].
+:- [lista_preco].
 
 % opcoes_resposta(Numero, [Opcoes])
-opcoes_resposta(1, [%Scanner
+opcoes_resposta(1, [% Scanner
                     "Scanner não lê artigo", 
                     "Scanner não funciona", 
-                    %
-                    "Funcionário, associado a uma venda, não reconhecido pelo sistema", 
-                    "Não consegue efetuar devolução, sistema não reconhece funcionário",
-                    %Impressora
+                    % Funcionário
+                    "Funcionário, associado a uma venda, não é reconhecido pelo sistema", 
+                    "Não é possível efetuar devolução, sistema não reconhece funcionário",
+                    % Impressora
                     "Impressora não imprime/funciona",
-                    "Luz da impressora apagada"
+                    "Luz da impressora apagada",
+                    % ListaPreço
+                    "Preço em loja diferente do sistema"
                     ]).
 opcoes_resposta(2, ["Sim", "Não"]).
 
