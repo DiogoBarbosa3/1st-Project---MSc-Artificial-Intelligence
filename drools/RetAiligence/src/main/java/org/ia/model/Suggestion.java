@@ -5,6 +5,7 @@ public class Suggestion {
     private final String suggestion;
     // The timestamp of the suggestion
     private final long timestamp;
+    private final String type = "sugestao";
 
     public Suggestion(String suggestion) {
         this.suggestion = suggestion;

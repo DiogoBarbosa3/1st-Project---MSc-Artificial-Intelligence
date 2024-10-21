@@ -3,7 +3,7 @@ package org.ia.model;
 public class Conclusion {
     // The conclusion message
     private final String text;
-    public String type;
+    private final String type = "conclusao";
 
     public Conclusion(String message) {
         this.text = message;

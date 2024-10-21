@@ -1,13 +1,13 @@
 regra p01
     se [resposta("Qual é o problema?","Preço de produto em loja diferente do sistema")]
-    entao [cria_facto(pergunta("O Produto possui alguma campanha de desconto associada no backoffice do POS?", 2, 1))].
+    entao [cria_facto(pergunta("O Produto possui alguma campanha de desconto associada no backoffice do POS (Point-of-Sale)?", 2, 1))].
 
 regra p1
-    se [resposta("O Produto possui alguma campanha de desconto associada no backoffice do POS?","Não")]
+    se [resposta("O Produto possui alguma campanha de desconto associada no backoffice do POS (Point-of-Sale)?","Não")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos"))].
 
 regra p2
-    se [resposta("O Produto possui alguma campanha de desconto associada no backoffice do POS?","Sim")]
+    se [resposta("O Produto possui alguma campanha de desconto associada no backoffice do POS (Point-of-Sale)?","Sim")]
     entao [cria_facto(pergunta("O prazo de validade da campanha está definido corretamente?", 2, 1))].
 
 regra p3
