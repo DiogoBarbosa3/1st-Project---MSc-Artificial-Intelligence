@@ -10,7 +10,7 @@ opcoes_resposta(1, [% Scanner
                     "Scanner não funciona", 
                     % Funcionário
                     "Funcionário, associado a uma venda, não é reconhecido pelo sistema", 
-                    "Não é possível efetuar devolução, sistema não reconhece funcionário",
+                    "Não é possível efetuar devolução, o sistema não reconhece funcionário",
                     % Impressora
                     "Impressora não imprime/funciona",
                     "Luz da impressora apagada",
