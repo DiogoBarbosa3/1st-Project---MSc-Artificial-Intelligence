@@ -160,7 +160,7 @@ rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produt
                                            + "nº de produtos associados a campanhas é igual à DB  do cliente?",
                                       answer == "Não")
     then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de periotos");
+        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
         insert(conclusion);
 end
 
@@ -186,6 +186,6 @@ rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produt
                                           +" nº de produtos associados a campanhas é igual à DB do cliente?",
                                       answer == "Não")
     then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de periotos");
+        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
         insert(conclusion);
 end
