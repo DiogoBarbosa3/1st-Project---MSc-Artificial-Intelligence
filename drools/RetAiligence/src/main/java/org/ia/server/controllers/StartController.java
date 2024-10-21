@@ -51,7 +51,7 @@ public class StartController implements HttpHandler {
         DroolsUtils.triggerStart();
 
         // Get the latest question
-        Question question = DroolsUtils.getLatestQuestion();
+        Object question = DroolsUtils.getLatestOutput();
 
         // Question to json
         String questionJson = ServerUtils.createJsonResponse(question);

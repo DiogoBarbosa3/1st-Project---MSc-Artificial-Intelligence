@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import org.ia.model.Question;
 import org.ia.model.Response;
+import org.ia.model.SuggestionAck;
 import org.ia.server.controllers.DiagnoseAndSolveController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -73,8 +74,8 @@ public class ServerUtils {
         String question = questionAndAnswer[0].replace("\"", "");
         String answer = questionAndAnswer[1].replace("\"", "");
 
-        // Replace answer=resposta( with an empty string
-        question = question.replace("answer=resposta(", "");
+        // Replace action=resposta( with an empty string
+        question = question.replace("action=resposta(", "");
         // Replace ) with an empty string
         answer = answer.replace(")", "");
 
@@ -83,5 +84,33 @@ public class ServerUtils {
 
         // Return a new Response object
         return new Response(question, answer);
+    }
+
+    /**
+     * Converts a {@link HttpExchange} object to a {@link SuggestionAck} object.
+     *
+     * @param exchange the {@link HttpExchange} object to be converted to a {@link SuggestionAck} object.
+     * @return a {@link SuggestionAck} object converted from the provided {@link HttpExchange} object.
+     */
+    public static SuggestionAck getSuggestionAck(HttpExchange exchange) {
+        // Get the request uri
+        String suggestionAckString = exchange.getRequestURI().getQuery();
+
+        // Replace action=sugestao_ack( and ) with an empty string
+        suggestionAckString = suggestionAckString.replace("action=sugestao_ack(", "").replace(")", "");
+
+        // Replace any present double quotes with an empty string
+        suggestionAckString = suggestionAckString.replace("\"", "");
+
+        // Return a new SuggestionAck object
+        return new SuggestionAck(suggestionAckString);
+    }
+
+    public static boolean isRequestSuggestionAck(HttpExchange exchange) {
+        // Get the request uri
+        String requestUri = exchange.getRequestURI().getQuery();
+
+        // Check if the request uri contains the action=sugestao_ack string
+        return requestUri.contains("action=sugestao_ack");
     }
 }

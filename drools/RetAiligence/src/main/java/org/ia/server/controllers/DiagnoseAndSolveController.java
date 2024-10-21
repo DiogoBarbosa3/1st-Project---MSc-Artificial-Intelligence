@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpHandler;
 
 import org.ia.model.Conclusion;
 import org.ia.model.Response;
+import org.ia.model.SuggestionAck;
 import org.ia.server.DroolsSingleton;
 import org.ia.server.DroolsUtils;
 import org.ia.server.ServerUtils;
@@ -55,6 +56,13 @@ public class DiagnoseAndSolveController implements HttpHandler {
     }
 
     private void handlePost(HttpExchange exchange) throws IOException {
+        // Before trying to get the user's response, check if a SuggestionAck was received instead
+        if (ServerUtils.isRequestSuggestionAck(exchange)) {
+            SuggestionAck suggestionAck = ServerUtils.getSuggestionAck(exchange);
+            handleUserInput(suggestionAck, exchange);
+            return;
+        }
+
         // Get the user's response and handle errors if no response is found
         Response response = getUserResponse(exchange);
         if (response == null) {
@@ -62,7 +70,7 @@ public class DiagnoseAndSolveController implements HttpHandler {
         }
 
         // Handle the user's response
-        handleUserResponse(response, exchange);
+        handleUserInput(response, exchange);
     }
 
     // Retrieves the user's response from the HTTP exchange
@@ -78,25 +86,25 @@ public class DiagnoseAndSolveController implements HttpHandler {
         }
     }
 
-    // Adds the user's response to the Drools working memory
-    private void handleUserResponse(Response response, HttpExchange exchange) throws IOException {
-        Object questionOrConclusion = DroolsUtils.handleResponseInput(response);
+    // Adds the user's input to the Drools working memory
+    private void handleUserInput(Object input, HttpExchange exchange) throws IOException {
+        Object output = DroolsUtils.handleInput(input);
         // Check if a question or conclusion was returned
-        if (questionOrConclusion == null) {
-            LOGGER.error("Internal Server Error - No Question or Conclusion Found");
-            ServerUtils.sendHttpResponse(exchange, 500, "No Question or Conclusion Found");
+        if (output == null) {
+            LOGGER.error("Internal Server Error - No Output Found");
+            ServerUtils.sendHttpResponse(exchange, 500, "No Output Found");
         }
 
         // Check if the returned object is a conclusion
-        if (questionOrConclusion instanceof Conclusion) {
-            String conclusionJson = ServerUtils.createJsonResponse(questionOrConclusion);
+        if (output instanceof Conclusion) {
+            String conclusionJson = ServerUtils.createJsonResponse(output);
             ServerUtils.sendHttpResponse(exchange, 200, conclusionJson);
             LOGGER.info("Conclusion sent: {}", conclusionJson);
             return;
         }
 
         // Send the next question
-        ServerUtils.sendHttpResponse(exchange, 200, ServerUtils.createJsonResponse(questionOrConclusion));
-        LOGGER.info("Question sent: {}", questionOrConclusion);
+        ServerUtils.sendHttpResponse(exchange, 200, ServerUtils.createJsonResponse(output));
+        LOGGER.info("Output sent: {}", output);
     }
 }

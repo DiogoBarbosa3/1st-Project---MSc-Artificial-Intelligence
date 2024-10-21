@@ -12,10 +12,10 @@ when
 then
     // Create the options list
     List<String> options = Arrays.asList("Scanner não funciona",
-                                         //Impressora
                                          "Impressora não imprime/funciona",
                                          "Luz da impressora apagada",
-                                         "Preço Loja Diferente Do Sistema"
+                                         "Preço Loja Diferente Do Sistema",
+                                         "Teste"
                                          );
     // Create and insert the first question
     Question question = new Question("Qual é o problema?", options);
