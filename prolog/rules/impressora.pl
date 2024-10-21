@@ -3,8 +3,8 @@ regra i01
     entao [cria_facto(pergunta("A luz da impressora está ligada?", 2, 1))].
 
 regra i02
-    se [resposta("Qual é o problema?","Luz da impressora apagada")]
-    entao [cria_facto(pergunta("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", 2, 1))].
+    se [resposta("Qual é o problema?","Luz da impressora está apagada")]
+    entao [cria_facto(pergunta("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?", 2, 1))].
 
 regra i1
     se [resposta("A luz da impressora está ligada?","Sim")]
@@ -12,14 +12,14 @@ regra i1
 
 regra i2
     se [resposta("A luz da impressora está ligada?","Não")]
-    entao [cria_facto(pergunta("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", 2, 1))].
+    entao [cria_facto(pergunta("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?", 2, 1))].
 
 regra i3
-    se [resposta("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?","Sim")]
+    se [resposta("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra i4
-    se [resposta("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?","Não")]
+    se [resposta("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?","Não")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos"))].
 
 regra i5
@@ -36,35 +36,35 @@ regra i7
 
 regra i8
     se [resposta("Colocar novo rolo de papel. Resolveu?","Não")]
-    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", 2, 1))].
+    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos com a impressora desligada). Resolveu?", 2, 1))].
 
 regra i9
     se [resposta("O papel está bem colocado?","Sim")]
-    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", 2, 1))].
+    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos com a impressora desligada). Resolveu?", 2, 1))].
 
 regra i10
     se [resposta("O papel está bem colocado?","Não")]
-    entao [cria_facto(pergunta("Colocar o papel corretamente. Resolveu?", 2, 1))].
+    entao [cria_facto(pergunta("Colocar o rolo de papel corretamente. Resolveu?", 2, 1))].
 
 regra i11
-    se [resposta("Colocar o papel corretamente. Resolveu?","Sim")]
+    se [resposta("Colocar o rolo de papel corretamente. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra i12
-    se [resposta("Colocar o papel corretamente. Resolveu?","Não")]
-    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", 2, 1))].
+    se [resposta("Colocar o rolo de papel corretamente. Resolveu?","Não")]
+    entao [cria_facto(pergunta("Desligar e ligar a impressora (esperar 10 segundos com a impressora desligada). Resolveu?", 2, 1))].
 
 regra i13
-    se [resposta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?","Sim")]
+    se [resposta("Desligar e ligar a impressora (esperar 10 segundos com a impressora desligada). Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra i14
-    se [resposta("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?","Não")]
+    se [resposta("Desligar e ligar a impressora (esperar 10 segundos com a impressora desligada). Resolveu?","Não")]
     entao [cria_facto(pergunta("Cabos estão bem ligados atrás da impressora?", 2, 1))].
 
 regra i15
     se [resposta("Cabos estão bem ligados atrás da impressora?","Sim")]
-    entao [cria_facto(pergunta("Ipad está a carregar?", 2, 1))].
+    entao [cria_facto(pergunta("O Ipad está a carregar?", 2, 1))].
 
 regra i16
     se [resposta("Cabos estão bem ligados atrás da impressora?","Não")]
@@ -76,22 +76,22 @@ regra i17
 
 regra i18
     se [resposta("Ligar os cabos atrás da impressora. Resolveu?","Não")]
-    entao [cria_facto(pergunta("Ipad está a carregar?", 2, 1))].
+    entao [cria_facto(pergunta("O Ipad está a carregar?", 2, 1))].
 
 regra i19
-    se [resposta("Ipad está a carregar?","Sim")]
+    se [resposta("O Ipad está a carregar?","Sim")]
     entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2, 1))].
 
 regra i20
-    se [resposta("Ipad está a carregar?","Não")]
-    entao [cria_facto(pergunta("Ligar cabo entre o Ipad e a impressora. Resolveu?", 2, 1))].
+    se [resposta("O Ipad está a carregar?","Não")]
+    entao [cria_facto(pergunta("Ligar o cabo entre o Ipad e a impressora. Resolveu?", 2, 1))].
 
 regra i21 
-    se [resposta("Ligar cabo entre o Ipad e a impressora. Resolveu?","Sim")]
+    se [resposta("Ligar o cabo entre o Ipad e a impressora. Resolveu?","Sim")]
     entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra i22 
-    se [resposta("Ligar cabo entre o Ipad e a impressora. Resolveu?","Não")]
+    se [resposta("Ligar o cabo entre o Ipad e a impressora. Resolveu?","Não")]
     entao [cria_facto(pergunta("A impressora e o POS têm ligação entre elas?", 2, 1))].
 
 regra i23

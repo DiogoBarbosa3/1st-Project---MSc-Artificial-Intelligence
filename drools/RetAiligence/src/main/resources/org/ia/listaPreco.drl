@@ -160,7 +160,7 @@ rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produt
                                            + "nº de produtos associados a campanhas é igual à DB  do cliente?",
                                       answer == "Não")
     then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de periotos");
+        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
         insert(conclusion);
 end
 
@@ -178,7 +178,7 @@ rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produt
         insert(conclusion);
 end
 
-rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Não"
+rule "P12 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Não"
     when
         $response : Response(question == "Atualizar a password, fazer update a tabela price_lists na DB do cliente"
                                           +" Executar processo de integração produto DAG PRODUCT-GROUP "
@@ -186,6 +186,6 @@ rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produt
                                           +" nº de produtos associados a campanhas é igual à DB do cliente?",
                                       answer == "Não")
     then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de periotos");
+        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
         insert(conclusion);
 end

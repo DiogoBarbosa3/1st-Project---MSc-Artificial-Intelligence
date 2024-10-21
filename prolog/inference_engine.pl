@@ -11,10 +11,10 @@
 :- [utils].
 
 % Obter a 1ª questão (Seleção de Problema)
-apresentar_problemas(Texto,Opcoes,Explicacao) :-
+apresentar_problemas(Texto,Opcoes) :-
     reset,
     facto(1,FactoInicial),
-    obter_informacao_facto(FactoInicial,_,Texto,Opcoes,Explicacao),
+    obter_informacao_facto(FactoInicial,_,Texto,Opcoes,_),
     criar_ultimo_facto.
 
 % Obter a próxima questão ou conclusão
@@ -51,15 +51,17 @@ obter_informacao_facto(Passo,Tipo,Texto,Opcoes,Explicacao) :-
         explicacao_porque(NumeroExplicacao,Explicacao)
     ; Passo = conclusao(Texto) ->
         Tipo = "conclusao",
-        Opcoes = []). % Não há opções para uma conclusão
+        Opcoes = [] % Não há opções para uma conclusão
+    ; Passo = sugestao(Texto,NumeroExplicacao) ->
+        Tipo = "sugestao",
+        Opcoes = [],
+        explicacao_porque(NumeroExplicacao,Explicacao)). % Não há opções para uma sugestao
 
 dispara_regra(Facto,ID,LHS,RHS) :-
     facto_esta_numa_condicao(Facto,LHS),
     verifica_condicoes(LHS,LFactos),
     concluir(RHS,ID,LFactos),
     !.
-
-res_dispara_regra(_,_,_,_,_) :- write('Nao foi possivel inferir nada'),nl.
 
 facto_esta_numa_condicao(F,[F  e _]).
 facto_esta_numa_condicao(F,[avalia(F1)  e _]):- F=..[X,X1|_],F1=..[X,X1|_].
