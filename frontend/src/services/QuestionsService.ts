@@ -19,7 +19,7 @@ export const fetchInitialQuestion = async (api: string) :Promise<InitialQuestion
 export const fetchNextQuestion = async (api: string, question: string, option: string) : Promise<TextDTO> => {
   const baseURL = getBaseURL(api);
   const answer = `resposta("${question}","${option}")`
-  const response = await fetch(`${baseURL}/DiagnoseAndSolve?answer=${answer}`);
+  const response = await fetch(`${baseURL}/DiagnoseAndSolve?action=${answer}`);
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
