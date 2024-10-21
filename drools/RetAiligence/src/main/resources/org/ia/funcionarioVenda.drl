@@ -1,0 +1,54 @@
+package org.ia;
+import org.ia.model.Question;
+import org.ia.model.Conclusion;
+import org.ia.model.Response;
+import java.util.Arrays;
+import java.util.List
+import org.ia.model.Suggestion;
+import org.ia.model.SuggestionAck;
+
+rule "F01 - Funcionário, associado a uma venda, não é reconhecido pelo sistema"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Funcionário, associado a uma venda, não é reconhecido pelo sistema")
+then
+    Question nextQuestion = new Question("Possui dados referentes à fatura?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
+end
+
+rule "F02 - Não é possível efetuar devolução, sistema não reconhece funcionário"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Não é possível efetuar devolução, sistema não reconhece funcionário")
+then
+    Question nextQuestion = new Question("Possui dados referentes à fatura?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
+end
+
+rule "F1 - Possui dados referentes à fatura? Não"
+when
+    $response : Response(question == "Possui dados referentes à fatura?", answer == "Não")
+then
+    Suggestion nextSuggestion = new Suggestion("Pedir à loja informação da fatura");
+    insert(nextSuggestion);
+end
+
+rule "F2 - Pedir à loja informação da fatura"
+when
+    $suggestion : SuggestionAck(suggestionAck == "Pedir à loja informação da fatura")
+then
+    Suggestion nextSuggestion = new Suggestion("Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair identificador do funcionário associado");
+    insert(nextSuggestion);
+end
+
+rule "F3 - Possui dados referentes à fatura? Sim"
+when
+    $response : Response(question == "Possui dados referentes à fatura?", answer == "Não é possível efetuar devolução, sistema não reconhece funcionário")then
+    Suggestion nextSuggestion = new Suggestion("Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair identificador do funcionário associado");
+    insert(nextSuggestion);
+end
+
+rule "F4 - Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair identificador do funcionário associado?"
+when
+    $suggestion : SuggestionAck(suggestionAck == "Possui dados referentes à fatura?")then
+    Suggestion nextSuggestion = new Suggestion("Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair identificador do funcionário associado");
+    insert(nextSuggestion);
+end

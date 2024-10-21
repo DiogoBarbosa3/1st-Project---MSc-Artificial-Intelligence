@@ -15,7 +15,9 @@ then
                                          "Impressora não imprime/funciona",
                                          "Luz da impressora apagada",
                                          "Preço Loja Diferente Do Sistema",
-                                         "Teste"
+                                         "Teste",
+                                         "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
+                                         "Não é possível efetuar devolução, sistema não reconhece funcionário"
                                          );
     // Create and insert the first question
     Question question = new Question("Qual é o problema?", options);
