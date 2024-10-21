@@ -20,7 +20,7 @@ opcoes_resposta(1, [% Scanner
 opcoes_resposta(2, ["Sim", "Não"]).
 
 % explicacao_porque(Numero, Explicacao)
-explicacao_porque(1, "É necessário associar um problema a um tema para serem determinados os passos a seguir.").
+explicacao_porque(1, "Quando não é possível resolver um tema, é necessário entrar em contato com um membro da equipa de peritos.").
 
 % facto(Numero, Pergunta/Conclusao/Sugestao/Sugestao_ACK)
 facto(1, pergunta("Qual é o problema?", 1, 1)).

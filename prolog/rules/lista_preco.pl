@@ -16,7 +16,7 @@ regra p3
 
 regra p4
     se [resposta("O prazo de validade da campanha está definido corretamente?","Não")]
-    entao [cria_facto(sugestao("Realizar o update na tabela 'price_list' na DB do cliente para corrigir o prazo de validade. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP", 2, 1))].
+    entao [cria_facto(sugestao("Realizar o update na tabela 'price_list' na DB do cliente para corrigir o prazo de validade. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP", 1))].
 
 regra p5
     se [sugestao_ack("Realizar o update na tabela 'price_list' na DB do cliente para corrigir o prazo de validade. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP")]
@@ -36,7 +36,7 @@ regra p8
 
 regra p9
     se [resposta("A password associada à campanha é 'PWD'?","Não")]
-    entao [cria_facto(sugestao("Realizar o update na tabela 'price_list' na DB do cliente para corrigir a password. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP"))].
+    entao [cria_facto(sugestao("Realizar o update na tabela 'price_list' na DB do cliente para corrigir a password. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP", 1))].
 
 regra p10
     se [sugestao_ack("Realizar o update na tabela 'price_list' na DB do cliente para corrigir a password. Após isto, executar processo de integração de produtos, DAG PRODUCT-GROUP")]
