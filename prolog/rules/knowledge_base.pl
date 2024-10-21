@@ -15,7 +15,7 @@ opcoes_resposta(1, [% Scanner
                     "Impressora não imprime/funciona",
                     "Luz da impressora apagada",
                     % ListaPreço
-                    "Preço em loja diferente do sistema"
+                    "Preço de produto em loja diferente do sistema"
                     ]).
 opcoes_resposta(2, ["Sim", "Não"]).
 
