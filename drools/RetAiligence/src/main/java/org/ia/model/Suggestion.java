@@ -3,8 +3,8 @@ package org.ia.model;
 public class Suggestion {
     private static final String DEFAULT_EXPLANATION = "Alinhar com o Prolog.";
 
-    // The suggestion
-    private final String suggestion;
+    // The suggestion text
+    private final String text;
     // The timestamp of the suggestion
     private final long timestamp;
     // The explanation for the suggestion
@@ -12,12 +12,12 @@ public class Suggestion {
     private final String type = "sugestao";
 
     public Suggestion(String suggestion) {
-        this.suggestion = suggestion;
+        this.text = suggestion;
         timestamp = System.currentTimeMillis();
     }
 
     public Suggestion(String suggestion, String explanation) {
-        this.suggestion = suggestion;
+        this.text = suggestion;
         this.explanation = explanation;
         timestamp = System.currentTimeMillis();
     }
@@ -27,10 +27,10 @@ public class Suggestion {
     }
 
     public String getSuggestion() {
-        return suggestion;
+        return text;
     }
 
     public String toString() {
-        return "Suggestion: " + suggestion;
+        return "Suggestion: " + text;
     }
 }
