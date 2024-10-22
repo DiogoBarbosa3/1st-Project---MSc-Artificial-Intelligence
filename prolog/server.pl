@@ -40,7 +40,7 @@ inicio(Request) :-
 
             % Send the response in JSON format
             format('Content-type: application/json~n~n'),
-            format('{"text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
+            format('{"type": "pergunta", "text": ~w, "options": ~w}',[TextoString,OpcoesJSON])
         ; % Error
             error_handler('Inference failed for presenting problems')
         ).
