@@ -4,7 +4,7 @@ public class Suggestion {
     private static final String DEFAULT_EXPLANATION = "Alinhar com o Prolog.";
 
     // The suggestion
-    private final String suggestion;
+    private final String text;
     // The timestamp of the suggestion
     private final long timestamp;
     // The explanation for the suggestion
@@ -17,7 +17,7 @@ public class Suggestion {
     }
 
     public Suggestion(String suggestion, String explanation) {
-        this.suggestion = suggestion;
+        this.text = suggestion;
         this.explanation = explanation;
         timestamp = System.currentTimeMillis();
     }
