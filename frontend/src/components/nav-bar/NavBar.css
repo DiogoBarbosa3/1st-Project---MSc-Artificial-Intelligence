@@ -6,6 +6,7 @@
     align-items: center;
     background-color: #e1eef1;
     padding: 10px 20px;
+    box-shadow: 0 2px 2px -2px #b0b0b0; /* 1px solid black border at the bottom */
 }
 
 .navbar-logo {

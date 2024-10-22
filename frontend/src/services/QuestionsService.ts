@@ -1,6 +1,10 @@
 import {appConfig} from "./ConfigService";
 import {TextDTO} from "../dtos/TextDTO";
 import {InitialQuestionDTO} from "../dtos/InitialQuestionDTO";
+import {QuestionType} from "../components/question/types/QuestionType";
+import {PerguntaType} from "../components/question/types/PerguntaType";
+import {SugestaoType} from "../components/question/types/SugestaoType";
+import {ConclusaoType} from "../components/question/types/ConclusaoType";
 
 // Requests known problems
 export const fetchInitialQuestion = async (api: string) :Promise<InitialQuestionDTO> => {
@@ -16,13 +20,10 @@ export const fetchInitialQuestion = async (api: string) :Promise<InitialQuestion
 };
 
 // Requests the first question
-export const fetchNextQuestion = async (api: string, question: string, option: string, type: string = 'pergunta') : Promise<TextDTO> => {
-  console.log(type);
+export const fetchNextQuestion = async (api: string, question: string | undefined, option: string | undefined, type: string = 'pergunta') : Promise<TextDTO> => {
   const baseURL = getBaseURL(api);
-  const parameter = getParamenter(type);
-  const action = `action=${parameter}("${question}","${option}")`
-  console.log(parameter);
-  console.log(action);
+  const paramenter = getParamenter(type, question, option);
+  const action = `action=${paramenter}`;
   const response = await fetch(`${baseURL}/DiagnoseAndSolve?${action}`);
 
   if (!response.ok) {
@@ -33,17 +34,30 @@ export const fetchNextQuestion = async (api: string, question: string, option: s
   return await response.json();
 };
 
+export const getQuestionType = (type: string | undefined): QuestionType => {
+  switch (type) {
+    case 'pergunta':
+      return new PerguntaType();
+    case 'sugestao':
+      return new SugestaoType();
+    case 'conclusao':
+      return new ConclusaoType();
+    default:
+      throw new Error('Unknown question type');
+  }
+};
+
 const getBaseURL = (api: string) : string => {
   if (api == "Prolog") return <string>appConfig.PrologApi;
   else return <string>appConfig.DroolsApi;
 }
 
-const getParamenter = (type: string) : string => {
+const getParamenter = (type: string, question: string | undefined, option: string | undefined) : string => {
   switch (type) {
     case 'sugestao':
-      return 'sugestao_ack'
+      return `sugestao_ack("${question}")`;
     case 'pergunta':
-      return 'resposta'
+      return `resposta("${question}","${option}")`;
     default:
       return ''
   }
