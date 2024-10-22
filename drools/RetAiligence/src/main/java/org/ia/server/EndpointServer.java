@@ -31,7 +31,8 @@ public class EndpointServer {
             // Create the EndPoints
             server.createContext("/api/v1/RAID/Start", new StartController());
             server.createContext("/api/v1/RAID/DiagnoseAndSolve", new DiagnoseAndSolveController());
-            server.createContext("/api/v1/RAID/WhyExplanation", new WhyController());
+            // Deprecated
+            // server.createContext("/api/v1/RAID/WhyExplanation", new WhyController());
 
             // Start the server
             server.start();

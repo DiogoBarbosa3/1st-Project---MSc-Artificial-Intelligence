@@ -10,7 +10,6 @@ import org.kie.api.runtime.KieSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -18,6 +17,7 @@ import java.util.stream.Collectors;
 public class DroolsUtils {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DroolsUtils.class);
+    @Deprecated
     private static final String DEFAULT_EXPLANATION = "A pergunta foi feita para avançar o diagnóstico. Verifique o próximo passo recomendado.";
 
     public static void triggerStart() {
@@ -73,7 +73,7 @@ public class DroolsUtils {
         return (Conclusion) session.getObjects(new ClassObjectFilter(Conclusion.class)).stream().findFirst().orElse(null);
     }
 
-
+    @Deprecated
     public static String getExplanation() {
         // Get the listener
         RuleExecutionListener listener = DroolsSingleton.getInstance().getRuleExecutionListener();

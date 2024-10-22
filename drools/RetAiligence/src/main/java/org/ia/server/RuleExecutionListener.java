@@ -5,6 +5,7 @@ import org.kie.api.event.rule.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Deprecated
 public class RuleExecutionListener extends DefaultAgendaEventListener {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RuleExecutionListener.class);

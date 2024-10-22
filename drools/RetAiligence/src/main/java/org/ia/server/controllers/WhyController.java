@@ -14,6 +14,7 @@ import java.io.IOException;
 
 import static org.ia.server.ServerUtils.GET_METHOD;
 
+@Deprecated
 public class WhyController implements HttpHandler {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(WhyController.class);
