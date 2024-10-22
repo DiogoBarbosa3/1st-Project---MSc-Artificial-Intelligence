@@ -9,7 +9,8 @@ rule "S0 - Scanner não funciona"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não funciona")
 then
-    Question nextQuestion = new Question("Impressora foi reiniciada?", Arrays.asList("Sim", "Não"));
+    String explanation = "Esta é a solução mais comum para problemas de impressão. Reiniciar a impressora pode resolver o problema.";
+    Question nextQuestion = new Question("Impressora foi reiniciada?", Arrays.asList("Sim", "Não"), explanation);
     insert(nextQuestion);
 end
 

@@ -59,8 +59,9 @@ public class DroolsSingleton {
         }
         // Create a new Kie Session
         this.kieSession = getInstance().kieContainer.newKieSession();
-        RuleExecutionListener listener = new RuleExecutionListener();
-        this.kieSession.addEventListener(listener);
+        // Deprecated
+        // RuleExecutionListener listener = new RuleExecutionListener();
+        // this.kieSession.addEventListener(listener);
         return this.kieSession;
     }
 
@@ -70,6 +71,7 @@ public class DroolsSingleton {
     }
 
     // Get the EventListener of the session
+    @Deprecated
     public RuleExecutionListener getRuleExecutionListener() {
         return (RuleExecutionListener) this.kieSession.getAgendaEventListeners().stream()
                 .filter(RuleExecutionListener.class::isInstance)
