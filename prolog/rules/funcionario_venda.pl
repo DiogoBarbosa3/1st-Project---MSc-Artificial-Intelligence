@@ -72,7 +72,7 @@ regra f16
 
 regra f17
     se [resposta("Efetuar reprocessamento de eventos através do Postman. Resolveu?", "Sim")]
-    entao [cria_facto(conclusao("Caso resolvido"))]. 
+    entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra f18
     se [resposta("Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", "Não")]
@@ -92,4 +92,4 @@ regra f21
 
 regra f22
     se [resposta("Mover as mensagens para voltarem a ser consumidas. Resolveu?", "Sim")]
-    entao [cria_facto(conclusao("Caso resolvido"))].
+    entao [cria_facto(conclusao("Caso Resolvido"))].

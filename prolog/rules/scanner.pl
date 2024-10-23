@@ -32,7 +32,7 @@ regra s6
 
 regra s7
     se [resposta("Reiniciar a impressora novamente.","Resolveu")]
-    entao [cria_facto(conclusao("Caso resolvido."))].
+    entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s8
     se [resposta("Reiniciar a impressora novamente.","Não Resolveu")]
@@ -40,7 +40,7 @@ regra s8
 
 regra s9
     se [resposta("Reconfigurar o scanner, segundo o manual.","Resolveu")]
-    entao [cria_facto(conclusao("Caso resolvido."))].
+    entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s10
     se [resposta("Reconfigurar o scanner, segundo o manual.","Não Resolveu")]
@@ -48,23 +48,25 @@ regra s10
 
 regra s11
     se [resposta("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.","Resolveu")]
-    entao [cria_facto(conclusao("Caso resolvido."))].
+    entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s12
     se [resposta("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.","Não Resolveu")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
 
 regra s13
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Resolveu")]
-    entao [cria_facto(conclusao("Caso resolvido."))].
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Resolveu") e
+        resposta("A impressora foi reiniciada?","Não")]
+    entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s14
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Não Resolveu")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Não Resolveu") e
+        resposta("A impressora foi reiniciada?","Não")]
     entao [cria_facto(pergunta("Os cabos estão ligados corretamente?", "SN", 1))].
 
 regra s15
     se [resposta("Conectar os cabos corretamente.","Resolveu")]
-    entao [cria_facto(conclusao("Caso resolvido"))].
+    entao [cria_facto(conclusao("Caso Resolvido"))].
 
 regra s16
     se [resposta("Conectar os cabos corretamente.","Não Resolveu")]

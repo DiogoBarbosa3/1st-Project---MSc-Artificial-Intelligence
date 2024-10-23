@@ -18,7 +18,7 @@ opcoes_resposta("OPI", [% Funcionário
                     % Nota de crédito
                     "Não é possível utilizar Vale/Voucher",
                     % ListaPreço
-                    "Preço de produto em loja diferente do sistema",
+                    "Preço do produto em loja diferente do sistema",
                     "Produto não está em desconto no sistema",
                     % Scanner
                     "Scanner não lê artigo",
