@@ -11,34 +11,34 @@ interface Option {
 interface QuestionProps {
     question: string,
     options: Option[],
-    value: Option | null; // Can be Option or null if no selection
-    onChange: (option: Option | null) => void; // Function that takes Option or null
-    disableComboBox?: boolean;
-    disableInfoButton?: boolean;
+    value: Option | null;
+    onChange: (option: Option | null) => void;
+    isSelectVisible?: boolean;
+    isIconButtonVisible?: boolean;
     handleInfoClick: () => void;
-    showButton: boolean;
+    isConfirmationButtonVisible: boolean;
     handleShowButtonClick: () => void;
 }
 
 const Question: React.FC<QuestionProps> = ({ question, options, value,
-                                             onChange, disableComboBox, disableInfoButton,
-                                             handleInfoClick, showButton, handleShowButtonClick }) => {
+                                             onChange, isSelectVisible, isIconButtonVisible,
+                                             handleInfoClick, isConfirmationButtonVisible, handleShowButtonClick }) => {
     return (
         <div>
           <div className={'question-wrapper'}>
             <p className="question">{question}</p>
-            {disableInfoButton && <button className="info-button" onClick={handleInfoClick}>
+            {isIconButtonVisible && <button className="info-button" onClick={handleInfoClick}>
               <img src={information} alt="Info Button" />
             </button>}
           </div>
-            {disableComboBox && options && options.length > 0 ? (
+            {isSelectVisible && options && options.length > 0 ? (
                 <Select
                     value={value}
                     onChange={onChange}
                     options={options}
                 />
             ) : null}
-          {showButton ? (
+          {isConfirmationButtonVisible ? (
             <button onClick={handleShowButtonClick}>
               ok
             </button>

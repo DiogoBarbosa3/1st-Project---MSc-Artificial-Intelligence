@@ -1,4 +1,5 @@
 export interface InitialQuestionDTO {
   text: string,
-  options: string[];
+  options: string[],
+  type: string;
 }

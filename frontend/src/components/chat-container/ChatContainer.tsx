@@ -1,180 +1,233 @@
 import React, {useEffect, useState} from 'react';
-import './ChatContainer.css';
+import {fetchInitialQuestion, fetchNextQuestion, getQuestionType} from "../../services/QuestionsService";
 import Question from "../question/Question";
 import Answer from "../answser/Answer";
-import {fetchInitialQuestion, fetchNextQuestion} from "../../services/QuestionsService";
 import {TextDTO} from "../../dtos/TextDTO";
 import ModalWrapper from "../modal/ModalWrapper";
 import ModalHeader from "../modal/ModalHeader";
 import ModalBody from "../modal/ModalBody";
 import ModalFooter from "../modal/ModalFooter";
+import {ConversationStep} from "../question/models/ConversationStep";
+import {Option} from "../question/models/Option";
+import './ChatContainer.css';
 
-interface Option {
-  label: string;
-  value: string;
-}
-
-interface ConversationStep {
-  question: string;
-  options: Option[];
-  selectedOption: Option | null;
-}
 
 interface ChatContainerProps {
-  Api: string
+    Api: string
 }
 
-const ChatContainer: React.FC<ChatContainerProps> = ({ Api }) => {
-  const [currentQuestion, setCurrentQuestion] = useState<TextDTO>();
-  const [disablePreviousComboBox, setDisablePreviousComboBox]
-    = useState<boolean[]>(Array(100).fill(true));
-  const [disableIconButton, setDisableIconButton]
-    = useState<boolean[]>(Array(100).fill(true));
-  const [showButton, setShowButton]
-    = useState<boolean[]>(Array(100).fill(false));
-  const [answer, setAnswer] = useState<(Option | null)[]>(Array(100).fill(null));
-  const [conversationSteps, setConversationSteps] = useState<ConversationStep[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [isConclusion, setIsConclusion] = useState<boolean>(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
+    const [currentQuestion, setCurrentQuestion] = useState<TextDTO>();
+    const [answers, setAnswers] = useState<(Option | null)[]>([]);
+    const [conversationSteps, setConversationSteps] = useState<ConversationStep[]>([]);
+    const [questionProps, setQuestionProps] = useState({
+        isSelectVisible: [true],
+        isConfirmationButtonVisible: [false],
+        isInfoButtonVisible: [false]
+    });
+    const [isConclusion, setIsConclusion] = useState<boolean>(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const fetchProblems = async () => {
-    // Disable first Icon Button
-    disableIconButton[0] = false
-    setDisableIconButton(disableIconButton)
 
-    setLoading(true);
-    try {
-      const problemsData = await fetchInitialQuestion(Api);
-      const problemOptions = problemsData.options.map((problem: string) => ({
-        label: problem,
-        value: problem,
-      }));
+    // When program starts, fetch the initial question
+    useEffect(() => {
+        fetchInitalQuestion();
+    }, []);
 
-      const conversationStep = {
-        question: problemsData.text,
-        options: problemOptions,
-        selectedOption: null,
-      };
-      setConversationSteps([conversationStep]);
-    } catch (error) {
-      console.error("Error fetching known problems:", error);
-    } finally {
-      setLoading(false);
+
+    // Every time an option is selected, retrieve the next question
+    useEffect(() => {
+        if (answers.length === 0) return;
+        retrieveNextQuestion()
+    }, [answers]);
+
+
+    // Every time an option is selected, retrieve the next question
+    useEffect(() => {
+        if (answers.length === 0) return;
+        UpdateQuestionPropsInVisible(conversationSteps.length - 2)
+    }, [currentQuestion]);
+
+
+    // Fetches the InitalQuestion
+    const fetchInitalQuestion = async () => {
+        try {
+            const initialQuestion = await fetchInitialQuestion(Api);
+            const initialQuestionOptions = initialQuestion.options.map((problem: string) => ({
+                label: problem,
+                value: problem,
+            }));
+
+            const conversationStep = {
+                question: initialQuestion.text,
+                options: initialQuestionOptions,
+                type: initialQuestion.type,
+            };
+            setConversationSteps([conversationStep]);
+
+            // Set current question
+            const question: TextDTO = {
+                text: initialQuestion.text,
+                options: initialQuestion.options,
+                type: initialQuestion.type,
+                explanation: ''
+            };
+            setCurrentQuestion(question);
+
+        } catch (error) {
+            console.error("Error fetching initial question:", error);
+        }
+    };
+
+    const addSuggestionAnswer = () => {
+        const answer: Option = {
+            label: "OK",
+            value: "OK"
+        };
+        setAnswers([...answers, answer])
     }
-  };
 
-  useEffect(() => {
-    fetchProblems();
-  }, []);
 
-  useEffect(() => {
-    if (isModalOpen) {
-      document.body.classList.add('modal-open');
-    } else {
-      document.body.classList.remove('modal-open');
+    // Fetches the Next Question
+    const retrieveNextQuestion = async () => {
+        if (answers.length === 0) return;
+        const currentQuestion = conversationSteps[conversationSteps.length - 1]
+        const currentAnswer = answers[answers.length - 1]
+        console.log(answers)
+        const question = await fetchNextQuestion(Api, currentQuestion?.question, currentAnswer?.label, currentQuestion?.type);
+        AddQuestion(question);
     }
-  }, [isModalOpen]);
 
-  const handleSelectChange = async (index: number, selectedOption: Option | null) => {
-    const updatedOptions = [...answer];
-    updatedOptions[index] = selectedOption;
-    setAnswer(updatedOptions);
 
-    if (selectedOption) {
-      const question = await fetchNextQuestion(Api, conversationSteps[index].question, selectedOption.value, currentQuestion?.type);
-      setCurrentQuestion(question);
+    // Adds a question to the list
+    const AddQuestion = (question: TextDTO | undefined) => {
+        if (question == undefined) return;
 
-      setIsConclusion(question.type === "conclusao");
-      showButton[index+1] = question.type === "sugestao"
-      setShowButton(showButton);
+        const conversationStep = {
+            question: question.text,
+            options: question.options
+                ? question.options.map((option) => ({label: option, value: option}))
+                : [],
+            type: question.type,
+        };
 
-      const conversationStep = {
-        question: question.text,
-        options: question.options
-          ? question.options.map((option) => ({ label: option, value: option }))
-          : [],
-        selectedOption: null,
-      };
-
-      setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
-
-      // Disable previous combo box
-      const comboBoxDisables = [...disablePreviousComboBox];
-      comboBoxDisables[index] = false;
-      setDisablePreviousComboBox(comboBoxDisables);
-
-      // Disable previous
-      const iconButtonDisables = [...disableIconButton];
-      iconButtonDisables[index] = false;
-      setDisableIconButton(iconButtonDisables);
-      console.log(index)
+        setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
+        setCurrentQuestion(question);
+        setIsConclusion(question.type === "conclusao");
     }
-  };
 
-  const fetchSuggestion = () => {
 
-  }
+    // Function responsible to handle the selection of an option
+    const handleSelectChange = async (index: number, selectedOption: Option | null) => {
+        if (selectedOption) {
+            // Add Answer
+            const updatedOptions = [...answers];
+            updatedOptions[index] = selectedOption;
+            setAnswers(updatedOptions);
+        }
+    };
 
-  const handleConclusion = async () => {
-    setIsConclusion(false);
-    setConversationSteps([]);
-    setAnswer(Array(100).fill(null));
-    setDisablePreviousComboBox(Array(100).fill(true));
-    await fetchProblems();
-  };
+    const UpdateQuestionPropsInVisible = (index: number) => {
+        // Update previous question
+        setQuestionProps((prev) => ({
+            isSelectVisible: prev.isSelectVisible.map((value, index) =>
+                index === prev.isSelectVisible.length - 1 ? false : value
+            ),
+            isConfirmationButtonVisible: prev.isConfirmationButtonVisible.map((value, index) =>
+                index === prev.isConfirmationButtonVisible.length - 1 ? false : value
+            ),
+            isInfoButtonVisible: prev.isInfoButtonVisible.map((value, index) =>
+                index === prev.isInfoButtonVisible.length - 1 ? false : value
+            ),
+        }));
 
-  const handleInfoButton = () => {
-    setIsModalOpen(true);
-  }
+        // Prepare next question
+        const questionType = getQuestionType(currentQuestion?.type);
+        setQuestionProps((prev) => ({
+            isSelectVisible: addEntryAtIndex(prev.isSelectVisible, index + 1, questionType.isSelectVisible),
+            isConfirmationButtonVisible: addEntryAtIndex(prev.isConfirmationButtonVisible, index + 1, questionType.isConfirmationButtonVisible),
+            isInfoButtonVisible: addEntryAtIndex(prev.isInfoButtonVisible, index + 1, questionType.isInfoButtonVisisble),
+        }));
 
-  const handleClose = () => {
-    setIsModalOpen(false);
-  };
+        printArrayValues();
+    };
 
-  return (
-      <div className="chat-container">
-        <div className="content">
-          {conversationSteps.map((conversationStep, index) => (
-              <div key={index}>
-                <Question
-                    question={conversationStep.question}
-                    options={conversationStep.options}
-                    value={answer[index]}
-                    onChange={(selectedOption) => handleSelectChange(index, selectedOption)}
-                    disableComboBox={disablePreviousComboBox[index]}
-                    disableInfoButton={disableIconButton[index]}
-                    handleInfoClick={handleInfoButton}
-                    showButton={showButton[index]}
-                    handleShowButtonClick={fetchSuggestion}
-                />
+    // Helper function to add an entry at a specific index
+    const addEntryAtIndex = (array: boolean[], index: number, value: boolean) => {
+        // Create a new array based on the old one
+        const newArray = [...array];
+        // Ensure the index is within the bounds of the array
+        if (index >= 0 && index <= newArray.length) {
+            newArray.splice(index, 0, value); // Add the value at the specified index
+        }
+        return newArray;
+    };
 
-                {answer[index] && (
-                    <div className="user-answer">
-                      <Answer answer={answer[index]!.label} />
+    // Function to print the values of the arrays
+    const printArrayValues = () => {
+        console.log("Select Visible Values:", questionProps.isSelectVisible);
+        console.log("Confirmation Button Visible Values:", questionProps.isConfirmationButtonVisible);
+        console.log("Info Button Visible Values:", questionProps.isInfoButtonVisible);
+    };
+
+
+    const handleConclusion = async () => {
+        setIsConclusion(false);
+        setConversationSteps([]);
+        setAnswers([]);
+        setQuestionProps({
+            isSelectVisible: [true],
+            isConfirmationButtonVisible: [false],
+            isInfoButtonVisible: [false],
+        });
+        await fetchInitalQuestion();
+    };
+
+    const handleOpenModal = () => setIsModalOpen(true);
+    const handleCloseModal = () => setIsModalOpen(false);
+
+    return (
+        <div className="chat-container">
+            <div className="content">
+                {conversationSteps.map((conversationStep, index) => (
+                    <div key={index}>
+                        <Question
+                            question={conversationStep.question}
+                            options={conversationStep.options}
+                            value={answers[index]}
+                            onChange={(selectedOption) => handleSelectChange(index, selectedOption)}
+                            isSelectVisible={questionProps.isSelectVisible[index]}
+                            isIconButtonVisible={questionProps.isInfoButtonVisible[index]}
+                            handleInfoClick={handleOpenModal}
+                            isConfirmationButtonVisible={questionProps.isConfirmationButtonVisible[index]}
+                            handleShowButtonClick={addSuggestionAnswer}
+                        />
+
+                        {answers[index] && (
+                            <div className="user-answer">
+                                <Answer answer={answers[index]!.label}/>
+                            </div>
+                        )}
+
+                        {isModalOpen && (
+                            <ModalWrapper onClose={handleCloseModal}>
+                                <ModalHeader onClose={handleCloseModal}/>
+                                <ModalBody content={currentQuestion?.explanation}/>
+                                <ModalFooter onConfirm={handleCloseModal}/>
+                            </ModalWrapper>
+                        )}
                     </div>
-                )}
-
-                {isModalOpen && (
-                  <ModalWrapper onClose={handleClose}>
-                    <ModalHeader onClose={handleClose} />
-                    <ModalBody content={/*currentQuestion?.explanation*/"AQUI APARECERÁ A EXPLANATION, ESTOU A ESCREVER TEXTO PARA OCUPAR ESPAÇO E VOU CONTINUAR ATÉ SER SUFICIENTE E OCUPAR MTUIOOOOOO ESPAÇO"} />
-                    <ModalFooter onConfirm={handleClose} />
-                  </ModalWrapper>
-                )}
-              </div>
-          ))}
-        </div>
-
-        {isConclusion && (
-            <div className="container-conclusion-button">
-              <button className="conclusion-button" onClick={handleConclusion}>Próximo caso</button>
+                ))}
             </div>
-        )}
-      </div>
-  );
-};
 
+            {isConclusion && (
+                <div className="container-conclusion-button">
+                    <button className="conclusion-button" onClick={handleConclusion}>Próximo caso</button>
+                </div>
+            )}
+        </div>
+    );
+};
 
 
 export default ChatContainer;

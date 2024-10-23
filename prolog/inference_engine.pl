@@ -51,7 +51,8 @@ obter_informacao_facto(Passo,Tipo,Texto,Opcoes,Explicacao) :-
         explicacao_porque(NumeroExplicacao,Explicacao)
     ; Passo = conclusao(Texto) ->
         Tipo = "conclusao",
-        Opcoes = [] % Não há opções para uma conclusão
+        Opcoes = [], % Não há opções para uma conclusão
+        Explicacao = ""
     ; Passo = sugestao(Texto,NumeroExplicacao) ->
         Tipo = "sugestao",
         Opcoes = [],
