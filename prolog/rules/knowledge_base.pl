@@ -5,25 +5,32 @@
 :- [lista_preco].
 
 % opcoes_resposta(Numero, [Opcoes])
-opcoes_resposta(1, [% Funcionário
+opcoes_resposta("OPI", [% Funcionário
                     "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
+                    % Nota de crédito
+                    "Geração de código de barras para Vale/Voucher",
+                    "Giftcard '94XONX' não encontrado",
                     % Impressora
                     "Impressora não imprime/funciona",
                     "Luz da impressora apagada",
                     % Funcionário
                     "Não é possível efetuar devolução, o sistema não reconhece funcionário",
+                    % Nota de crédito
+                    "Não é possível utilizar Vale/Voucher",
                     % ListaPreço
                     "Preço de produto em loja diferente do sistema",
                     "Produto não está em desconto no sistema",
                     % Scanner
                     "Scanner não lê artigo",
-                    "Scanner não funciona"
+                    "Scanner não funciona",
+                    % Nota de Credito
+                    "Vale/Voucher não entrou no sistema"
                     ]).
-opcoes_resposta(2, ["Sim", "Não"]).
-opcoes_resposta(3, ["Resolveu", "Não Resolveu"]).
+opcoes_resposta("SN", ["Sim", "Não"]).
+opcoes_resposta("RNR", ["Resolveu", "Não Resolveu"]).
 
 % explicacao_porque(Numero, Explicacao)
 explicacao_porque(1, "Quando não é possível resolver um tema, é necessário entrar em contato com um membro da equipa de peritos.").
 
 % facto(Numero, Pergunta/Conclusao/Sugestao/Sugestao_ACK)
-facto(1, pergunta("Qual é o problema?", 1, 1)).
+facto(1, pergunta("Qual é o problema?", "OPI", 1)).
