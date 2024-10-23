@@ -7,11 +7,10 @@
 % opcoes_resposta(Numero, [Opcoes])
 opcoes_resposta(1, [% Funcionário
                     "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
+                    "Não é possível efetuar devolução, o sistema não reconhece funcionário",
                     % Impressora
                     "Impressora não imprime/funciona",
                     "Luz da impressora apagada",
-                    % Funcionário
-                    "Não é possível efetuar devolução, o sistema não reconhece funcionário",
                     % ListaPreço
                     "Preço de produto em loja diferente do sistema",
                     "Produto não está em desconto no sistema",
