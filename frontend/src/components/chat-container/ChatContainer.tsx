@@ -51,7 +51,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
     // Fetches the InitalQuestion
     const fetchInitalQuestion = async () => {
-        printArrayValues()
         try {
             const initialQuestion = await fetchInitialQuestion(Api);
             const initialQuestionOptions = initialQuestion.options.map((problem: string) => ({
@@ -91,8 +90,10 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
     // Fetches the Next Question
     const retrieveNextQuestion = async () => {
+        if (answers.length === 0) return;
         const currentQuestion = conversationSteps[conversationSteps.length - 1]
         const currentAnswer = answers[answers.length - 1]
+        console.log(answers)
         const question = await fetchNextQuestion(Api, currentQuestion?.question, currentAnswer?.label, currentQuestion?.type);
         AddQuestion(question);
     }
@@ -112,6 +113,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
         setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
         setCurrentQuestion(question);
+        setIsConclusion(question.type === "conclusao");
     }
 
 
@@ -126,7 +128,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     };
 
     const UpdateQuestionPropsInVisible = (index: number) => {
-        console.log(index);
         // Update previous question
         setQuestionProps((prev) => ({
             isSelectVisible: prev.isSelectVisible.map((value, index) =>
@@ -142,21 +143,13 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
         // Prepare next question
         const questionType = getQuestionType(currentQuestion?.type);
-        console.log("question type", currentQuestion?.type, questionType);
-        console.log(currentQuestion)
         setQuestionProps((prev) => ({
             isSelectVisible: addEntryAtIndex(prev.isSelectVisible, index + 1, questionType.isSelectVisible),
             isConfirmationButtonVisible: addEntryAtIndex(prev.isConfirmationButtonVisible, index + 1, questionType.isConfirmationButtonVisible),
             isInfoButtonVisible: addEntryAtIndex(prev.isInfoButtonVisible, index + 1, questionType.isInfoButtonVisisble),
         }));
-        printArrayValues()
-    };
 
-    // Function to print the values of the arrays
-    const printArrayValues = () => {
-        console.log("Select Visible Values:", questionProps.isSelectVisible);
-        console.log("Confirmation Button Visible Values:", questionProps.isConfirmationButtonVisible);
-        console.log("Info Button Visible Values:", questionProps.isInfoButtonVisible);
+        printArrayValues();
     };
 
     // Helper function to add an entry at a specific index
@@ -170,12 +163,24 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
         return newArray;
     };
 
+    // Function to print the values of the arrays
+    const printArrayValues = () => {
+        console.log("Select Visible Values:", questionProps.isSelectVisible);
+        console.log("Confirmation Button Visible Values:", questionProps.isConfirmationButtonVisible);
+        console.log("Info Button Visible Values:", questionProps.isInfoButtonVisible);
+    };
+
 
     const handleConclusion = async () => {
         setIsConclusion(false);
         setConversationSteps([]);
-        setAnswers(Array(100).fill(null));
-        //await fetchProblems();
+        setAnswers([]);
+        setQuestionProps({
+            isSelectVisible: [true],
+            isConfirmationButtonVisible: [false],
+            isInfoButtonVisible: [false],
+        });
+        await fetchInitalQuestion();
     };
 
     const handleOpenModal = () => setIsModalOpen(true);
