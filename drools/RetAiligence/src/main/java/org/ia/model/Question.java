@@ -39,6 +39,14 @@ public class Question {
         return timestamp;
     }
 
+    public String getType() {
+        return type;
+    }
+
+    public List<String> getOptions() {
+        return options;
+    }
+
     public String getExplanation() {
         return explanation;
     }

@@ -30,6 +30,10 @@ public class Suggestion {
         return text;
     }
 
+    public String getExplanation() {
+        return explanation;
+    }
+
     public String toString() {
         return "Suggestion: " + text;
     }

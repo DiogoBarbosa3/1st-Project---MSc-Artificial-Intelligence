@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.List
 import org.ia.model.Suggestion;
 import org.ia.model.SuggestionAck;
-
 import java.util.Arrays;
 
 rule "f01"
