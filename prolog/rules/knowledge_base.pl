@@ -13,7 +13,7 @@ opcoes_resposta("OPI", [% Funcionário
                     "Giftcard '94XONX' não encontrado",
                     % Impressora
                     "Impressora não imprime/funciona",
-                    "Luz da impressora apagada",
+                    "A luz da impressora está apagada",
                     % Funcionário
                     "Não é possível efetuar devolução, o sistema não reconhece o funcionário",
                     % Nota de crédito

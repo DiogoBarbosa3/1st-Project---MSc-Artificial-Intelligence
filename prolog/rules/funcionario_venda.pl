@@ -39,7 +39,7 @@ regra f8
     entao [cria_facto(sugestao("Preencher o campo 'external_platform_id', na Coleção 'Employees', na BD interna 'A'.", "F8"))].
 
 regra f9
-    se [pergunta("O funcionário está associado ao POS, na BD interna 'A'?","Sim")]
+    se [resposta("O funcionário está associado ao POS, na BD interna 'A'?","Sim")]
     entao [cria_facto(sugestao("Pesquisar pelo campo 'external_platform_id', na Tabela 'employees', na BD interna 'B'.", "F9"))].
 
 regra f10
