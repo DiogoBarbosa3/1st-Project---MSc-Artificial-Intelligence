@@ -16,7 +16,7 @@ rule i02
     when
         $response : Response(question == "Qual é o problema?", answer == "Luz da impressora está apagada")
     then
-        insert(new Question("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não")));
 end
 
 rule i1
@@ -37,7 +37,7 @@ rule i3
     when
         $response : Response(question == "A impressora tem papel?", answer == "Não")
     then
-        insert(new Conclusion("Colocar novo rolo de papel na impressora.", "Não Resolveu"));
+        insert(new Question("Colocar novo rolo de papel na impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i4
@@ -51,21 +51,21 @@ rule i5
     when
         $response : Response(question == "Colocar novo rolo de papel na impressora.", answer == "Não Resolveu")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i6
     when
         $response : Response(question == "O rolo de papel está bem colocado?", answer == "Sim")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i7
     when
         $response : Response(question == "O rolo de papel está bem colocado?", answer == "Não")
     then
-        insert(new Question("Colocar o rolo de papel na impressora corretamente.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Colocar o rolo de papel na impressora corretamente.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i8
@@ -79,7 +79,7 @@ rule i9
     when
         $response : Response(question == "Colocar o rolo de papel na impressora corretamente.", answer == "Não Resolveu")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i10
@@ -107,7 +107,7 @@ rule i13
     when
         $response : Response(question == "Os cabos estão bem ligados atrás da impressora?", answer == "Não")
     then
-        insert(new Question("Ligar os cabos corretamente atrás da impressora.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Ligar os cabos corretamente atrás da impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i14
@@ -128,7 +128,7 @@ rule i16
     when
         $response : Response(question == "O Ipad está a carregar?", answer == "Não")
     then
-        insert(new Question("Ligar o cabo entre o Ipad e a impressora.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Ligar o cabo entre o Ipad e a impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i17
@@ -163,7 +163,7 @@ rule i21
     when
         $response : Response(question == "A impressora e o POS têm ligação entre eles?", answer == "Não")
     then
-        insert(new Question("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i22
@@ -198,7 +198,7 @@ rule i26
     when
         $response : Response(question == "A impressora está ligada à corrente, com o transformador bem conectado?", answer == "Não")
     then
-        insert(new Question("Ligar a impressora à corrente e garantir que o transformador está bem conectado.", Arrays.asList("Sim", "Não")));
+        insert(new Question("Ligar a impressora à corrente e garantir que o transformador está bem conectado.", Arrays.asList("Resolveu", "Não Resolveu")));
 end
 
 rule i27
