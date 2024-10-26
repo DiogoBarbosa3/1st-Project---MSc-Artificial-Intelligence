@@ -100,7 +100,7 @@ regra i23
 
 regra i24
     se [resposta("A luz da impressora está ligada?","Não")]
-    entao [cria_facto(pergunta("A impressora está ligada à corrente, com o transformador bem conectado?", "SN", 1)]).
+    entao [cria_facto(pergunta("A impressora está ligada à corrente, com o transformador bem conectado?", "SN", 1))].
 
 regra i25
     se [resposta("A impressora está ligada à corrente, com o transformador bem conectado?","Sim")]
