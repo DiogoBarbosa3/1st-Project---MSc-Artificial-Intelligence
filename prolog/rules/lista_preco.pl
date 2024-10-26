@@ -33,7 +33,7 @@ regra p6
 
 regra p7
     se [resposta("A campanha é do tipo: 'privada'?","Sim")]
-    entao [cria_facto(pergunta("A password da campanha é 'PWD'?", "SN", 1))].
+    entao [cria_facto(pergunta("A password associada à campanha é 'PWD'?", "SN", 1))].
 
 regra p8
     se [resposta("A campanha é do tipo: 'privada'?","Não")]
