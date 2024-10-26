@@ -14,7 +14,7 @@ opcoes_resposta("OPI", [% Funcionário
                     "Impressora não imprime/funciona",
                     "Luz da impressora apagada",
                     % Funcionário
-                    "Não é possível efetuar devolução, o sistema não reconhece funcionário",
+                    "Não é possível efetuar devolução, o sistema não reconhece o funcionário",
                     % Nota de crédito
                     "Não é possível utilizar Vale/Voucher",
                     % ListaPreço
