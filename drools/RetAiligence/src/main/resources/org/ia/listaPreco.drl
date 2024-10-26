@@ -9,140 +9,123 @@ import org.ia.model.Suggestion;
 import org.ia.model.SuggestionAck;
 
 
-rule "p01 - Preço do produto em loja diferente do sistema"
+rule "p01"
 when
     $response : Response(question == "Qual é o problema?", answer == "Preço do produto em loja diferente do sistema")
 then
-    Question nextQuestion = new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"), "É necessário verificar se o produto possui alguma campanha associada, pois, caso não tenha, o produto não estará em promoção."));
 end
 
-rule "p02 - Produto não está em desconto no sistema"
+rule "p02"
 when
     $response : Response(question == "Qual é o problema?", answer == "Produto não está em desconto no sistema")
 then
-    Question nextQuestion = new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"), "É necessário verificar se o produto possui alguma campanha associada, pois, caso não tenha, o produto não estará em promoção."));
 end
 
-rule "p1 - Campanhas de desconto associadas no POS? Não"
+rule "p1"
 when
     $response : Response(question == "O Produto tem campanhas de desconto associadas no backoffice do POS?", answer == "Não")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
-    insert(conclusion);
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "p2 - Campanhas de desconto associadas no POS? Sim"
+rule "p2"
 when
     $response : Response(question == "O Produto tem campanhas de desconto associadas no backoffice do POS?", answer == "Sim")
 then
-    Question nextQuestion = new Question("O prazo de validade da campanha é o expectável?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O prazo de validade da campanha é o expectável?", Arrays.asList("Sim", "Não"), "Caso o prazo de validade da campanha não esteja definido ou não seja o esperado, é necessário corrigir essa informação."));
 end
 
-rule "p3 - Prazo de validade da campanha é o expectável? Sim"
+rule "p3"
 when
     $response : Response(question == "O prazo de validade da campanha é o expectável?", answer == "Sim")
 then
-    Question nextQuestion = new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"), "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo."));
 end
 
-rule "p4 - Prazo de validade da campanha é o expectável? Não"
+rule "p4"
 when
     $response : Response(question == "O prazo de validade da campanha é o expectável?", answer == "Não")
 then
-    Suggestion suggestion = new Suggestion("Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.");
-    insert(suggestion);
+    insert(new Suggestion("Executar o update na Tabela price_list, na DB do cliente, para alterar o prazo.", "Realizar a atualização para garantir que o prazo de validade está correto."));
 end
 
-rule "p5 - Sugestão: Update na price_list da DB do cliente"
+rule "p5"
 when
-    $suggestionAck : SuggestionAck(suggestionAck == "Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.")
+    $suggestionAck : SuggestionAck(suggestionAck == "Executar o update na Tabela price_list, na DB do cliente, para alterar o prazo.")
 then
-    Suggestion suggestion = new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.");
-    insert(suggestion);
+    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
 end
 
-rule "p6 - Sugestão ACK: Pedido de Integração de Produtos e Update na price_list"
+rule "p6"
 when
     $suggestionAck1 : SuggestionAck(suggestionAck == "Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.")
-    $suggestionAck2 : SuggestionAck(suggestionAck == "Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.")
+    $suggestionAck2 : SuggestionAck(suggestionAck == "Executar o update na Tabela price_list, na DB do cliente, para alterar o prazo.")
 then
-    Question nextQuestion = new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"), "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo."));
 end
 
-rule "p7 - A campanha é do tipo 'privada'? Sim"
+rule "p7"
 when
     $response : Response(question == "A campanha é do tipo: 'privada'?", answer == "Sim")
 then
-    Question nextQuestion = new Question("A password associada à campanha é 'PWD'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("A password associada à campanha é 'PWD'?", Arrays.asList("Sim", "Não"), "Para campanhas do tipo 'privada', a password deve ser sempre 'PWD'."));
 end
 
-rule "p8 - A campanha é do tipo 'privada'? Não"
+rule "p8"
 when
     $response : Response(question == "A campanha é do tipo: 'privada'?", answer == "Não")
 then
-    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
-    insert(suggestion);
+    insert(new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados."));
 end
 
-rule "p9 - A password associada à campanha é 'PWD'? Sim"
+rule "p9"
 when
     $response : Response(question == "A password associada à campanha é 'PWD'?", answer == "Sim")
 then
-    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
-    insert(suggestion);
+    insert(new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados."));
 end
 
-rule "p10 - A password associada à campanha é 'PWD'? Não"
+rule "p10"
 when
     $response : Response(question == "A password associada à campanha é 'PWD'?", answer == "Não")
 then
-    Suggestion suggestion = new Suggestion("Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.");
-    insert(suggestion);
+    insert(new Suggestion("Atualizar a password e executar um update na Tabela 'price_lists', na DB do cliente.", "Assegurar que a password é 'PWD'."));
 end
 
-rule "p11 - Sugestão ACK: Atualizar password e Pedido de Integração de Produtos"
+rule "p11"
 when
-    $suggestionAck1 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.")
+    $suggestionAck1 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na Tabela 'price_lists', na DB do cliente.")
 then
-    Suggestion suggestion = new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.");
-    insert(suggestion);
+    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
 end
 
-rule "p12 - Sugestão ACK: Pedido de Integração e Atualizar password"
+rule "p12"
 when
     $suggestionAck1 : SuggestionAck(suggestionAck == "Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.")
-    $suggestionAck2 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.")
+    $suggestionAck2 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na Tabela 'price_lists', na DB do cliente.")
 then
-    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
-    insert(suggestion);
+    insert(new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados."));
 end
 
-rule "p13 - Stored Procedure check_product_integration Ack"
+rule "p13"
 when
     $suggestionAck : SuggestionAck(suggestionAck == "Executar o Stored Procedure (SP) 'check_product_integration'.")
 then
-    Question nextQuestion = new Question("O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", Arrays.asList("Sim", "Não"), "Esta verificação permite entender o resultado da ação anterior."));
 end
 
-rule "p14 - Resultado do SP: nº de produtos associados é igual ao da DB? Sim"
+rule "p14"
 when
     $response : Response(question == "O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", answer == "Sim")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "p15 - Resultado do SP: nº de produtos associados é igual ao da DB? Não"
+rule "p15"
 when
     $response : Response(question == "O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", answer == "Não")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
-    insert(conclusion);
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end

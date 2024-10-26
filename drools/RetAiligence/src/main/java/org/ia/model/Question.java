@@ -3,7 +3,8 @@ package org.ia.model;
 import java.util.List;
 
 public class Question {
-    private static final String DEFAULT_EXPLANATION = "Alinhar com o Prolog.";
+    // The default explanation for the question
+    private static final String DEFAULT_EXPLANATION = "Não foi fornecida uma explicação para esta pergunta.";
 
     // The question text
     private final String text;
@@ -32,10 +33,6 @@ public class Question {
     // Getters
     public String getText() {
         return text;
-    }
-
-    public List<String> getOptions() {
-        return options;
     }
 
     public long getTimestamp() {

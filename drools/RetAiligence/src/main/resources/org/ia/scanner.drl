@@ -6,148 +6,130 @@ import java.util.Arrays;
 import java.util.List
 import org.ia.model.Suggestion;
 
-rule "S01 - Qual é o problema? Scanner não lê artigo"
+rule "s01"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não lê artigo")
 then
-    Question nextQuestion = new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
-rule "S02 - Qual é o problema? Scanner não funciona"
+rule "s02"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não funciona")
 then
-    Question nextQuestion = new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
-rule "S1 - A impressora foi reiniciada? Sim"
+rule "s1"
 when
     $response : Response(question == "A impressora foi reiniciada?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS."));
 end
 
-rule "S2 - A impressora foi reiniciada? Não"
+rule "s2"
 when
     $response : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Question nextQuestion = new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversos problemas de hardware e software resolvem-se com um reinício simples, que limpa a cache e reinicia o sistema."));
 end
 
-rule "S3 - Os cabos da impressora estão conectados corretamente? Não"
+rule "s3"
 when
     $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Não")
 then
-    Question nextQuestion = new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"), "A confirmação das conexões dos cabos poderá permitar que o scanner volte a ler artigos corretamente."));
 end
 
-rule "S4 - Os cabos da impressora estão conectados corretamente? Sim"
+rule "s4"
 when
     $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"), "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
 end
 
-rule "S5 - Verifica-se um som anómalo a ler/scanear artigos? Sim"
+rule "s5"
 when
     $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Reiniciar a impressora novamente.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Reiniciar a impressora novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Para diagnosticar, realiza-se um novo reinício para verificar se o problema pode ser resolvido sem a necessidade de reconfiguração."));
 end
 
-rule "S6 - Verifica-se um som anómalo a ler/scanear artigos? Não"
+rule "s6"
 when
     $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Não")
 then
-    Question nextQuestion = new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
 end
 
-rule "S7 - Reiniciar a impressora novamente. Resolveu"
+rule "s7"
 when
     $response : Response(question == "Reiniciar a impressora novamente.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "S8 - Reiniciar a impressora novamente. Não Resolveu"
+rule "s8"
 when
     $response : Response(question == "Reiniciar a impressora novamente.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
 end
 
-rule "S9 - Reconfigurar o scanner, segundo o manual. Resolveu"
+rule "s9"
 when
     $response : Response(question == "Reconfigurar o scanner, segundo o manual.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "S10 - Reconfigurar o scanner, segundo o manual. Não Resolveu"
+rule "s10"
 when
     $response : Response(question == "Reconfigurar o scanner, segundo o manual.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
-    insert(nextQuestion);
+    insert(new Question("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "A remoção da bateria desliga o scanner por completo, exigindo uma nova configuração."));
 end
 
-rule "S11 - Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual. Resolveu"
+rule "s11"
 when
     $response : Response(question == "Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "S12 - Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual. Não Resolveu"
+rule "s12"
 when
     $response : Response(question == "Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", answer == "Não Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
-    insert(conclusion);
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "S13 - Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Resolveu e A impressora foi reiniciada? Não"
+rule "s13"
 when
     $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Resolveu") &&
     $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "S14 - Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Não Resolveu e A impressora foi reiniciada? Não"
+rule "s14"
 when
     $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Não Resolveu") &&
     $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Question nextQuestion = new Question("Os cabos estão ligados corretamente?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Os cabos estão ligados corretamente?", Arrays.asList("Sim", "Não"), "Se o reinício da impressora não resolver, é importante verificar se todos os cabos do scanner estão devidamente conectados."));
 end
 
-rule "S15 - Conectar os cabos corretamente. Resolveu"
+rule "s15"
 when
     $response : Response(question == "Conectar os cabos corretamente.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido.");
-    insert(conclusion);
+    insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "S16 - Conectar os cabos corretamente. Não Resolveu"
+rule "s16"
 when
     $response : Response(question == "Conectar os cabos corretamente.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"), "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
 end

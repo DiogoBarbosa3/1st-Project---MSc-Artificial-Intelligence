@@ -16,10 +16,6 @@ public class Response {
         return question;
     }
 
-    public String getAnswer() {
-        return answer;
-    }
-
     public String toString() {
         return "Question: '" + question + "' Answer: '" + answer + "'";
     }

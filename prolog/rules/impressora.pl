@@ -120,23 +120,23 @@ regra i28
 
 
 
-explicacao_porque("I01", "Se a luz da impressora estiver apagada, ela certamente não está ligada nem pronta para imprimir.").
-explicacao_porque("I02", "Cabos de conexão incorretamente ligados impedem a impressora de ligar e imprimir.").
+explicacao_porque("I01", "Se a luz da impressora estiver apagada, esta não estará ligada nem pronta para imprimir.").
+explicacao_porque("I02", "Cabos incorretamente ligados impossibilitam a impressora de ligar e imprimir.").
 
 explicacao_porque("I1", "A falta de papel impede a impressora de realizar impressões.").
 explicacao_porque("I2", "Um rolo de papel mal colocado impossibilita a impressão.").
-explicacao_porque("I3", "A verificação da colocação correta do rolo de papel permite retomar a funcionalidade de impressão.").
+explicacao_porque("I3", "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão.").
 explicacao_porque("I5", "Muitos problemas de hardware e software resolvem-se com um simples reinício, pois isto limpa a cache e reinicia o sistema.").
 explicacao_porque("I6", "Diversas falhas de hardware e software são resolvidas com um reinício, uma vez que isto limpa a cache e renova o sistema.").
-explicacao_porque("I7", "A confirmação de que o rolo de papel está bem colocado permite retomar a impressão.").
-explicacao_porque("I9", "Reiniciar frequentemente resolve problemas de hardware e software, pois a cache é limpa e o sistema renova-se.").
-explicacao_porque("I11", "Dispositivos como o scanner e o iPad conectam-se na parte traseira da impressora; uma conexão inadequada impede a impressora de imprimir.").
-explicacao_porque("I12", "O iPad carrega continuamente enquanto ligado à impressora; se não estiver a carregar, significa que não há conexão entre os dois dispositivos, impedindo a impressão.").
-explicacao_porque("I13", "Dispositivos como o scanner e o iPad conectam-se na parte traseira da impressora; uma conexão incorreta impede a impressão.").
-explicacao_porque("I15", "O iPad carrega enquanto conectado à impressora. Se não houver carga, isso indica uma falta de conexão, e portanto, a informação não será transferida, impossibilitando a impressão.").
-explicacao_porque("I16", "Verificar se o iPad está corretamente conectado à impressora possibilita o restabelecimento da impressão.").
-explicacao_porque("I18", "A impressora precisa ser configurada no sistema POS para permitir a transferência de informação.").
+explicacao_porque("I7", "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão.").
+explicacao_porque("I9", "Muitos problemas de hardware e software resolvem-se com um simples reinício, pois isto limpa a cache e reinicia o sistema.").
+explicacao_porque("I11", "Dispositivos como o scanner e o IPad conectam-se na parte traseira da impressora. A conexão inadequada impede a impressora de imprimir.").
+explicacao_porque("I12", "O IPad carrega enquanto ligado à impressora; se não estiver a carregar, significa que não há conexão entre os dois dispositivos, impedindo a impressão.").
+explicacao_porque("I13", "Dispositivos como o scanner e o IPad conectam-se na parte traseira da impressora. A conexão inadequada impede a impressora de imprimir.").
+explicacao_porque("I15", "O IPad carrega enquanto ligado à impressora; se não estiver a carregar, significa que não há conexão entre os dois dispositivos, impedindo a impressão.").
+explicacao_porque("I16", "Verificar se o IPad está conectado corretamente à impressora poderá permitir retomar a impressão.").
+explicacao_porque("I18", "A impressora precisa de ser configurada no sistema POS para permitir a transferência de informação.").
 explicacao_porque("I19", "Configurar a impressora no sistema POS permite a comunicação para impressão.").
 explicacao_porque("I21", "A configuração da impressora dentro do sistema POS é necessária para viabilizar a transferência de informação.").
-explicacao_porque("I24", "Cabos mal conectados impossibilitam que a impressora ligue e imprima.").
-explicacao_porque("I26", "A verificação das conexões dos cabos da impressora possibilita o restabelecimento da impressão.").
+explicacao_porque("I24", "Cabos incorretamente ligados impossibilitam a impressora de ligar e imprimir.").
+explicacao_porque("I26", "A verificação das conexões dos cabos da impressora poderá permitir retomar a impressão.").

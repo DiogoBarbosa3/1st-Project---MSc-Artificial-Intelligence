@@ -5,210 +5,210 @@ import org.ia.model.Response;
 import java.util.Arrays;
 import java.util.List;
 
-rule i01
+rule "i01"
     when
         $response : Response(question == "Qual é o problema?", answer == "Impressora não imprime/funciona")
     then
-        insert(new Question("A luz da impressora está ligada?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A luz da impressora está ligada?", Arrays.asList("Sim", "Não"), "Se a luz da impressora estiver apagada, esta não estará ligada nem pronta para imprimir."));
 end
 
-rule i02
+rule "i02"
     when
-        $response : Response(question == "Qual é o problema?", answer == "Luz da impressora está apagada")
+        $response : Response(question == "Qual é o problema?", answer == "A luz da impressora está apagada")
     then
-        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não"), "Cabos incorretamente ligados impossibilitam a impressora de ligar e imprimir."));
 end
 
-rule i1
+rule "i1"
     when
         $response : Response(question == "A luz da impressora está ligada?", answer == "Sim")
     then
-        insert(new Question("A impressora tem papel?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora tem papel?", Arrays.asList("Sim", "Não"), "A falta de papel impede a impressora de realizar impressões."));
 end
 
-rule i2
+rule "i2"
     when
         $response : Response(question == "A impressora tem papel?", answer == "Sim")
     then
-        insert(new Question("O rolo de papel está bem colocado?", Arrays.asList("Sim", "Não")));
+        insert(new Question("O rolo de papel está bem colocado?", Arrays.asList("Sim", "Não"), "Um rolo de papel mal colocado impossibilita a impressão."));
 end
 
-rule i3
+rule "i3"
     when
         $response : Response(question == "A impressora tem papel?", answer == "Não")
     then
-        insert(new Question("Colocar novo rolo de papel na impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Colocar novo rolo de papel na impressora.", Arrays.asList("Resolveu", "Não Resolveu"), "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão."));
 end
 
-rule i4
+rule "i4"
     when
         $response : Response(question == "Colocar novo rolo de papel na impressora.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i5
+rule "i5"
     when
         $response : Response(question == "Colocar novo rolo de papel na impressora.", answer == "Não Resolveu")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Muitos problemas de hardware e software resolvem-se com um simples reinício, pois isto limpa a cache e reinicia o sistema."));
 end
 
-rule i6
+rule "i6"
     when
         $response : Response(question == "O rolo de papel está bem colocado?", answer == "Sim")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversas falhas de hardware e software são resolvidas com um reinício, uma vez que isto limpa a cache e renova o sistema."));
 end
 
-rule i7
+rule "i7"
     when
         $response : Response(question == "O rolo de papel está bem colocado?", answer == "Não")
     then
-        insert(new Question("Colocar o rolo de papel na impressora corretamente.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Colocar o rolo de papel na impressora corretamente.", Arrays.asList("Resolveu", "Não Resolveu"), "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão."));
 end
 
-rule i8
+rule "i8"
     when
         $response : Response(question == "Colocar o rolo de papel na impressora corretamente.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i9
+rule "i9"
     when
         $response : Response(question == "Colocar o rolo de papel na impressora corretamente.", answer == "Não Resolveu")
     then
-        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Muitos problemas de hardware e software resolvem-se com um simples reinício, pois isto limpa a cache e reinicia o sistema."));
 end
 
-rule i10
+rule "i10"
     when
         $response : Response(question == "Desligar, aguardar 10 segundos e ligar novamente.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i11
+rule "i11"
     when
         $response : Response(question == "Desligar, aguardar 10 segundos e ligar novamente.", answer == "Não Resolveu")
     then
-        insert(new Question("Os cabos estão bem ligados atrás da impressora?", Arrays.asList("Sim", "Não")));
+        insert(new Question("Os cabos estão bem ligados atrás da impressora?", Arrays.asList("Sim", "Não"), "Dispositivos como o scanner e o IPad conectam-se na parte traseira da impressora. A conexão inadequada impede a impressora de imprimir."));
 end
 
-rule i12
+rule "i12"
     when
         $response : Response(question == "Os cabos estão bem ligados atrás da impressora?", answer == "Sim")
     then
-        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não")));
+        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não"), "O IPad carrega continuamente enquanto ligado à impressora; se não estiver a carregar, significa que não há conexão entre os dois dispositivos, impedindo a impressão."));
 end
 
-rule i13
+rule "i13"
     when
         $response : Response(question == "Os cabos estão bem ligados atrás da impressora?", answer == "Não")
     then
-        insert(new Question("Ligar os cabos corretamente atrás da impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Ligar os cabos corretamente atrás da impressora.", Arrays.asList("Resolveu", "Não Resolveu"), "Dispositivos como o scanner e o iPad conectam-se na parte traseira da impressora. A conexão inadequada impede a impressora de imprimir."));
 end
 
-rule i14
+rule "i14"
     when
         $response : Response(question == "Ligar os cabos corretamente atrás da impressora.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i15
+rule "i15"
     when
         $response : Response(question == "Ligar os cabos corretamente atrás da impressora.", answer == "Não Resolveu")
     then
-        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não")));
+        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não"), "O iPad carrega enquanto ligado à impressora; se não estiver a carregar, significa que não há conexão entre os dois dispositivos, impedindo a impressão."));
 end
 
-rule i16
+rule "i16"
     when
         $response : Response(question == "O Ipad está a carregar?", answer == "Não")
     then
-        insert(new Question("Ligar o cabo entre o Ipad e a impressora.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Ligar o cabo entre o Ipad e a impressora.", Arrays.asList("Resolveu", "Não Resolveu"), "Verificar se o IPad está conectado corretamente à impressora poderá permitir retomar a impressão."));
 end
 
-rule i17
+rule "i17"
     when
         $response : Response(question == "Ligar o cabo entre o Ipad e a impressora.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i18
+rule "i18"
     when
         $response : Response(question == "Ligar o cabo entre o Ipad e a impressora.", answer == "Não Resolveu")
     then
-        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não"), "A impressora precisa de ser configurada no sistema POS para permitir a transferência de informação."));
 end
 
-rule i19
+rule "i19"
     when
         $response : Response(question == "O Ipad está a carregar?", answer == "Sim")
     then
-        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não"), "Configurar a impressora no sistema POS permite a comunicação para impressão."));
 end
 
-rule i20
+rule "i20"
     when
         $response : Response(question == "A impressora e o POS têm ligação entre eles?", answer == "Sim")
     then
         insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule i21
+rule "i21"
     when
         $response : Response(question == "A impressora e o POS têm ligação entre eles?", answer == "Não")
     then
-        insert(new Question("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", Arrays.asList("Resolveu", "Não Resolveu"), "A configuração da impressora dentro do sistema POS é necessária para viabilizar a transferência de informação."));
 end
 
-rule i22
+rule "i22"
     when
         $response : Response(question == "Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i23
+rule "i23"
     when
         $response : Response(question == "Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", answer == "Não Resolveu")
     then
         insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule i24
+rule "i24"
     when
         $response : Response(question == "A luz da impressora está ligada?", answer == "Não")
     then
-        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não")));
+        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não"), "Cabos incorretamente ligados impossibilitam a impressora de ligar e imprimir."));
 end
 
-rule i25
+rule "i25"
     when
         $response : Response(question == "A impressora está ligada à corrente, com o transformador bem conectado?", answer == "Sim")
     then
         insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule i26
+rule "i26"
     when
         $response : Response(question == "A impressora está ligada à corrente, com o transformador bem conectado?", answer == "Não")
     then
-        insert(new Question("Ligar a impressora à corrente e garantir que o transformador está bem conectado.", Arrays.asList("Resolveu", "Não Resolveu")));
+        insert(new Question("Ligar a impressora à corrente e garantir que o transformador está bem conectado.", Arrays.asList("Resolveu", "Não Resolveu"), "A verificação das conexões dos cabos da impressora poderá permitir retomar a impressão."));
 end
 
-rule i27
+rule "i27"
     when
         $response : Response(question == "Ligar a impressora à corrente e garantir que o transformador está bem conectado.", answer == "Resolveu")
     then
         insert(new Conclusion("Caso Resolvido."));
 end
 
-rule i28
+rule "i28"
     when
         $response : Response(question == "Ligar a impressora à corrente e garantir que o transformador está bem conectado.", answer == "Não Resolveu")
     then

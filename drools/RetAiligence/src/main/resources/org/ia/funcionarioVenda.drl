@@ -7,194 +7,158 @@ import java.util.List
 import org.ia.model.Suggestion;
 import org.ia.model.SuggestionAck;
 
-rule "F01 - Funcionário, associado a uma venda, não é reconhecido pelo sistema"
+import java.util.Arrays;
+
+rule "f01"
 when
-    $response : Response(question == "Qual é o problema?", answer == "Funcionário, associado a uma venda, não é reconhecido pelo sistema")
+    Response(question == "Qual é o problema?", answer == "Funcionário, associado a uma venda, não é reconhecido pelo sistema")
 then
-    Question nextQuestion = new Question("Possui dados referentes à fatura?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Possui os dados referentes à fatura?", Arrays.asList("Sim", "Não"), "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS."));
 end
 
-rule "F02 - Não é possível efetuar devolução, sistema não reconhece funcionário"
+rule "f02"
 when
-    $response : Response(question == "Qual é o problema?", answer == "Não é possível efetuar devolução, sistema não reconhece funcionário")
+    Response(question == "Qual é o problema?", answer == "Não é possível efetuar devolução, o sistema não reconhece o funcionário")
 then
-    Question nextQuestion = new Question("Possui os dados referentes à fatura?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("Possui os dados referentes à fatura?", Arrays.asList("Sim", "Não"), "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS."));
 end
 
-rule "F1 - Possui os dados referentes à fatura? Não"
+rule "f1"
 when
-    $response : Response(question == "Possui os dados referentes à fatura?", answer == "Não")
+    Response(question == "Possui os dados referentes à fatura?", answer == "Não")
 then
-    Suggestion nextSuggestion = new Suggestion("Pedir informação da fatura à loja");
-    insert(nextSuggestion);
+    insert(new Suggestion("Solicitar dados da fatura à loja.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
 end
 
-rule "F2 - Pedir informação da fatura à loja"
+rule "f2"
 when
-    $suggestion : SuggestionAck(suggestionAck == "Pedir informação da fatura à loja")
+    SuggestionAck(suggestionAck == "Solicitar dados da fatura à loja.")
 then
-    Suggestion nextSuggestion = new Suggestion("Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair identificador do funcionário associado");
-    insert(nextSuggestion);
+    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
 end
 
-rule "F3 - Possui os dados referentes à fatura? Sim"
+rule "f3"
 when
-    $response : Response(question == "Possui os dados referentes à fatura?", answer == "Sim")
+    Response(question == "Possui os dados referentes à fatura?", answer == "Sim")
 then
-    Suggestion nextSuggestion = new Suggestion("Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair o identificador do funcionário associado");
-    insert(nextSuggestion);
+    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
 end
 
-rule "F4 - Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair o identificador do funcionário associado"
+rule "f4"
 when
-    $suggestion : SuggestionAck(suggestionAck == "Pesquisar pela fatura no sistema de POS (Point-of-Sale) e extrair o identificador do funcionário associado")
+    SuggestionAck(suggestionAck == "Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'external_platform_id', na coleção 'Employees', na BD interna A. Verifica-se a associação entre o funcionário e o POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Pesquisar pelo campo 'external_platform_id', na Coleção 'Employees', na BD interna 'A'.", "Esta pesquisa verifica se o funcionário existe no sistema 'A' e está associado ao POS."));
 end
 
-rule "F5 - Pesquisar pelo campo 'external_platform_id', na coleção 'Employees', na BD interna A. Verifica-se a associação entre o funcionário e o POS? Não"
+rule "f5"
 when
-    $response : Response(question == "Pesquisar pelo campo 'external_platform_id', na coleção 'Employees', na BD interna A. Verifica-se a associação entre o funcionário e o POS?", answer == "Não")
+    SuggestionAck(suggestionAck == "Pesquisar pelo campo 'external_platform_id', na Coleção 'Employees', na BD interna 'A'.")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'code', na coleção 'Employee', na BD interna A. Verifica-se que o funcionário existe?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O funcionário está associado ao POS, na BD interna 'A'?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
 
-rule "F6 - Pesquisar pelo campo 'code', na coleção 'Employee', na BD interna A. Verifica-se que o funcionário existe? Não"
+rule "f6"
 when
-    $response : Response(question == "Pesquisar pelo campo 'code', na coleção 'Employee', na BD interna A. Verifica-se que o funcionário existe?", answer == "Não")
+    Response(question == "O funcionário está associado ao POS, na BD interna 'A'?", answer == "Não")
 then
-    Suggestion nextSuggestion = new Suggestion("Criar o funcionário manualmente");
-    insert(nextSuggestion);
+    insert(new Suggestion("Pesquisar pelo campo 'code', na Coleção 'Employees', na BD interna 'A'.", "Esta pesquisa permite verificar se o funcionário existe mas não está associado ao sistema POS."));
 end
 
-rule "F7 - Criar o funcionário manualmente"
+rule "f7"
 when
-    $suggestion : SuggestionAck(suggestionAck == "Criar o funcionário manualmente")
+    SuggestionAck(suggestionAck == "Pesquisar pelo campo 'code', na Coleção 'Employees', na BD interna 'A'.")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O funcionário existe na BD interna 'A'?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
 
-rule "F8 - Pesquisar pelo campo 'code', na coleção 'Employee', na BD interna A. Verifica-se que o funcionário existe? Sim"
+rule "f8"
 when
-    $response : Response(question == "Pesquisar pelo campo 'code', na coleção 'Employee', na BD interna A. Verifica-se que o funcionário existe?", answer == "Sim")
+    Response(question == "O funcionário existe na BD interna 'A'?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B, Verifica-se a associação entre o funcionário e o POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Preencher o campo 'external_platform_id', na Coleção 'Employees', na BD interna 'A'.", "O funcionário foi encontrado, no entanto, por não possuir plataformas externas, não está associado ao sistema POS."));
 end
 
-rule "F9 - Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B, Verifica-se a associação entre o funcionário e o POS? Sim"
+rule "f9"
 when
-    $response : Response(question == "Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B, Verifica-se a associação entre o funcionário e o POS?", answer == "Sim")
+    Response(question == "O funcionário está associado ao POS, na BD interna 'A'?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Pesquisar pelo campo 'external_platform_id', na Tabela 'employees', na BD interna 'B'.", "Esta pesquisa verifica se o funcionário existe no sistema 'B' e está associado ao POS."));
 end
 
-rule "F10 - Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS? Não"
+rule "f10"
 when
-    $response : Response(question == "Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", answer == "Não")
+    SuggestionAck(suggestionAck == "Preencher o campo 'external_platform_id', na Coleção 'Employees', na BD interna 'A'.")
 then
-    Question nextQuestion = new Question("Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Pesquisar pelo campo 'external_platform_id', na Tabela 'employees', na BD interna 'B'.", "Esta pesquisa verifica se o funcionário existe no sistema 'B' e está associado ao POS."));
 end
 
-rule "F11 - Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS? Não"
+rule "f11"
 when
-    $response : Response(question == "Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", answer == "Não")
+    Response(question == "O funcionário existe na BD interna 'A'?", answer == "Não")
 then
-    Suggestion nextSuggestion = new Suggestion("Criar o funcionário manualmente e associá-lo às plataformas externas");
-    insert(nextSuggestion);
+    insert(new Suggestion("Criar o funcionário manualmente, na BD interna 'A', e associá-lo às plataformas externas.", "Como o funcionário não foi encontrado no sistema 'A', será necessário criá-lo manualmente e associá-lo às plataformas externas."));
 end
 
-rule "F12 - Criar o funcionário manualmente e associá-lo às plataformas externas"
+rule "f12"
 when
-    $suggestion : SuggestionAck(suggestionAck == "Criar o funcionário manualmente e associá-lo às plataformas externas")
+    SuggestionAck(suggestionAck == "Criar o funcionário manualmente, na BD interna 'A', e associá-lo às plataformas externas.")
 then
-    Question nextQuestion = new Question("Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Pesquisar pelo campo 'external_platform_id', na Tabela 'employees', na BD interna 'B'.", "Esta pesquisa verifica se o funcionário existe no sistema 'B' e está associado ao POS."));
 end
 
-rule "F13 - Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS? Sim"
+rule "f13"
 when
-    $response : Response(question == "Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", answer == "Sim")
+    SuggestionAck(suggestionAck == "Pesquisar pelo campo 'external_platform_id', na Tabela 'employees', na BD interna 'B'.")
 then
-    Question nextQuestion = new Question("Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Question("O funcionário está associado ao POS, na BD interna 'B'?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
 
-rule "F14 - Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS? Sim"
+rule "f14"
 when
-    $response : Response(question == "Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", answer == "Sim")
+    Response(question == "O funcionário está associado ao POS, na BD interna 'B'?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Conclusion("Caso resolvido."));
 end
 
-rule "F15 - Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'? Sim"
+rule "f15"
 when
-    $response : Response(question == "Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", answer == "Sim")
+    Response(question == "O funcionário está associado ao POS, na BD interna 'B'?", answer == "Não")
 then
-    Question nextQuestion = new Question("Efetuar reprocessamento de eventos através do Postman. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Pesquisar pelo campo 'code', na Tabela 'employees', na BD interna 'B'.", "Esta pesquisa permite verificar se o funcionário existe mas não está associado ao sistema POS."));
 end
 
-rule "F16 - Efetuar reprocessamento de eventos através do Postman. Resolveu? Não"
+rule "f16"
 when
-    $response : Response(question == "Efetuar reprocessamento de eventos através do Postman. Resolveu?", answer == "Não")
+    SuggestionAck(suggestionAck == "Pesquisar pelo campo 'code', na Tabela 'employees', na BD interna 'B'.")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
+    insert(new Question("O funcionário existe na BD interna 'B'?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
 
-rule "F17 - Efetuar reprocessamento de eventos através do Postman. Resolveu? Sim"
+rule "f17"
 when
-    $response : Response(question == "Efetuar reprocessamento de eventos através do Postman. Resolveu?", answer == "Sim")
+    Response(question == "O funcionário existe na BD interna 'B'?", answer == "Sim")
 then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+    insert(new Suggestion("Preencher o campo 'external_platform_id', na Tabela 'Employees', na BD interna B.", "O funcionário foi encontrado, no entanto, por não possuir plataformas externas, não está associado ao sistema POS."));
 end
 
-rule "F18 - Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'? Não"
+rule "f18"
 when
-    $response : Response(question == "Na coleção de eventos na DB interna A, existem eventos com 'status': 'Error'?", answer == "Não")
+    Response(question == "O funcionário existe na BD interna 'B'?", answer == "Não")
 then
-    Question nextQuestion = new Question("Existem eventos presos na respetiva Queue no RabbitMQ?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+    insert(new Suggestion("Criar o funcionário manualmente, na BD interna 'B', e associá-lo às plataformas externas.", "Como o funcionário não foi encontrado no sistema 'B', será necessário criá-lo manualmente e associá-lo às plataformas externas."));
 end
 
-rule "F19 - Existem eventos presos na respetiva Queue no RabbitMQ? Não"
+rule "f19"
 when
-    $response : Response(question == "Existem eventos presos na respetiva Queue no RabbitMQ?", answer == "Não")
+    SuggestionAck(suggestionAck == "Preencher o campo 'external_platform_id', na Tabela 'Employees', na BD interna B.")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
+    insert(new Conclusion("Caso resolvido."));
 end
 
-rule "F20 - Existem eventos presos na respetiva Queue no RabbitMQ? Sim"
+rule "f20"
 when
-    $response : Response(question == "Existem eventos presos na respetiva Queue no RabbitMQ?", answer == "Sim")
+    SuggestionAck(suggestionAck == "Criar o funcionário manualmente, na BD interna 'B', e associá-lo às plataformas externas.")
 then
-    Question nextQuestion = new Question("Mover as mensagens para voltarem a ser consumidas. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
-end
-
-rule "F21 - Mover as mensagens para voltarem a ser consumidas. Resolveu? Não"
-when
-    $response : Response(question == "Mover as mensagens para voltarem a ser consumidas. Resolveu?", answer == "Não")
-then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
-end
-
-rule "F22 - Mover as mensagens para voltarem a ser consumidas. Resolveu? Sim"
-when
-    $response : Response(question == "Mover as mensagens para voltarem a ser consumidas. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+    insert(new Conclusion("Caso resolvido."));
 end

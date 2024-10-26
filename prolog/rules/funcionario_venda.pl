@@ -89,14 +89,14 @@ regra f20
 
 explicacao_porque("F01", "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS.").
 explicacao_porque("F02", "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS.").
-explicacao_porque("F1", "A informação do funcionário é essencial para pesquisas futuras.").
-explicacao_porque("F2", "A informação do funcionário é essencial para pesquisas futuras.").
-explicacao_porque("F3", "A informação do funcionário é essencial para pesquisas futuras.").
+explicacao_porque("F1", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
+explicacao_porque("F2", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
+explicacao_porque("F3", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
 explicacao_porque("F4", "Esta pesquisa verifica se o funcionário existe no sistema 'A' e está associado ao POS.").
 explicacao_porque("F5", "Esta questão permite compreender o resultado da ação anterior.").
 explicacao_porque("F6", "Esta pesquisa permite verificar se o funcionário existe mas não está associado ao sistema POS.").
 explicacao_porque("F7", "Esta questão permite compreender o resultado da ação anterior.").
-explicacao_porque("F8", "O funcionário foi encontrado; no entanto, por não possuir plataformas externas, não está associado ao sistema POS.").
+explicacao_porque("F8", "O funcionário foi encontrado, no entanto, por não possuir plataformas externas, não está associado ao sistema POS.").
 explicacao_porque("F9", "Esta pesquisa verifica se o funcionário existe no sistema 'B' e está associado ao POS.").
 explicacao_porque("F10", "Esta pesquisa verifica se o funcionário existe no sistema 'B' e está associado ao POS.").
 explicacao_porque("F11", "Como o funcionário não foi encontrado no sistema 'A', será necessário criá-lo manualmente e associá-lo às plataformas externas.").
@@ -104,5 +104,5 @@ explicacao_porque("F12", "Esta pesquisa verifica se o funcionário existe no sis
 explicacao_porque("F13", "Esta questão permite compreender o resultado da ação anterior.").
 explicacao_porque("F15", "Esta pesquisa permite verificar se o funcionário existe mas não está associado ao sistema POS.").
 explicacao_porque("F16", "Esta questão permite compreender o resultado da ação anterior.").
-explicacao_porque("F17", "O funcionário foi encontrado; no entanto, por não possuir plataformas externas, não está associado ao sistema POS.").
+explicacao_porque("F17", "O funcionário foi encontrado, no entanto, por não possuir plataformas externas, não está associado ao sistema POS.").
 explicacao_porque("F18", "Como o funcionário não foi encontrado no sistema 'B', será necessário criá-lo manualmente e associá-lo às plataformas externas.").

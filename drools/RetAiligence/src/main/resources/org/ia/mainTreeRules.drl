@@ -10,17 +10,23 @@ when
     $start : StartCommand()
 then
     // Create the options list
-    List<String> options = Arrays.asList("Scanner não funciona",
-                                         "Impressora não imprime/funciona",
-                                         "Luz da impressora apagada",
-                                         "Preço Loja Diferente Do Sistema",
-                                         "Teste",
-                                         "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
-                                         "Não é possível efetuar devolução, sistema não reconhece funcionário"
-                                         );
+    List<String> options = Arrays.asList(
+                                "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
+                                "Geração de código de barras para Vale/Voucher",
+                                "Giftcard '94XONX' não encontrado",
+                                "Impressora não imprime/funciona",
+                                "A luz da impressora está apagada",
+                                "Não é possível efetuar devolução, o sistema não reconhece o funcionário",
+                                "Não é possível utilizar Vale/Voucher",
+                                "Preço do produto em loja diferente do sistema",
+                                "Produto não está em desconto no sistema",
+                                "Scanner não lê artigo",
+                                "Scanner não funciona",
+                                "Vale/Voucher não entrou no sistema"
+                                        );
+
     // Create and insert the first question
-    Question question = new Question("Qual é o problema?", options);
-    insert(question);
+    insert(new Question("Qual é o problema?", options));
 end
 
 

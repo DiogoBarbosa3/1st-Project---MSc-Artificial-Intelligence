@@ -1,8 +1,8 @@
 package org.ia.model;
 
 public class Suggestion {
-    private static final String DEFAULT_EXPLANATION = "Alinhar com o Prolog.";
-
+    // The default explanation for the suggestion
+    private static final String DEFAULT_EXPLANATION = "Não foi fornecida uma explicação para esta sugestão.";
     // The suggestion text
     private final String text;
     // The timestamp of the suggestion

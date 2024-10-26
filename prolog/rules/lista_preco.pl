@@ -73,15 +73,15 @@ regra p15
 explicacao_porque("P01", "É necessário verificar se o produto possui alguma campanha associada, pois, caso não tenha, o produto não estará em promoção.").
 explicacao_porque("P02", "É necessário verificar se o produto possui alguma campanha associada, pois, caso não tenha, o produto não estará em promoção.").
 
-explicacao_porque("P2", "Caso o prazo de validade da campanha não esteja definido ou não seja o esperado, é importante corrigir essa informação.").
+explicacao_porque("P2", "Caso o prazo de validade da campanha não esteja definido ou não seja o esperado, é necessário corrigir essa informação.").
 explicacao_porque("P3", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
 explicacao_porque("P4", "Realizar a atualização para garantir que o prazo de validade está correto.").
-explicacao_porque("P5", "Após ajustar uma campanha, deve-se criar um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
-explicacao_porque("P6", "É fundamental entender o tipo de campanha, pois as regras aplicáveis variam conforme o tipo.").
-explicacao_porque("P7", "Para campanhas do tipo 'privada', a senha deve ser sempre 'PWD', caso contrário, poderão ocorrer problemas.").
+explicacao_porque("P5", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
+explicacao_porque("P6", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
+explicacao_porque("P7", "Para campanhas do tipo 'privada', a password deve ser sempre 'PWD'.").
 explicacao_porque("P8", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
 explicacao_porque("P9", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
-explicacao_porque("P10", "Assegurar que a senha é 'PWD'.").
-explicacao_porque("P11", "Após ajustar a campanha, é necessário criar um pedido de integração para garantir que as alterações sejam refletidas nos sistemas envolvidos.").
-explicacao_porque("P12", "Executar o procedimento para confirmar se a campanha foi corretamente aplicada aos produtos esperados.").
+explicacao_porque("P10", "Assegurar que a password é 'PWD'.").
+explicacao_porque("P11", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
+explicacao_porque("P12", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
 explicacao_porque("P13", "Esta verificação permite entender o resultado da ação anterior.").
