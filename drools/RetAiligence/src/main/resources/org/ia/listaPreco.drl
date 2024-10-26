@@ -4,188 +4,145 @@ import org.ia.model.Question;
 import org.ia.model.Conclusion;
 import org.ia.model.Response;
 import java.util.Arrays;
-import java.util.List;
+import java.util.List
+import org.ia.model.Suggestion;
+import org.ia.model.SuggestionAck;
 
 
-rule "P0 - Preço Loja Diferente Do Sistema"
-    when
-        $response : Response(question == "Qual é o problema?", answer == "Preço Loja Diferente Do Sistema")
-    then
-        Question nextQuestion = new Question("Produto tem campanhas"
-                                              + "de desconto associadas"
-                                              +"no backoffice do POS ?", Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p01 - Preço do produto em loja diferente do sistema"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Preço do produto em loja diferente do sistema")
+then
+    Question nextQuestion = new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-/* Produto tem campanhas
-   de desconto associadas
-   no backoffice do POS ? Não */
-rule "P01 - Produto tem campanhas de desconto associadas no backoffice do POS ? Não"
-    when
-        $response : Response(question == "Produto tem campanhas"
-                             + "de desconto associadas"
-                             +"no backoffice do POS ?",
-                             answer == "Não")
-    then
-        Conclusion conclusion = new Conclusion("Contactar equipa do perito");
-        insert(conclusion);
+rule "p02 - Produto não está em desconto no sistema"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Produto não está em desconto no sistema")
+then
+    Question nextQuestion = new Question("O Produto tem campanhas de desconto associadas no backoffice do POS?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-rule "P02 - Produto tem campanhas de desconto associadas no backoffice do POS ? Sim"
-    when
-        $response : Response(question == "Produto tem campanhas"
-                             + "de desconto associadas"
-                             +"no backoffice do POS ?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("O prazo de validade da campanha estão corretos?", Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p1 - Campanhas de desconto associadas no POS? Não"
+when
+    $response : Response(question == "O Produto tem campanhas de desconto associadas no backoffice do POS?", answer == "Não")
+then
+    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
+    insert(conclusion);
 end
 
-/* O prazo de validade da campanha estão corretos? */
-
-rule "P03 - O prazo de validade da campanha estão corretos? Sim"
-    when
-        $response : Response(question == "O prazo de validade da campanha estão corretos?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("Campanha é privada?", Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p2 - Campanhas de desconto associadas no POS? Sim"
+when
+    $response : Response(question == "O Produto tem campanhas de desconto associadas no backoffice do POS?", answer == "Sim")
+then
+    Question nextQuestion = new Question("O prazo de validade da campanha é o expectável?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-rule "P04 - O prazo de validade da campanha estão corretos? Não"
-    when
-        $response : Response(question == "O prazo de validade da campanha estão corretos?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("Realizar o update na tabela price_list na DB do cliente"
-                                             +" para alterar o prazo"
-                                             +" Executar processo de integração produto DAG PRODUCT-GROUP"
-                                             + " Campanha é privada?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p3 - Prazo de validade da campanha é o expectável? Sim"
+when
+    $response : Response(question == "O prazo de validade da campanha é o expectável?", answer == "Sim")
+then
+    Question nextQuestion = new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-/* Campanha é privada? */
-
-rule "P05 - Campanha é privada? Sim"
-    when
-        $response : Response(question == "O prazo de validade da campanha estão corretos?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("Password é PWD?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
-end
-rule "P06 - Campanha é privada? Não"
-    when
-        $response : Response(question == "O prazo de validade da campanha estão corretos?",
-                             answer == "Não")
-    then
-        Question nextQuestion = new Question("Usando o Stored Procedure check_product_integration, o "
-                                               + "nº de produtos associados a campanhas é igual à DB  do cliente?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p4 - Prazo de validade da campanha é o expectável? Não"
+when
+    $response : Response(question == "O prazo de validade da campanha é o expectável?", answer == "Não")
+then
+    Suggestion suggestion = new Suggestion("Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.");
+    insert(suggestion);
 end
 
-// Alternative
-
-rule "P07 - Campanha é privada? Sim"
-    when
-        $response : Response(question == "Realizar o update na tabela price_list na DB do cliente"
-                                         +" para alterar o prazo"
-                                         +" Executar processo de integração produto DAG PRODUCT-GROUP"
-                                         +" Campanha é privada?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("Password é PWD?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
-end
-rule "P07 - Campanha é privada? Não"
-    when
-        $response : Response(question == "Realizar o update na tabela price_list na DB do cliente"
-                                          +" para alterar o prazo"
-                                          +" Executar processo de integração produto DAG PRODUCT-GROUP"
-                                          + " Campanha é privada?",
-                             answer == "Não")
-    then
-        Question nextQuestion = new Question("Usando o Stored Procedure check_product_integration, o "
-                                              + "nº de produtos associados a campanhas é igual à DB  do cliente?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p5 - Sugestão: Update na price_list da DB do cliente"
+when
+    $suggestionAck : SuggestionAck(suggestionAck == "Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.")
+then
+    Suggestion suggestion = new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.");
+    insert(suggestion);
 end
 
-/* Password é "PWD"? */
-
-rule "P08 - Password é PWD? Sim"
-    when
-        $response : Response(question == "Password é PWD?",
-                             answer == "Sim")
-    then
-        Question nextQuestion = new Question("Usando o Stored Procedure check_product_integration, o "
-                                             + "nº de produtos associados a campanhas é igual à DB  do cliente?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p6 - Sugestão ACK: Pedido de Integração de Produtos e Update na price_list"
+when
+    $suggestionAck1 : SuggestionAck(suggestionAck == "Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.")
+    $suggestionAck2 : SuggestionAck(suggestionAck == "Executar o update na tabela price_list, na DB do cliente, para alterar o prazo.")
+then
+    Question nextQuestion = new Question("A campanha é do tipo: 'privada'?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-rule "P09 - Password é PWD? Não"
-    when
-        $response : Response(question == "Password é PWD?",
-                             answer == "Não")
-    then
-        Question nextQuestion = new Question("Atualizar a password, fazer update a tabela price_lists na DB do cliente"
-                                              +" Executar processo de integração produto DAG PRODUCT-GROUP "
-                                              +" Usando o Stored Procedure check_product_integration, o "
-                                              +" nº de produtos associados a campanhas é igual à DB do cliente?",
-                                               Arrays.asList("Sim", "Não"));
-        insert(nextQuestion);
+rule "p7 - A campanha é do tipo 'privada'? Sim"
+when
+    $response : Response(question == "A campanha é do tipo: 'privada'?", answer == "Sim")
+then
+    Question nextQuestion = new Question("A password associada à campanha é 'PWD'?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
 end
 
-/* Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? */
-
-rule "P10 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Sim"
-    when
-        $response : Response(question == "Usando o Stored Procedure check_product_integration, o "
-                                         + "nº de produtos associados a campanhas é igual à DB  do cliente?",
-                             answer == "Sim")
-    then
-        Conclusion conclusion = new Conclusion("Caso Resolvido");
-        insert(conclusion);
+rule "p8 - A campanha é do tipo 'privada'? Não"
+when
+    $response : Response(question == "A campanha é do tipo: 'privada'?", answer == "Não")
+then
+    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
+    insert(suggestion);
 end
 
-rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Não"
-    when
-        $response : Response(question == "Usando o Stored Procedure check_product_integration, o "
-                                           + "nº de produtos associados a campanhas é igual à DB  do cliente?",
-                                      answer == "Não")
-    then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
-        insert(conclusion);
+rule "p9 - A password associada à campanha é 'PWD'? Sim"
+when
+    $response : Response(question == "A password associada à campanha é 'PWD'?", answer == "Sim")
+then
+    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
+    insert(suggestion);
 end
 
-//Alternative
-
-rule "P11 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Sim"
-    when
-        $response : Response(question == "Atualizar a password, fazer update a tabela price_lists na DB do cliente"
-                                      +" Executar processo de integração produto DAG PRODUCT-GROUP "
-                                      +" Usando o Stored Procedure check_product_integration, o "
-                                      +" nº de produtos associados a campanhas é igual à DB do cliente?",
-                             answer == "Sim")
-    then
-        Conclusion conclusion = new Conclusion("Caso Resolvido");
-        insert(conclusion);
+rule "p10 - A password associada à campanha é 'PWD'? Não"
+when
+    $response : Response(question == "A password associada à campanha é 'PWD'?", answer == "Não")
+then
+    Suggestion suggestion = new Suggestion("Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.");
+    insert(suggestion);
 end
 
-rule "P12 - Usando o Stored Procedure check_product_integration, o nº de produtos associados a campanhas é igual à DB do cliente? Não"
-    when
-        $response : Response(question == "Atualizar a password, fazer update a tabela price_lists na DB do cliente"
-                                          +" Executar processo de integração produto DAG PRODUCT-GROUP "
-                                          +" Usando o Stored Procedure check_product_integration, o "
-                                          +" nº de produtos associados a campanhas é igual à DB do cliente?",
-                                      answer == "Não")
-    then
-        Conclusion conclusion  = new Conclusion("Contactar equipa de peritos");
-        insert(conclusion);
+rule "p11 - Sugestão ACK: Atualizar password e Pedido de Integração de Produtos"
+when
+    $suggestionAck1 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.")
+then
+    Suggestion suggestion = new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.");
+    insert(suggestion);
+end
+
+rule "p12 - Sugestão ACK: Pedido de Integração e Atualizar password"
+when
+    $suggestionAck1 : SuggestionAck(suggestionAck == "Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-GROUP'.")
+    $suggestionAck2 : SuggestionAck(suggestionAck == "Atualizar a password e executar um update na tabela 'price_lists', na DB do cliente.")
+then
+    Suggestion suggestion = new Suggestion("Executar o Stored Procedure (SP) 'check_product_integration'.");
+    insert(suggestion);
+end
+
+rule "p13 - Stored Procedure check_product_integration Ack"
+when
+    $suggestionAck : SuggestionAck(suggestionAck == "Executar o Stored Procedure (SP) 'check_product_integration'.")
+then
+    Question nextQuestion = new Question("O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
+end
+
+rule "p14 - Resultado do SP: nº de produtos associados é igual ao da DB? Sim"
+when
+    $response : Response(question == "O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", answer == "Sim")
+then
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
+    insert(conclusion);
+end
+
+rule "p15 - Resultado do SP: nº de produtos associados é igual ao da DB? Não"
+when
+    $response : Response(question == "O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", answer == "Não")
+then
+    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
+    insert(conclusion);
 end

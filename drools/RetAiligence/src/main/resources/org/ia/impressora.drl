@@ -5,226 +5,213 @@ import org.ia.model.Response;
 import java.util.Arrays;
 import java.util.List;
 
-rule "I01 - Impressora não imprime/funciona"
-when
-    $response : Response(question == "Qual é o problema?", answer == "Impressora não imprime/funciona")
-then
-    Question nextQuestion = new Question("A luz da impressora está ligada?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i01"
+    when
+        Response("Qual é o problema?", "Impressora não imprime/funciona")
+    then
+        insert(new Question("A luz da impressora está ligada?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I02 - Luz da impressora apagada"
-when
-    $response : Response(question == "Qual é o problema?", answer == "Luz da impressora apagada")
-then
-    Question nextQuestion = new Question("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i02"
+    when
+        Response("Qual é o problema?", "Luz da impressora está apagada")
+    then
+        insert(new Question("Garantir que está ligada à corrente, com o transformador bem conectado. Resolveu?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I1 - A luz da impressora está ligada? sim"
-when
-    $response : Response(question == "A luz da impressora está ligada?", answer == "Sim")
-then
-    Question nextQuestion = new Question("A impressora tem papel?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i1"
+    when
+        Response("A luz da impressora está ligada?", "Sim")
+    then
+        insert(new Question("A impressora tem papel?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I2 - A luz da impressora está ligada? não"
-when
-    $response : Response(question == "A luz da impressora está ligada?", answer == "Não")
-then
-    Question nextQuestion = new Question("Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i2"
+    when
+        Response("A impressora tem papel?", "Sim")
+    then
+        insert(new Question("O rolo de papel está bem colocado?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I3 - Garantir que está ligada à corrente com o transformador. Resolveu? sim"
-when
-    $response : Response(question == "Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i3"
+    when
+        Response("A impressora tem papel?", "Não")
+    then
+        insert(new Conclusion("Colocar novo rolo de papel na impressora."));
 end
 
-rule "I4 - Garantir que está ligada à corrente com o transformador. Resolveu? não"
-when
-    $response : Response(question == "Garantir que está ligada à corrente com o transformador bem conectado. Resolveu?", answer == "Não")
-then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
+rule "i4"
+    when
+        Response("Colocar novo rolo de papel na impressora.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I5 - A impressora tem papel? sim"
-when
-    $response : Response(question == "A impressora tem papel?", answer == "Sim")
-then
-    Question nextQuestion = new Question("O papel está bem colocado?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i5"
+    when
+        Response("Colocar novo rolo de papel na impressora.", "Não Resolveu")
+    then
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I6 - A impressora tem papel? não"
-when
-    $response : Response(question == "A impressora tem papel?", answer == "Não")
-then
-    Question nextQuestion = new Question("Colocar novo rolo. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i6"
+    when
+        Response("O rolo de papel está bem colocado?", "Sim")
+    then
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I7 - Colocar novo rolo. Resolveu? sim"
-when
-    $response : Response(question == "Colocar novo rolo. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i7"
+    when
+        Response("O rolo de papel está bem colocado?", "Não")
+    then
+        insert(new Question("Colocar o rolo de papel na impressora corretamente.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I8 - Colocar novo rolo. Resolveu? não"
-when
-    $response : Response(question == "Colocar novo rolo. Resolveu?", answer == "Não")
-then
-    Question nextQuestion = new Question("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i8"
+    when
+        Response("Colocar o rolo de papel na impressora corretamente.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I9 - O papel está bem colocado? sim"
-when
-    $response : Response(question == "O papel está bem colocado?", answer == "Sim")
-then
-    Question nextQuestion = new Question("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i9"
+    when
+        Response("Colocar o rolo de papel na impressora corretamente.", "Não Resolveu")
+    then
+        insert(new Question("Desligar, aguardar 10 segundos e ligar novamente.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I10 - O papel está bem colocado? não"
-when
-    $response : Response(question == "O papel está bem colocado?", answer == "Não")
-then
-    Question nextQuestion = new Question("Colocar o papel corretamente. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i10"
+    when
+        Response("Desligar, aguardar 10 segundos e ligar novamente.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I11 - Colocar o papel corretamente. Resolveu? sim"
-when
-    $response : Response(question == "Colocar o papel corretamente. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i11"
+    when
+        Response("Desligar, aguardar 10 segundos e ligar novamente.", "Não Resolveu")
+    then
+        insert(new Question("Os cabos estão bem ligados atrás da impressora?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I12 - Colocar o papel corretamente. Resolveu? não"
-when
-    $response : Response(question == "Colocar o papel corretamente. Resolveu?", answer == "Não")
-then
-    Question nextQuestion = new Question("Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i12"
+    when
+        Response("Os cabos estão bem ligados atrás da impressora?", "Sim")
+    then
+        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I13 - Desligar e ligar a impressora. Resolveu? sim"
-when
-    $response : Response(question == "Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i13"
+    when
+        Response("Os cabos estão bem ligados atrás da impressora?", "Não")
+    then
+        insert(new Question("Ligar os cabos corretamente atrás da impressora.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I14 - Desligar e ligar a impressora. Resolveu? não"
-when
-    $response : Response(question == "Desligar e ligar a impressora (esperar 10 segundos desligada). Resolveu?", answer == "Não")
-then
-    Question nextQuestion = new Question("Cabos estão bem ligados atrás da impressora?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i14"
+    when
+        Response("Ligar os cabos corretamente atrás da impressora.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I15 - Cabos estão bem ligados atrás da impressora? sim"
-when
-    $response : Response(question == "Cabos estão bem ligados atrás da impressora?", answer == "Sim")
-then
-    Question nextQuestion = new Question("Ipad está a carregar?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i15"
+    when
+        Response("Ligar os cabos corretamente atrás da impressora.", "Não Resolveu")
+    then
+        insert(new Question("O Ipad está a carregar?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I16 - Cabos estão bem ligados atrás da impressora? não"
-when
-    $response : Response(question == "Cabos estão bem ligados atrás da impressora?", answer == "Não")
-then
-    Question nextQuestion = new Question("Ligar os cabos atrás da impressora. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i16"
+    when
+        Response("O Ipad está a carregar?", "Não")
+    then
+        insert(new Question("Ligar o cabo entre o Ipad e a impressora.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I17 - Ligar os cabos atrás da impressora. Resolveu? sim"
-when
-    $response : Response(question == "Ligar os cabos atrás da impressora. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i17"
+    when
+        Response("Ligar o cabo entre o Ipad e a impressora.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I18 - Ligar os cabos atrás da impressora. Resolveu? não"
-when
-    $response : Response(question == "Ligar os cabos atrás da impressora. Resolveu?", answer == "Não")
-then
-    Question nextQuestion = new Question("Ipad está a carregar?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i18"
+    when
+        Response("Ligar o cabo entre o Ipad e a impressora.", "Não Resolveu")
+    then
+        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I19 - Ipad está a carregar? sim"
-when
-    $response : Response(question == "Ipad está a carregar?", answer == "Sim")
-then
-    Question nextQuestion = new Question("A impressora e o POS têm ligação entre elas?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i19"
+    when
+        Response("O Ipad está a carregar?", "Sim")
+    then
+        insert(new Question("A impressora e o POS têm ligação entre eles?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I20 - Ipad está a carregar? não"
-when
-    $response : Response(question == "Ipad está a carregar?", answer == "Não")
-then
-    Question nextQuestion = new Question("Ligar cabo entre o Ipad e a impressora. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i20"
+    when
+        Response("A impressora e o POS têm ligação entre eles?", "Sim")
+    then
+        insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "I21 - Ligar cabo entre o Ipad e a impressora. Resolveu? sim"
-when
-    $response : Response(question == "Ligar cabo entre o Ipad e a impressora. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i21"
+    when
+        Response("A impressora e o POS têm ligação entre eles?", "Não")
+    then
+        insert(new Question("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", Arrays.asList("Sim", "Não")));
 end
 
-rule "I22 - Ligar cabo entre o Ipad e a impressora. Resolveu? não"
-when
-    $response : Response(question == "Ligar cabo entre o Ipad e a impressora. Resolveu?", answer == "Não")
-then
-    Question nextQuestion = new Question("A impressora e o POS têm ligação entre elas?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i22"
+    when
+        Response("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
 end
 
-rule "I23 - A impressora e o POS têm ligação entre elas? sim"
-when
-    $response : Response(question == "A impressora e o POS têm ligação entre elas?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
+rule "i23"
+    when
+        Response("Reconfigurar a ligação entre os dois, segundo o manual de reconfiguração.", "Não Resolveu")
+    then
+        insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "I24 - A impressora e o POS têm ligação entre elas? não"
-when
-    $response : Response(question == "A impressora e o POS têm ligação entre elas?", answer == "Não")
-then
-    Question nextQuestion = new Question("Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", Arrays.asList("Sim", "Não"));
-    insert(nextQuestion);
+rule "i24"
+    when
+        Response("A luz da impressora está ligada?", "Não")
+    then
+        insert(new Question("A impressora está ligada à corrente, com o transformador bem conectado?", Arrays.asList("Sim", "Não")));
 end
 
-rule "I25 - Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu? sim"
-when
-    $response : Response(question == "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Sim")
-then
-    Conclusion conclusion = new Conclusion("Caso Resolvido");
-    insert(conclusion);
+rule "i25"
+    when
+        Response("A impressora está ligada à corrente, com o transformador bem conectado?", "Sim")
+    then
+        insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "I26 - Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu? não"
-when
-    $response : Response(question == "Reconfigurar a ligação entre os dois segundo o manual de reconfiguração. Resolveu?", answer == "Não")
-then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
-    insert(conclusion);
+rule "i26"
+    when
+        Response("A impressora está ligada à corrente, com o transformador bem conectado?", "Não")
+    then
+        insert(new Question("Ligar a impressora à corrente e garantir que o transformador esta bem conectado.", Arrays.asList("Sim", "Não")));
 end
+
+rule "i27"
+    when
+        Response("Ligar a impressora à corrente e garantir que o transformador esta bem conectado.", "Resolveu")
+    then
+        insert(new Conclusion("Caso Resolvido."));
+end
+
+rule "i28"
+    when
+        Response("Ligar a impressora à corrente e garantir que o transformador esta bem conectado.", "Não Resolveu")
+    then
+        insert(new Question("Entrar em contacto com a equipa de peritos.", Arrays.asList("Sim", "Não")));
+end
+

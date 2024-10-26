@@ -3,141 +3,151 @@ import org.ia.model.Question;
 import org.ia.model.Conclusion;
 import org.ia.model.Response;
 import java.util.Arrays;
-import java.util.List;
+import java.util.List
+import org.ia.model.Suggestion;
 
-rule "S0 - Scanner não funciona"
+rule "S01 - Qual é o problema? Scanner não lê artigo"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Scanner não lê artigo")
+then
+    Question nextQuestion = new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"));
+    insert(nextQuestion);
+end
+
+rule "S02 - Qual é o problema? Scanner não funciona"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não funciona")
 then
-    String explanation = "Esta é a solução mais comum para problemas de impressão. Reiniciar a impressora pode resolver o problema.";
-    Question nextQuestion = new Question("Impressora foi reiniciada?", Arrays.asList("Sim", "Não"), explanation);
+    Question nextQuestion = new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
 
-rule "S1 - Impressora foi reiniciada? sim"
+rule "S1 - A impressora foi reiniciada? Sim"
 when
-    $response : Response(question == "Impressora foi reiniciada?", answer == "Sim")
+    $response : Response(question == "A impressora foi reiniciada?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Cabos ligados corretamente?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
 
-rule "S2 - Impressora foi reiniciada? nao"
+rule "S2 - A impressora foi reiniciada? Não"
 when
-    $response : Response(question == "Impressora foi reiniciada?", answer == "Não")
+    $response : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Question nextQuestion = new Question("Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S3 - Cabos ligados corretamente? nao"
+rule "S3 - Os cabos da impressora estão conectados corretamente? Não"
 when
-    $response : Response(question == "Cabos ligados corretamente?", answer == "Não")
+    $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Não")
 then
-    Question nextQuestion = new Question("Ligar cabos corretamente. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S4 - Cabos ligados corretamente? sim"
+rule "S4 - Os cabos da impressora estão conectados corretamente? Sim"
 when
-    $response : Response(question == "Cabos ligados corretamente?", answer == "Sim")
+    $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Som anomalo ao picar artigos?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
 
-rule "S5 - Som anomalo ao picar artigos? sim"
+rule "S5 - Verifica-se um som anómalo a ler/scanear artigos? Sim"
 when
-    $response : Response(question == "Som anomalo ao picar artigos?", answer == "Sim")
+    $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Sim")
 then
-    Question nextQuestion = new Question("Reiniciar impressora novamente. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Reiniciar a impressora novamente.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S6 - Som anomalo ao picar artigos? nao"
+rule "S6 - Verifica-se um som anómalo a ler/scanear artigos? Não"
 when
-    $response : Response(question == "Som anomalo ao picar artigos?", answer == "Não")
+    $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Não")
 then
-    Question nextQuestion = new Question("Reconfigurar o scanner segundo o manual. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S7 - Reiniciar impressora novamente. Resolveu? sim"
+rule "S7 - Reiniciar a impressora novamente. Resolveu"
 when
-    $response : Response(question == "Reiniciar impressora novamente. Resolveu?", answer == "Sim")
+    $response : Response(question == "Reiniciar a impressora novamente.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso resolvido");
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
     insert(conclusion);
 end
 
-rule "S8 - Reiniciar impressora novamente. Resolveu? nao"
+rule "S8 - Reiniciar a impressora novamente. Não Resolveu"
 when
-    $response : Response(question == "Reiniciar impressora novamente. Resolveu?", answer == "Não")
+    $response : Response(question == "Reiniciar a impressora novamente.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Reconfigurar o scanner segundo o manual. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S9 - Reconfigurar o scanner segundo o manual. Resolveu? sim"
+rule "S9 - Reconfigurar o scanner, segundo o manual. Resolveu"
 when
-    $response : Response(question == "Reconfigurar o scanner segundo o manual. Resolveu?", answer == "Sim")
+    $response : Response(question == "Reconfigurar o scanner, segundo o manual.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso resolvido");
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
     insert(conclusion);
 end
 
-rule "S10 - Reconfigurar o scanner segundo o manual. Resolveu? nao"
+rule "S10 - Reconfigurar o scanner, segundo o manual. Não Resolveu"
 when
-    $response : Response(question == "Reconfigurar o scanner segundo o manual. Resolveu?", answer == "Não")
+    $response : Response(question == "Reconfigurar o scanner, segundo o manual.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"));
     insert(nextQuestion);
 end
 
-rule "S11 - Remover a bateria do scanner. Resolveu? sim"
+rule "S11 - Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual. Resolveu"
 when
-    $response : Response(question == "Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?", answer == "Sim")
+    $response : Response(question == "Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso resolvido");
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
     insert(conclusion);
 end
 
-rule "S12 - Remover a bateria do scanner. Resolveu? nao"
+rule "S12 - Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual. Não Resolveu"
 when
-    $response : Response(question == "Remover a bateria do scanner, voltar a colocar e reconfigurar segundo o manual. Resolveu?", answer == "Não")
+    $response : Response(question == "Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", answer == "Não Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos");
+    Conclusion conclusion = new Conclusion("Entrar em contacto com a equipa de peritos.");
     insert(conclusion);
 end
 
-rule "S13 - Desligar impressora. Resolveu? sim"
+rule "S13 - Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Resolveu e A impressora foi reiniciada? Não"
 when
-    $response : Response(question == "Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?", answer == "Sim")
+    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Resolveu") &&
+    $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Conclusion conclusion = new Conclusion("Caso resolvido");
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
     insert(conclusion);
 end
 
-rule "S14 - Desligar impressora. Resolveu? nao"
+rule "S14 - Desligar a impressora, aguardar 10 segundos e ligá-la novamente. Não Resolveu e A impressora foi reiniciada? Não"
 when
-    $response : Response(question == "Desligar impressora, aguardar 10 segundos e ligar novamente. Resolveu?", answer == "Não")
+    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Não Resolveu") &&
+    $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
 then
-    Question nextQuestion = new Question("Ligar cabos corretamente. Resolveu?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Os cabos estão ligados corretamente?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
 
-rule "S15 - Ligar cabos corretamente. Resolveu? sim"
+rule "S15 - Conectar os cabos corretamente. Resolveu"
 when
-    $response : Response(question == "Ligar cabos corretamente. Resolveu?", answer == "Sim")
+    $response : Response(question == "Conectar os cabos corretamente.", answer == "Resolveu")
 then
-    Conclusion conclusion = new Conclusion("Caso resolvido");
+    Conclusion conclusion = new Conclusion("Caso Resolvido.");
     insert(conclusion);
 end
 
-rule "S16 - Ligar cabos corretamente. Resolveu? nao"
+rule "S16 - Conectar os cabos corretamente. Não Resolveu"
 when
-    $response : Response(question == "Ligar cabos corretamente. Resolveu?", answer == "Não")
+    $response : Response(question == "Conectar os cabos corretamente.", answer == "Não Resolveu")
 then
-    Question nextQuestion = new Question("Som anomalo ao picar artigos?", Arrays.asList("Sim", "Não"));
+    Question nextQuestion = new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"));
     insert(nextQuestion);
 end
