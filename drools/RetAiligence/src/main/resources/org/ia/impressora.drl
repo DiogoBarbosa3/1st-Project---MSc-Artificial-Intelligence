@@ -212,7 +212,7 @@ rule i28
     when
         $response : Response(question == "Ligar a impressora à corrente e garantir que o transformador está bem conectado.", answer == "Não Resolveu")
     then
-        insert(new Question("Entrar em contacto com a equipa de peritos.", Arrays.asList("Sim", "Não")));
+        insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
 

@@ -116,4 +116,4 @@ regra i27
 
 regra i28
     se [resposta("Ligar a impressora à corrente e garantir que o transformador esta bem conectado.","Não Resolveu")]
-    entao [cria_facto(pergunta("Entrar em contacto com a equipa de peritos.", "RNR", 1))].
+    entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
