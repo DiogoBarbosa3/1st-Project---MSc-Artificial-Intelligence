@@ -3,9 +3,9 @@
 :- op(240,fx,regra).
 :- op(600,xfy,e).
 
-:- dynamic justifica/3, facto/2, ultimo_facto/1, opcoes_resposta/2.
+:- dynamic justifica/3, facto/2, ultimo_facto/1.
 
-:- multifile regra/1.
+:- multifile regra/1, opcoes_resposta/2.
 
 :- [rules/knowledge_base].
 :- [utils].
