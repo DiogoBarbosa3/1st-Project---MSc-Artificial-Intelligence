@@ -3,6 +3,7 @@
 :- [funcionario_venda].
 :- [impressora].
 :- [lista_preco].
+:- [nota_de_credito].
 
 % opcoes_resposta(Numero, [Opcoes])
 opcoes_resposta("OPI", [% Funcionário

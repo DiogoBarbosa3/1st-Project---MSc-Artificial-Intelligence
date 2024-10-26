@@ -5,7 +5,7 @@
 
 :- dynamic justifica/3, facto/2, ultimo_facto/1.
 
-:- multifile regra/1, opcoes_resposta/2.
+:- multifile regra/1, opcoes_resposta/2, explicacao_porque/2.
 
 :- [rules/knowledge_base].
 :- [utils].
