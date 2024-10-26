@@ -1,4 +1,3 @@
-
 package org.ia;
 import org.ia.model.Question;
 import org.ia.model.Conclusion;
