@@ -44,7 +44,7 @@ regra f9
 
 regra f10
     se [resposta("Pesquisar pelo campo 'external_platform_id', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", "Não")]
-    entao [cria_facto(pergunta("Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS??", 2, 1))].
+    entao [cria_facto(pergunta("Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?", 2, 1))].
 
 regra f11
     se [resposta("Pesquisar pelo campo 'code', na tabela 'employees', na BD interna B. Verifica-se a associação entre o funcionário e o POS?","Não")]
@@ -84,7 +84,7 @@ regra f19
 
 regra f20
     se [resposta("Existem eventos presos na respetiva Queue no RabbitMQ?", "Sim")]
-    entao [cria_facto(pergunta("Mover as mensagens para voltarem a ser consumidas. Resolveu", 2, 1))].
+    entao [cria_facto(pergunta("Mover as mensagens para voltarem a ser consumidas. Resolveu?", 2, 1))].
 
 regra f21
     se [resposta("Mover as mensagens para voltarem a ser consumidas. Resolveu?", "Não")]
