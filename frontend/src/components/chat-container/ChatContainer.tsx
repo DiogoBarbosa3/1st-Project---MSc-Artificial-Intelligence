@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {fetchInitialQuestion, fetchNextQuestion, getQuestionType} from "../../services/QuestionsService";
 import Question from "../question/Question";
 import Answer from "../answser/Answer";
@@ -27,6 +27,20 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     });
     const [isConclusion, setIsConclusion] = useState<boolean>(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [startTime, setStartTime] = useState<number>(0);
+    const [duration, setDuration] = useState<string>('');
+    const lastMessageRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (lastMessageRef.current) {
+            lastMessageRef.current.scrollIntoView({behavior: 'smooth'});
+        }
+    }, [conversationSteps]);
+
+    useEffect(() => {
+        fetchInitalQuestion();
+        setStartTime(Date.now());
+    }, []);
 
     // When program starts, fetch the initial question
     useEffect(() => {
@@ -112,9 +126,16 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
         setConversationSteps((prevSteps) => [...prevSteps, conversationStep]);
         setCurrentQuestion(question);
-        setIsConclusion(question.type === "conclusao");
+        if (question.type === "conclusao") {
+            setIsConclusion(true);
+            const endTime = Date.now();
+            const timeTaken = endTime - startTime;
+            const minutes = Math.floor(timeTaken / 60000);
+            const seconds = ((timeTaken % 60000) / 1000).toFixed(0);
+            setDuration(`${minutes}m ${seconds}s`);
+            setStartTime(Date.now());
+        }
     }
-
 
     // Function responsible to handle the selection of an option
     const handleSelectChange = async (index: number, selectedOption: Option | null) => {
@@ -185,11 +206,30 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     const handleOpenModal = () => setIsModalOpen(true);
     const handleCloseModal = () => setIsModalOpen(false);
 
+    const handleGenerateReport = () => {
+        let reportContent = conversationSteps.map((step, index) =>
+            `Pergunta ${index + 1}: ${step.question}\nResposta: ${answers[index]?.label || 'Não respondida'}\n\n`
+        ).join("");
+
+        // Add the duration to the report
+        reportContent += `Duração total: ${duration}\n`;
+
+        // Criar o blob do conteúdo e configurar o link para download
+        const blob = new Blob([reportContent], {type: "text/plain"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        // Dia, mês, ano, hora, minuto e segundo
+        const date = new Date().toISOString().replace(/[-:.]/g, '').replace('T', '_').split('_')[0];
+        link.download = `relatorio_conversa${date}.txt`;
+        link.click();
+    };
+
     return (
         <div className="chat-container">
             <div className="content">
                 {conversationSteps.map((conversationStep, index) => (
-                    <div key={index}>
+                    <div key={index}
+                         ref={index === conversationSteps.length - 1 ? lastMessageRef : null}>
                         <Question
                             question={conversationStep.question}
                             options={conversationStep.options}
@@ -222,6 +262,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
             {isConclusion && (
                 <div className="container-conclusion-button">
+                    <button className="conclusion-button" onClick={handleGenerateReport}>Gerar Relatório</button>
                     <button className="conclusion-button" onClick={handleConclusion}>Próximo caso</button>
                 </div>
             )}
