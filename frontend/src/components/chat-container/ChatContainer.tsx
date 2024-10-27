@@ -28,7 +28,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     const [isConclusion, setIsConclusion] = useState<boolean>(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-
     // When program starts, fetch the initial question
     useEffect(() => {
         fetchInitalQuestion();
@@ -208,17 +207,18 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
                                 <Answer answer={answers[index]!.label}/>
                             </div>
                         )}
-
-                        {isModalOpen && (
-                            <ModalWrapper onClose={handleCloseModal}>
-                                <ModalHeader onClose={handleCloseModal}/>
-                                <ModalBody content={currentQuestion?.explanation}/>
-                                <ModalFooter onConfirm={handleCloseModal}/>
-                            </ModalWrapper>
-                        )}
                     </div>
                 ))}
             </div>
+
+            {/* Modal rendering outside the map loop */}
+            {isModalOpen && (
+                <ModalWrapper>
+                    <ModalHeader onClose={handleCloseModal} text={currentQuestion?.text!}/>
+                    <ModalBody content={currentQuestion?.explanation}/>
+                    <ModalFooter onConfirm={handleCloseModal}/>
+                </ModalWrapper>
+            )}
 
             {isConclusion && (
                 <div className="container-conclusion-button">

@@ -26,21 +26,21 @@ rule "f1"
 when
     $response : Response(question == "Possui os dados referentes à fatura?", answer == "Não")
 then
-    insert(new Suggestion("Solicitar dados da fatura à loja.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
+    insert(new Suggestion("Solicitar dados da fatura à loja.", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes."));
 end
 
 rule "f2"
 when
     $suggestionAck : SuggestionAck(suggestionAck == "Solicitar dados da fatura à loja.")
 then
-    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
+    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes."));
 end
 
 rule "f3"
 when
     $response : Response(question == "Possui os dados referentes à fatura?", answer == "Sim")
 then
-    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes."));
+    insert(new Suggestion("Pesquisar pela fatura no sistema de POS e extrair o identificador do funcionário associado.", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes."));
 end
 
 rule "f4"

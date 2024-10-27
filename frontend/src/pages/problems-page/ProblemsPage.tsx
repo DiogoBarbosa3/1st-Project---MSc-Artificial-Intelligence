@@ -12,9 +12,6 @@ const ProblemsPage: React.FC<ProblemsPageProps> = ({Api}) => {
             <section className="problems-content">
                 <ChatContainer Api={Api}/>
             </section>
-            {/*<section className="problems-content">
-                <ChatContainer Api={Api}/>
-            </section>*/}
         </div>
     );
 };

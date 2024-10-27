@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import './HomePage.css';
-import supportImage from '../../assets/home_page_support_image.png';
 import prologBaddie from '../../assets/moca_inicio_prolog.png';
 import droolsBaddie from '../../assets/moca_inicio_drools.png';
 import searchIcon from '../../assets/search-problems.png';
@@ -22,7 +21,7 @@ const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
     const navigate = useNavigate();
 
     const handleFindProblemClick = () => {
-        navigate('/problems'); // Redireciona para a página de problemas
+        navigate(`/problems-${value}`); // Redireciona para a página de problemas
     };
 
     const handleToggleChange = (newValue: string) => {

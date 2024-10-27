@@ -89,9 +89,9 @@ regra f20
 
 explicacao_porque("F01", "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS.").
 explicacao_porque("F02", "É necessário obter a informação da fatura para permitir a pesquisa da mesma no sistema POS.").
-explicacao_porque("F1", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
-explicacao_porque("F2", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
-explicacao_porque("F3", "A informação do funcionário é essencial para pesquisas a realizar em passos seguintes.").
+explicacao_porque("F1", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes.").
+explicacao_porque("F2", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes.").
+explicacao_porque("F3", "A informação do funcionário, presenta na fatura, é essencial para pesquisas a realizar em passos seguintes.").
 explicacao_porque("F4", "Esta pesquisa verifica se o funcionário existe no sistema 'A' e está associado ao POS.").
 explicacao_porque("F5", "Esta questão permite compreender o resultado da ação anterior.").
 explicacao_porque("F6", "Esta pesquisa permite verificar se o funcionário existe mas não está associado ao sistema POS.").

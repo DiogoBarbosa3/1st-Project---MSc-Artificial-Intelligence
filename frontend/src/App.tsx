@@ -6,38 +6,41 @@ import ProblemsPage from "./pages/problems-page/ProblemsPage";
 import {initializeConfig} from "./services/ConfigService";
 
 initializeConfig(
-  {
-    PrologApi: process.env.REACT_APP_PROLOG_API as string,
-    DroolsApi: process.env.REACT_APP_DROOLS_API as string,
-  }
+    {
+        PrologApi: process.env.REACT_APP_PROLOG_API as string,
+        DroolsApi: process.env.REACT_APP_DROOLS_API as string,
+    }
 );
 
 const App: React.FC = () => {
-  // Keep the selectedOption across page refreshes using localStorage
-  const [selectedOption, setSelectedOption] = useState(() => {
-    return localStorage.getItem('selectedOption') || 'Prolog';
-  });
+    // Keep the selectedOption across page refreshes using localStorage
+    const [selectedOption, setSelectedOption] = useState(() => {
+        return localStorage.getItem('selectedOption') || 'Prolog';
+    });
 
-  // Update localStorage whenever selectedOption changes
-  useEffect(() => {
-    localStorage.setItem('selectedOption', selectedOption);
-  }, [selectedOption]);
+    // Update localStorage whenever selectedOption changes
+    useEffect(() => {
+        localStorage.setItem('selectedOption', selectedOption);
+    }, [selectedOption]);
 
-  return (
-    <Router>
-      <NavBar/>
-      <Routes>
-        <Route
-          path="/"
-          element={<HomePage value={selectedOption} onToggleChange={setSelectedOption}/>}
-        />
-        <Route
-          path="/problems"
-          element={<ProblemsPage Api={selectedOption}/>}
-        />
-      </Routes>
-    </Router>
-  );
+    return (
+        <Router>
+            <NavBar/>
+            <Routes>
+                <Route
+                    path="/"
+                    element={<HomePage value={selectedOption} onToggleChange={setSelectedOption}/>}
+                />
+                <Route
+                    path="/problems-Drools"
+                    element={<ProblemsPage Api={selectedOption}/>}
+                />
+                <Route
+                    path="/problems-Prolog"
+                    element={<ProblemsPage Api={selectedOption}/>}/>
+            </Routes>
+        </Router>
+    );
 };
 
 export default App;
