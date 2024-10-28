@@ -207,10 +207,13 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
     const handleCloseModal = () => setIsModalOpen(false);
 
     const handleGenerateReport = () => {
-        let reportContent = conversationSteps.map((step, index) =>
-            `Pergunta ${index + 1}: ${step.question}\nResposta: ${answers[index]?.label || 'Não respondida'}\n\n`
-        ).join("");
-
+        let reportContent = conversationSteps.map((step, index) => {
+            if (step.type === 'conclusao') {
+                return `Conclusão: ${step.question}\n\n`;
+            }
+            const type = step.question.trim().endsWith('?') ? 'Pergunta' : 'Sugestão';
+            return `${type} ${index + 1}: ${step.question}\nResposta: ${answers[index]?.label || 'Não respondida'}\n\n`;
+        }).join("");
         // Add the duration to the report
         reportContent += `Duração total: ${duration}\n`;
 
