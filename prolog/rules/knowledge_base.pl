@@ -6,14 +6,16 @@
 :- [nota_de_credito].
 
 % opcoes_resposta(Numero, [Opcoes])
-opcoes_resposta("OPI", [% Funcionário
+opcoes_resposta("OPI", [
+                    % Impressora
+                    "A luz da impressora está apagada",
+                    % Funcionário
                     "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
                     % Nota de crédito
                     "Geração de código de barras para Vale/Voucher",
                     "Giftcard '94XONX' não encontrado",
                     % Impressora
                     "Impressora não imprime/funciona",
-                    "A luz da impressora está apagada",
                     % Funcionário
                     "Não é possível efetuar devolução, o sistema não reconhece o funcionário",
                     % Nota de crédito
