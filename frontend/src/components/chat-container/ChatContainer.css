@@ -32,7 +32,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 0 16px;
 }
+
 
 .conclusion-button {
     background-color: #0f606b;

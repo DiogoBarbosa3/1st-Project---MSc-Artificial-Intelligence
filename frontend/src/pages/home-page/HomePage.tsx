@@ -8,6 +8,7 @@ import solutionIcon from '../../assets/find-problems.png';
 import speedIcon from '../../assets/speed.png';
 import FeatureCard from "../../components/feature-card/FeatureCard";
 import WordToggle from "../../components/word-toggle/WordToggle";
+import MeiaButton from "../../components/meia-button/MeiaButton";
 
 
 interface HomePageProps {
@@ -40,9 +41,7 @@ const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
                         <h1>{title}</h1>
                         <p>Mais ação, menos pressão, soluções na tua mão!</p>
                     </div>
-                    <button className="find-problem-button" onClick={handleFindProblemClick}>
-                        Solucionar problema
-                    </button>
+                    <MeiaButton text={"Solucionar Problema"} onClick={handleFindProblemClick}/>
                 </div>
                 <div className="intro-image">
                     <img src={selected ? prologBaddie : droolsBaddie} alt="Support illustration"/>
