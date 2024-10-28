@@ -10,6 +10,7 @@ import ModalFooter from "../modal/ModalFooter";
 import {ConversationStep} from "../question/models/ConversationStep";
 import {Option} from "../question/models/Option";
 import './ChatContainer.css';
+import MeiaButton from "../meia-button/MeiaButton";
 
 
 interface ChatContainerProps {
@@ -265,8 +266,8 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
 
             {isConclusion && (
                 <div className="container-conclusion-button">
-                    <button className="conclusion-button" onClick={handleGenerateReport}>Gerar Relatório</button>
-                    <button className="conclusion-button" onClick={handleConclusion}>Próximo caso</button>
+                    <MeiaButton text={"Gerar Relatório"} onClick={handleGenerateReport}/>
+                    <MeiaButton text={"Próximo caso"} onClick={handleConclusion}/>
                 </div>
             )}
         </div>
