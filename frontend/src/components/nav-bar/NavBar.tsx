@@ -5,6 +5,8 @@ import './NavBar.css';
 import logo from '../../assets/logo.png';
 
 const NavBar: React.FC = () => {
+  const problemsPath = localStorage.getItem('selectedOption') || 'Prolog';
+
   return (
     <nav className="navbar">
       <div className="navbar-logo">
@@ -19,7 +21,7 @@ const NavBar: React.FC = () => {
           INÍCIO
         </NavLink>
         <NavLink
-          to="/problems"
+          to={`/problems-${problemsPath}`}
           className={({ isActive }) => isActive ? "nav-link active-link" : "nav-link"}
         >
           PROBLEMAS

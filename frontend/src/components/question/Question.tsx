@@ -1,7 +1,8 @@
 import React from "react";
 import Select from "react-select";
+import MeiaButton from "../meia-button/MeiaButton";
 import './Question.css'
-import information from "../../assets/info.png";
+import ClickableText from "../clickable-text/ClickableText";
 
 interface Option {
   value: string,
@@ -26,10 +27,9 @@ const Question: React.FC<QuestionProps> = ({ question, options, value,
     return (
         <div>
           <div className={'question-wrapper'}>
-            <p className="question">{question}</p>
-            {isIconButtonVisible && <button className="info-button" onClick={handleInfoClick}>
-              <img src={information} alt="Info Button" />
-            </button>}
+            <p className="question">
+              {question} {isIconButtonVisible && <ClickableText onClick={handleInfoClick} />}
+            </p>
           </div>
             {isSelectVisible && options && options.length > 0 ? (
                 <Select
@@ -39,9 +39,9 @@ const Question: React.FC<QuestionProps> = ({ question, options, value,
                 />
             ) : null}
           {isConfirmationButtonVisible ? (
-            <button onClick={handleShowButtonClick}>
-              ok
-            </button>
+              <div className={"ok-button"}>
+                <MeiaButton text={"OK"} onClick={handleShowButtonClick}/>
+              </div>
           ) : null}
         </div>
     );

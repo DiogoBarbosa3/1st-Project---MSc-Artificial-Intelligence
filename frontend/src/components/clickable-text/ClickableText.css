@@ -1,0 +1,5 @@
+.clickable-text {
+    color: inherit; /* Matches the color of surrounding text */
+    text-decoration: none; /* Removes underline */
+    cursor: pointer; /* Shows pointer to indicate it's clickable */
+}

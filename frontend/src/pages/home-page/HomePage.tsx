@@ -18,11 +18,11 @@ interface HomePageProps {
 
 const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
     const [selected, setSelected] = useState<boolean>(true)
-    const [title, setTitle] = useState("Support App - Prolog")
+    const [title, setTitle] = useState(`Support App - ${value}`)
     const navigate = useNavigate();
 
     const handleFindProblemClick = () => {
-        navigate(`/problems-${value}`); // Redireciona para a página de problemas
+        navigate(`/problems-${value}`);
     };
 
     const handleToggleChange = (newValue: string) => {
@@ -44,7 +44,7 @@ const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
                     <MeiaButton text={"Solucionar Problema"} onClick={handleFindProblemClick}/>
                 </div>
                 <div className="intro-image">
-                    <img src={selected ? prologBaddie : droolsBaddie} alt="Support illustration"/>
+                    <img src={value === 'Prolog' ? prologBaddie : droolsBaddie} alt="Support illustration"/>
                 </div>
             </section>
 

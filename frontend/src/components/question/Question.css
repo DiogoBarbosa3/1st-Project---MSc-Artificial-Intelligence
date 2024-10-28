@@ -21,3 +21,9 @@
     width: 20px;
     height: 20px;
 }
+
+.ok-button {
+    display: flex;
+    justify-content: center; /* Aligns the button to the right */
+}
+
