@@ -235,7 +235,7 @@ rule "ncnc3"
 when
     Response(question == "O pedido produziu algum resultado?", answer == "Sim")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", "RNR", "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
 end
 
 rule "ncnc4"
@@ -256,14 +256,14 @@ rule "ncnc6"
 when
     Response(question == "Existem pedidos de integração de Vouchers com erros?", answer == "Sim")
 then
-    insert(new Question("Reprocessar Integração de Vouchers via Airflow.", "Integração bem sucedida", "Reprocessamento gerou alerta", "Em caso de pedidos de integração com erros, deve-se reprocessá-los para que o voucher seja integrado no sistema POS."));
+    insert(new Question("Reprocessar Integração de Vouchers via Airflow.", Arrays.asList("Integração bem sucedida", "Reprocessamento gerou alerta"), "Em caso de pedidos de integração com erros, deve-se reprocessá-los para que o voucher seja integrado no sistema POS."));
 end
 
 rule "ncnc7"
 when
     Response(question == "Reprocessar Integração de Vouchers via Airflow.", answer == "Integração bem sucedida")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", "RNR", "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
 end
 
 rule "ncnc8"
@@ -277,7 +277,7 @@ rule "ncnc9"
 when
     SuggestionAck(suggestionAck == "Criar Voucher manualmente via Postman.")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", "RNR", "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
 end
 
 rule "ncnc10"
@@ -305,7 +305,7 @@ rule "ncnc13"
 when
     SuggestionAck(suggestionAck == "Aguardar cerca de 3 minutos.")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", "RNR", "Após o período de espera, o voucher já deverá estar integrado."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após o período de espera, o voucher já deverá estar integrado."));
 end
 
 rule "ncnc14"
