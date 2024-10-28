@@ -43,7 +43,7 @@ rule "ncon1"
 when
     $response : Response(question == "De que tipo é a Nota de Crédito?", answer == "ON")
 then
-    insert(new Question("Como é que a Nota de Crédito foi introduzida?", Arrays.asList("NC-NC_INPUT"), "Quando o código é introduzido manualmente, ocorre por vezes um erro, dando a entender que a nota de crédito não existe."));
+    insert(new Question("Como é que a Nota de Crédito foi introduzida?", Arrays.asList("Manualmente", "Scaneada"), "Quando o código é introduzido manualmente, ocorre por vezes um erro, dando a entender que a nota de crédito não existe."));
 end
 
 rule "ncon2"
@@ -90,7 +90,7 @@ end
 
 rule "ncon8"
 when
-    $suggestionAck : SuggestionAck($suggestionAck == "Pesquisar pelo Voucher, através do campo 'id', na Tabela 'vouchers' da BD 'A'.")
+    $suggestionAck : SuggestionAck(suggestionAck == "Pesquisar pelo Voucher, através do campo 'id', na Tabela 'vouchers' da BD 'A'.")
 then
     insert(new Question("A pesquisa pelo 'id' retornou algum resultado?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
@@ -111,7 +111,7 @@ end
 
 rule "ncon11"
 when
-    $suggestionAck : SuggestionAck($suggestionAck == "Pesquisar pelo Voucher, através do campo 'customer_code', na Tabela 'vouchers' da BD 'A'.")
+    $suggestionAck : SuggestionAck(suggestionAck == "Pesquisar pelo Voucher, através do campo 'customer_code', na Tabela 'vouchers' da BD 'A'.")
 then
     insert(new Question("A pesquisa pelo 'customer_code' retornou algum resultado?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
@@ -132,7 +132,7 @@ end
 
 rule "ncon14"
 when
-    $suggestionAck : SuggestionAck($suggestionAck == "Pesquisar pelo Giftcard, através do campo 'card_number', na Coleção 'Giftcards' da BD 'B'.")
+    $suggestionAck : SuggestionAck(suggestionAck == "Pesquisar pelo Giftcard, através do campo 'card_number', na Coleção 'Giftcards' da BD 'B'.")
 then
     insert(new Question("A pesquisa pelo 'card_number' retornou algum resultado?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
