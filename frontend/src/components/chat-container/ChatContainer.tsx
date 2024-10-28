@@ -87,6 +87,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
                 explanation: ''
             };
             setCurrentQuestion(question);
+            setStartTime(Date.now());
 
         } catch (error) {
             console.error("Error fetching initial question:", error);
@@ -134,7 +135,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
             const minutes = Math.floor(timeTaken / 60000);
             const seconds = ((timeTaken % 60000) / 1000).toFixed(0);
             setDuration(`${minutes}m ${seconds}s`);
-            setStartTime(Date.now());
         }
     }
 
