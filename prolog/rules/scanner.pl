@@ -7,11 +7,11 @@ regra s02
     entao [cria_facto(pergunta("A impressora possui a luz acesa?", "SN", "S02"))].
 
 regra s1
-    se [resposta("A impressora possui a luz acesa?","Sim")]
+    se [resposta("A impressora possui a luz acesa?","Não")]
     entao [cria_facto(pergunta("Os cabos da impressora estão conectados corretamente?", "SN", "S1"))].
 
 regra s2
-    se [resposta("A impressora possui a luz acesa?","Não")]
+    se [resposta("A impressora possui a luz acesa?","Sim")]
     entao [cria_facto(pergunta("Desligar a impressora, aguardar 10 segundos e ligar novamente.", "RNR", "S2"))].
 
 regra s3
