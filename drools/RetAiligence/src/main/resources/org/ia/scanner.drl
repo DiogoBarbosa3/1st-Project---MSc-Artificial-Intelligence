@@ -10,26 +10,26 @@ rule "s01"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não lê artigo")
 then
-    insert(new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
+    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
 rule "s02"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não funciona")
 then
-    insert(new Question("A impressora foi reiniciada?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
+    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
 rule "s1"
 when
-    $response : Response(question == "A impressora foi reiniciada?", answer == "Sim")
+    $response : Response(question == "A impressora possui a luz acesa?", answer == "Sim")
 then
     insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS."));
 end
 
 rule "s2"
 when
-    $response : Response(question == "A impressora foi reiniciada?", answer == "Não")
+    $response : Response(question == "A impressora possui a luz acesa?", answer == "Não")
 then
     insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversos problemas de hardware e software resolvem-se com um reinício simples, que limpa a cache e reinicia o sistema."));
 end
@@ -106,18 +106,16 @@ end
 
 rule "s13"
 when
-    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Resolveu") &&
-    $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
+    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligar novamente.", answer == "Resolveu")
 then
     insert(new Conclusion("Caso Resolvido."));
 end
 
 rule "s14"
 when
-    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligá-la novamente.", answer == "Não Resolveu") &&
-    $response2 : Response(question == "A impressora foi reiniciada?", answer == "Não")
+    $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligar novamente.", answer == "Não Resolveu")
 then
-    insert(new Question("Os cabos estão ligados corretamente?", Arrays.asList("Sim", "Não"), "Se o reinício da impressora não resolver, é importante verificar se todos os cabos do scanner estão devidamente conectados."));
+    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "Se o reinício da impressora não resolver, é importante verificar se todos os cabos do scanner estão devidamente conectados."));
 end
 
 rule "s15"

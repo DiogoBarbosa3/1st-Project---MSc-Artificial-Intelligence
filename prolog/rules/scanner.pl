@@ -1,17 +1,17 @@
 regra s01
     se [resposta("Qual é o problema?","Scanner não lê artigo")]
-    entao [cria_facto(pergunta("A impressora foi reiniciada?", "SN", "S01"))].
+    entao [cria_facto(pergunta("A impressora possui a luz acesa?", "SN", "S01"))].
 
 regra s02
     se [resposta("Qual é o problema?","Scanner não funciona")]
-    entao [cria_facto(pergunta("A impressora foi reiniciada?", "SN", "S02"))].
+    entao [cria_facto(pergunta("A impressora possui a luz acesa?", "SN", "S02"))].
 
 regra s1
-    se [resposta("A impressora foi reiniciada?","Sim")]
+    se [resposta("A impressora possui a luz acesa?","Não")]
     entao [cria_facto(pergunta("Os cabos da impressora estão conectados corretamente?", "SN", "S1"))].
 
 regra s2
-    se [resposta("A impressora foi reiniciada?","Não")]
+    se [resposta("A impressora possui a luz acesa?","Sim")]
     entao [cria_facto(pergunta("Desligar a impressora, aguardar 10 segundos e ligar novamente.", "RNR", "S2"))].
 
 regra s3
@@ -55,14 +55,12 @@ regra s12
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
 
 regra s13
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Resolveu") e
-        resposta("A impressora foi reiniciada?","Não")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Resolveu")]
     entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s14
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligá-la novamente.","Não Resolveu") e
-        resposta("A impressora foi reiniciada?","Não")]
-    entao [cria_facto(pergunta("Os cabos estão ligados corretamente?", "SN", "S14"))].
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Não Resolveu")]
+    entao [cria_facto(pergunta("Os cabos da impressora estão conectados corretamente?", "SN", "S14"))].
 
 regra s15
     se [resposta("Conectar os cabos corretamente.","Resolveu")]
