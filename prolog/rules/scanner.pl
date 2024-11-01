@@ -60,7 +60,7 @@ regra s13
 
 regra s14
     se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Não Resolveu")]
-    entao [cria_facto(pergunta("Os cabos estão ligados corretamente?", "SN", "S14"))].
+    entao [cria_facto(pergunta("Os cabos da impressora estão conectados corretamente?", "SN", "S14"))].
 
 regra s15
     se [resposta("Conectar os cabos corretamente.","Resolveu")]
