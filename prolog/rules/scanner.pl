@@ -55,13 +55,11 @@ regra s12
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
 
 regra s13
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Resolveu") e
-        resposta("A impressora foi reiniciada?","Não")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Resolveu")]
     entao [cria_facto(conclusao("Caso Resolvido."))].
 
 regra s14
-    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Não Resolveu") e
-        resposta("A impressora foi reiniciada?","Não")]
+    se [resposta("Desligar a impressora, aguardar 10 segundos e ligar novamente.","Não Resolveu")]
     entao [cria_facto(pergunta("Os cabos estão ligados corretamente?", "SN", "S14"))].
 
 regra s15
