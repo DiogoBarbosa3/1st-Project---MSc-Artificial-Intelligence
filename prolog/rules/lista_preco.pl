@@ -112,14 +112,14 @@ explicacao_porque("P6", "Caso o prazo de validade da campanha não esteja defini
 explicacao_porque("P7", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
 explicacao_porque("P8", "É necessário entrar em contacto com o cliente para perceber se a campanha se encontra válida ou já expirou.").
 explicacao_porque("P9", "Concluiu-se que a campanha está expirada. Devemos informar a loja.").
-explicacao_porque("P11", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
+explicacao_porque("P11", "Após a alteração da campanha por parte do cliente, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
 explicacao_porque("P12", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
 explicacao_porque("P13", "Para campanhas do tipo 'privada', a password deve ser sempre 'PWD'.").
 explicacao_porque("P14", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
 explicacao_porque("P15", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
 explicacao_porque("P16", "Assegurar que a password é 'PWD'.").
-explicacao_porque("P17", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
+explicacao_porque("P17", "Após a alteração da campanha por parte do cliente, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
 explicacao_porque("P18", "Executar o procedimento para verificar se a campanha foi corretamente aplicada aos produtos esperados.").
 explicacao_porque("P19", "Esta verificação permite entender o resultado da ação anterior.").
 explicacao_porque("P20", "Devemos solicitar que os colaboradores realizem uma sincronização do sistema POS para que a alteração seja refletida.").
-explicacao_porque("P22", "Devemos identificar todos os produtos cujo o projeto esteja incorreto para que o possamos reportar aos peritos.").
+explicacao_porque("P22", "Devemos identificar todos os produtos cujo o preço esteja incorreto para que o possamos reportar aos peritos.").
