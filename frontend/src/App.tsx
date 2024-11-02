@@ -25,7 +25,7 @@ const App: React.FC = () => {
 
     return (
         <Router>
-            <NavBar/>
+            <NavBar value={selectedOption}/>
             <Routes>
                 <Route
                     path="/"

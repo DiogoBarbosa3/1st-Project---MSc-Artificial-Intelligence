@@ -4,8 +4,11 @@ import { NavLink } from 'react-router-dom';
 import './NavBar.css';
 import logo from '../../assets/logo.png';
 
-const NavBar: React.FC = () => {
-  const problemsPath = localStorage.getItem('selectedOption') || 'Prolog';
+interface NavBarProps {
+    value: string;
+}
+
+const NavBar: React.FC<NavBarProps> = ({value}) => {
 
   return (
     <nav className="navbar">
@@ -21,7 +24,7 @@ const NavBar: React.FC = () => {
           INÍCIO
         </NavLink>
         <NavLink
-          to={`/problems-${problemsPath}`}
+          to={`/problems-${value}`}
           className={({ isActive }) => isActive ? "nav-link active-link" : "nav-link"}
         >
           PROBLEMAS
