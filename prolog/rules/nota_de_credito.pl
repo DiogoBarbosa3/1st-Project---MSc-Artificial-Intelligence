@@ -124,11 +124,11 @@ regra ncon25
     entao [cria_facto(pergunta("O pedido via Postman produziu resultado?", "SN", "NCON25"))].
 
 regra ncon26
-    se [pergunta("O pedido via Postman produziu resultado?", "Não")]
+    se [resposta("O pedido via Postman produziu resultado?", "Não")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
 
 regra ncon27
-    se [pergunta("O pedido via Postman produziu resultado?", "Sim")]
+    se [resposta("O pedido via Postman produziu resultado?", "Sim")]
     entao [cria_facto(pergunta("Pedir à loja para tentar utilizar o Giftcard novamente.", "RNR", "NCON27"))].
 
 regra ncon28
