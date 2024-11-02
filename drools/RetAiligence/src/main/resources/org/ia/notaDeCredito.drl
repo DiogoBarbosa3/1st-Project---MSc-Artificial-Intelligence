@@ -326,7 +326,7 @@ rule "ncnc13"
 when
     SuggestionAck(suggestionAck == "Criar Voucher manualmente via Postman.")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após criação manual, o voucher encontra-se pronto para ser usado."));
 end
 
 rule "ncnc14"
@@ -347,14 +347,14 @@ rule "ncnc16"
 when
     Response(question == "Existem erros na queue 'voucher_errors', no RabbitMQ?", answer == "Não")
 then
-    insert(new Suggestion("Executar uma integração manual de Vouchers.", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, deve-se aguardar, pois é possível que o voucher ainda esteja a ser integrado."));
+    insert(new Suggestion("Executar uma integração manual de Vouchers.", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, é possível que o voucher ainda esteja a ser integrado. No entanto, para acelerar o processo, devemos exexutar uma integração manual de Vouchers, para não deixar o cliente à espera."));
 end
 
 rule "ncnc17"
 when
     SuggestionAck(suggestionAck == "Executar uma integração manual de Vouchers.")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após o período de espera, o voucher já deverá estar integrado."));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "O voucher encontra-se pronto para ser usado."));
 end
 
 rule "ncnc18"
@@ -375,14 +375,14 @@ rule "ncnc20"
 when
     Response(question == "O método de pagamento da devolução gera um voucher?", answer == "Não")
 then
-    insert(new Suggestion("Criar Voucher manualmente via Postman.", "Após o período de espera, o voucher já deverá estar integrado"));
+    insert(new Suggestion("Criar Voucher manualmente via Postman.", "O voucher encontra-se pronto para ser usado"));
 end
 
 rule "ncnc21"
 when
     SuggestionAck(suggestionAck == "Criar Voucher manualmente via Postman.")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após o período de espera, o voucher já deverá estar integrado"));
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após criação manual, o voucher encontra-se pronto para ser usado"));
 end
 
 

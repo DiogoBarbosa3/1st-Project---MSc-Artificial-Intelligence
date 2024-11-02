@@ -22,23 +22,23 @@ end
 
 rule "s1"
 when
-    $response : Response(question == "A impressora possui a luz acesa?", answer == "Sim")
+    $response : Response(question == "A impressora possui a luz acesa?", answer == "Não")
 then
     insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS."));
 end
 
 rule "s2"
 when
-    $response : Response(question == "A impressora possui a luz acesa?", answer == "Não")
+    $response : Response(question == "A impressora possui a luz acesa?", answer == "Sim")
 then
-    insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversos problemas de hardware e software resolvem-se com um reinício simples, que limpa a cache e reinicia o sistema."));
+    insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversos problemas de hardware e software resolvem-se com um simples reinício."));
 end
 
 rule "s3"
 when
     $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Não")
 then
-    insert(new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"), "A confirmação das conexões dos cabos poderá permitar que o scanner volte a ler artigos corretamente."));
+    insert(new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Garantir que os cabos estão corretamente conectados poderá permitar que o scanner volte a ler artigos corretamente."));
 end
 
 rule "s4"
@@ -115,7 +115,7 @@ rule "s14"
 when
     $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligar novamente.", answer == "Não Resolveu")
 then
-    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "Se o reinício da impressora não resolver, é importante verificar se todos os cabos do scanner estão devidamente conectados."));
+    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se todos os cabos do scanner estão devidamente conectados, caso contrário, o mesmo não irá funcionar."));
 end
 
 rule "s15"

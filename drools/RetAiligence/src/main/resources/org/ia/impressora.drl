@@ -37,7 +37,7 @@ rule "i3"
     when
         $response : Response(question == "A impressora tem papel?", answer == "Não")
     then
-        insert(new Question("Colocar novo rolo de papel na impressora.", Arrays.asList("Resolveu", "Não Resolveu"), "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão."));
+        insert(new Question("Colocar novo rolo de papel na impressora.", Arrays.asList("Resolveu", "Não Resolveu"), "A falta de papel impede a impressora de realizar impressões."));
 end
 
 rule "i4"
