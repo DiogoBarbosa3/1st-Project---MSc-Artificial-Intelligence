@@ -98,7 +98,7 @@ rule "p11"
 when
     $response : Response(question == "Entrar em contacto com o suporte do cliente para obter esclarecimento.", answer == "Campanha Válida")
 then
-    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-EXPIRATION'.", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
+    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-EXPIRATION'.", "Após a alteração da campanha por parte do cliente, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
 end
 
 rule "p12"
@@ -140,7 +140,7 @@ rule "p17"
 when
     $suggestionAck : SuggestionAck(suggestionAck == "Solicitar alteração de password ao suporte do cliente.")
 then
-    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-PASSWORD'.", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
+    insert(new Suggestion("Criar um Pedido de Integração de Produtos, através da DAG 'PRODUCT-PASSWORD'.", "Após a alteração da campanha por parte do cliente, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos."));
 end
 
 rule "p18"
@@ -175,7 +175,7 @@ rule "p22"
 when
     $response : Response(question == "O resultado do SP indica que o nº de produtos associados à campanha é igual ao nº de produtos presentes na DB do cliente?", answer == "Não")
 then
-    insert(new Suggestion("Determinar quais os produtos que não estão disponíveis na campanha.", "Devemos identificar todos os produtos cujo o projeto esteja incorreto para que o possamos reportar aos peritos."));
+    insert(new Suggestion("Determinar quais os produtos que não estão disponíveis na campanha.", "Devemos identificar todos os produtos cujo o preço esteja incorreto para que o possamos reportar aos peritos."));
 end
 
 rule "p23"
