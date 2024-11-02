@@ -17,7 +17,7 @@ end
 
 rule "nc02"
 when
-    $response : Response(question == "Qual é o problema?", answer == "Não consegue utilizar Vale/Voucher")
+    $response : Response(question == "Qual é o problema?", answer == "Não é possível utilizar Vale/Voucher")
 then
     insert(new Question("De que tipo é a Nota de Crédito?", Arrays.asList("ON", "NC", "ESP"), "O tipo de nota de crédito determina o tipo de resolução (passo a passo) a seguir."));
 end
@@ -176,38 +176,59 @@ rule "ncon20"
 when
     $response : Response(question == "Em que estado se encontra o último pedido de integração?", answer == "Concluído")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Giftcard novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Foi possível confirmar que o voucher está num pedido de integração que foi bem-sucedido. Como este processo demora algum tempo, a loja pode não ter conseguido utilizá-lo de imediato. Contudo, como já teve sucesso, deve-se solicitar à loja que tente novamente."));
+    insert(new Suggestion("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
 end
 
 rule "ncon21"
+when
+    $suggestionAck : SuggestionAck(suggestionAck == "Verificar se o voucher já está disponiível no sistema POS, através do Postman.")
+then
+    insert(new Question("O pedido via Postman produziu o resultado?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
+end
+
+rule "ncon22"
+when
+    $response : Response(question == "O pedido via Postman produziu o resultado?", answer == "Sim")
+then
+    insert(new Question("Pedir à loja para tentar utilizar o Giftcard novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Foi possível confirmar que o voucher está num pedido de integração que foi bem-sucedido. Como este processo demora algum tempo, a loja pode não ter conseguido utilizá-lo de imediato. Contudo, como já teve sucesso, deve-se solicitar à loja que tente novamente."));
+end
+
+rule "ncon23"
+when
+    $response : Response(question == "O pedido via Postman produziu o resultado?", answer == "Não")
+then
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos"));
+end
+
+rule "ncon24"
 when
     $response : Response(question == "Pedir à loja para tentar utilizar o Giftcard novamente.", answer == "Resolveu")
 then
     insert(new Conclusion("Caso Resolvido"));
 end
 
-rule "ncon22"
+rule "ncon25"
 when
     $response : Response(question == "Pedir à loja para tentar utilizar o Giftcard novamente.", answer == "Não Resolveu")
 then
     insert(new Conclusion("Entrar em contacto com a equipa de peritos"));
 end
 
-rule "ncon23"
+rule "ncon26"
 when
     $response : Response(question == "Em que estado se encontra o último pedido de integração?", answer == "Falhado")
 then
     insert(new Question("Reprocessar Integração de Giftcards via Airflow.", Arrays.asList("Integração bem sucedida", "Reprocessamento gerou alerta"), "Como o pedido de integração onde o voucher se encontra não teve sucesso, deve-se reprocessar o pedido para que o voucher seja integrado."));
 end
 
-rule "ncon24"
+rule "ncon27"
 when
     $response : Response(question == "Reprocessar Integração de Giftcards via Airflow.", answer == "Integração bem sucedida")
 then
-    insert(new Question("Pedir à loja para tentar utilizar o Giftcard novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Foi possível confirmar que o voucher está num pedido de integração que foi bem-sucedido. Como este processo demora algum tempo, a loja pode não ter conseguido utilizá-lo de imediato. Contudo, como já teve sucesso, deve-se solicitar à loja que tente novamente."));
+    insert(new Suggestion("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
 end
 
-rule "ncon25"
+rule "ncon28"
 when
     $response : Response(question == "Reprocessar Integração de Giftcards via Airflow.", answer == "Reprocessamento gerou alerta")
 then
@@ -242,84 +263,126 @@ rule "ncnc4"
 when
     Response(question == "O pedido produziu algum resultado?", answer == "Não")
 then
-    insert(new Suggestion("Consultar a dashboard das execuções dos Pedidos de Integração de Vouchers, no Kibana.", "É necessário confirmar se existe algum pedido de integração com erros, para identificar problemas na integração do voucher no sistema POS."));
+    insert(new Suggestion("Pesquisar pela Nota de Crédito, através do campo 'id', na Tabela 'vouchers' da BD A.", "Esta pesquisa é feita para confirmar que o voucher foi criado com sucesso e existe."));
 end
 
 rule "ncnc5"
+when
+    SuggestionAck(suggestionAck == "Pesquisar pela Nota de Crédito, através do campo 'id', na Tabela 'vouchers' da BD A.")
+then
+    insert(new Question("A pesquisa pela Nota de crédito retornou algum resultado?",  Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
+end
+
+rule "ncnc6"
+when
+    Response(question == "A pesquisa pela Nota de crédito retornou algum resultado?", answer == "Sim")
+then
+    insert(new Question("O método de pagamento da devolução gera um voucher?",  Arrays.asList("Sim", "Não"), "Esta pergunta é feita para perceber como lidar com o problema."));
+end
+
+rule "ncnc7"
+when
+    Response(question == "A pesquisa pela Nota de crédito retornou algum resultado?", answer == "Não")
+then
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
+end
+
+rule "ncnc8"
+when
+    Response(question == "O método de pagamento da devolução gera um voucher?", answer == "Sim")
+then
+    insert(new Suggestion("Consultar a dashboard das execuções dos Pedidos de Integração de Vouchers, no Kibana.", "É necessário confirmar se existe algum pedido de integração com erros, para identificar problemas na integração do voucher no sistema POS."));
+end
+
+rule "ncnc9"
 when
     SuggestionAck(suggestionAck == "Consultar a dashboard das execuções dos Pedidos de Integração de Vouchers, no Kibana.")
 then
     insert(new Question("Existem pedidos de integração de Vouchers com erros?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da consulta anterior."));
 end
 
-rule "ncnc6"
+rule "ncnc10"
 when
     Response(question == "Existem pedidos de integração de Vouchers com erros?", answer == "Sim")
 then
     insert(new Question("Reprocessar Integração de Vouchers via Airflow.", Arrays.asList("Integração bem sucedida", "Reprocessamento gerou alerta"), "Em caso de pedidos de integração com erros, deve-se reprocessá-los para que o voucher seja integrado no sistema POS."));
 end
 
-rule "ncnc7"
+rule "ncnc11"
 when
     Response(question == "Reprocessar Integração de Vouchers via Airflow.", answer == "Integração bem sucedida")
 then
     insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
 end
 
-rule "ncnc8"
+rule "ncnc12"
 when
     Response(question == "Reprocessar Integração de Vouchers via Airflow.", answer == "Reprocessamento gerou alerta")
 then
     insert(new Suggestion("Criar Voucher manualmente via Postman.", "O reprocessamento terminou com erros e gerou um alerta. Isto indica que o voucher não poderá ser integrado no sistema POS. Para resolver, deve-se utilizar o Postman para realizar uma criação manual."));
 end
 
-rule "ncnc9"
+rule "ncnc13"
 when
     SuggestionAck(suggestionAck == "Criar Voucher manualmente via Postman.")
 then
     insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente."));
 end
 
-rule "ncnc10"
+rule "ncnc14"
 when
     Response(question == "Existem pedidos de integração de Vouchers com erros?", answer == "Não")
 then
     insert(new Question("Existem erros na queue 'voucher_errors', no RabbitMQ?", Arrays.asList("Sim", "Não"), "A integração de um voucher pode demorar alguns minutos, portanto é possível que ainda esteja em processo. Deve-se verificar se há mensagens retidas no Rabbit para perceber se a integração ainda está a decorrer ou se houve algum problema."));
 end
 
-rule "ncnc11"
+rule "ncnc15"
 when
     Response(question == "Existem erros na queue 'voucher_errors', no RabbitMQ?", answer == "Sim")
 then
     insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
 end
 
-rule "ncnc12"
+rule "ncnc16"
 when
     Response(question == "Existem erros na queue 'voucher_errors', no RabbitMQ?", answer == "Não")
 then
-    insert(new Suggestion("Aguardar cerca de 3 minutos.", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, deve-se aguardar, pois é possível que o voucher ainda esteja a ser integrado."));
+    insert(new Suggestion("Executar uma integração manual de Vouchers.", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, deve-se aguardar, pois é possível que o voucher ainda esteja a ser integrado."));
 end
 
-rule "ncnc13"
+rule "ncnc17"
 when
-    SuggestionAck(suggestionAck == "Aguardar cerca de 3 minutos.")
+    SuggestionAck(suggestionAck == "Executar uma integração manual de Vouchers.")
 then
     insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após o período de espera, o voucher já deverá estar integrado."));
 end
 
-rule "ncnc14"
+rule "ncnc18"
 when
     Response(question == "Pedir à loja para tentar utilizar o Voucher novamente.", answer == "Resolveu")
 then
     insert(new Conclusion("Caso Resolvido"));
 end
 
-rule "ncnc15"
+rule "ncnc19"
 when
     Response(question == "Pedir à loja para tentar utilizar o Voucher novamente.", answer == "Não Resolveu")
 then
     insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
+end
+
+rule "ncnc20"
+when
+    Response(question == "O método de pagamento da devolução gera um voucher?", answer == "Não")
+then
+    insert(new Suggestion("Criar Voucher manualmente via Postman.", "Após o período de espera, o voucher já deverá estar integrado"));
+end
+
+rule "ncnc21"
+when
+    SuggestionAck(suggestionAck == "Criar Voucher manualmente via Postman.")
+then
+    insert(new Question("Pedir à loja para tentar utilizar o Voucher novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Após o período de espera, o voucher já deverá estar integrado"));
 end
 
 

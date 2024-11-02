@@ -97,7 +97,9 @@ public class ServerUtils {
         String suggestionAckString = exchange.getRequestURI().getQuery();
 
         // Replace action=sugestao_ack( and ) with an empty string
-        suggestionAckString = suggestionAckString.replace("action=sugestao_ack(", "").replace(")", "");
+        suggestionAckString = suggestionAckString.replace("action=sugestao_ack(", "");
+        suggestionAckString = suggestionAckString.replaceFirst("\\)$", "");
+
 
         // Replace any present double quotes with an empty string
         suggestionAckString = suggestionAckString.replace("\"", "");
