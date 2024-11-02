@@ -110,7 +110,7 @@ explicacao_porque("P2", "É necessário verificar se o produto possui alguma cam
 explicacao_porque("P4", "É necessário verificar se o produto possui alguma campanha associada, pois, caso não tenha, o produto não estará em promoção.").
 explicacao_porque("P6", "Caso o prazo de validade da campanha não esteja definido ou não seja o esperado, é necessário corrigir essa informação.").
 explicacao_porque("P7", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
-explicacao_porque("P8", "Realizar a atualização para garantir que o prazo de validade está correto.").
+explicacao_porque("P8", "É necessário entrar em contacto com o cliente para perceber se a campanha se encontra válida ou já expirou.").
 explicacao_porque("P9", "Concluiu-se que a campanha está expirada. Devemos informar a loja.").
 explicacao_porque("P11", "Após atualizar uma campanha, deve ser criado um pedido de integração para assegurar que as mudanças sejam refletidas nos sistemas envolvidos.").
 explicacao_porque("P12", "É essencial identificar o tipo de campanha, pois as regras variam de acordo com o tipo.").
