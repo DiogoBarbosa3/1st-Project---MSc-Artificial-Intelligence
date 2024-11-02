@@ -169,8 +169,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
             isConfirmationButtonVisible: addEntryAtIndex(prev.isConfirmationButtonVisible, index + 1, questionType.isConfirmationButtonVisible),
             isInfoButtonVisible: addEntryAtIndex(prev.isInfoButtonVisible, index + 1, questionType.isInfoButtonVisisble),
         }));
-
-        printArrayValues();
     };
 
     // Helper function to add an entry at a specific index
@@ -182,13 +180,6 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
             newArray.splice(index, 0, value); // Add the value at the specified index
         }
         return newArray;
-    };
-
-    // Function to print the values of the arrays
-    const printArrayValues = () => {
-        console.log("Select Visible Values:", questionProps.isSelectVisible);
-        console.log("Confirmation Button Visible Values:", questionProps.isConfirmationButtonVisible);
-        console.log("Info Button Visible Values:", questionProps.isInfoButtonVisible);
     };
 
 
