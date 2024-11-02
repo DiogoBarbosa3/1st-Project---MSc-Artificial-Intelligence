@@ -7,7 +7,7 @@ interface ClickableTextProps {
 
 const ClickableText: React.FC<ClickableTextProps> = ({ onClick }) => (
   <span onClick={onClick} className={"clickable-text"}>
-    🛈
+    ℹ️
   </span>
 );
 
