@@ -125,7 +125,7 @@ explicacao_porque("I02", "Cabos incorretamente ligados impossibilitam a impresso
 
 explicacao_porque("I1", "A falta de papel impede a impressora de realizar impressões.").
 explicacao_porque("I2", "Um rolo de papel mal colocado impossibilita a impressão.").
-explicacao_porque("I3", "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão.").
+explicacao_porque("I3", "A falta de papel impede a impressora de realizar impressões.").
 explicacao_porque("I5", "Muitos problemas de hardware e software resolvem-se com um simples reinício, pois isto limpa a cache e reinicia o sistema.").
 explicacao_porque("I6", "Diversas falhas de hardware e software são resolvidas com um reinício, uma vez que isto limpa a cache e renova o sistema.").
 explicacao_porque("I7", "A verificação da colocação correta do rolo de papel poderá ser suficiente para retomar a impressão.").

@@ -267,11 +267,11 @@ explicacao_porque("NCNC6", "Esta pergunta é feita para perceber como lidar com 
 explicacao_porque("NCNC8", "É necessário confirmar se existe algum pedido de integração com erros, para identificar problemas na integração do voucher no sistema POS.").
 explicacao_porque("NCNC9", "Esta questão permite compreender o resultado da consulta anterior.").
 explicacao_porque("NCNC10", "Em caso de pedidos de integração com erros, deve-se reprocessá-los para que o voucher seja integrado no sistema POS.").
-explicacao_porque("NCNC11", "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente.").
+explicacao_porque("NCNC11", "Após criação manual, o voucher encontra-se pronto para ser usado.").
 explicacao_porque("NCNC12", "O reprocessamento terminou com erros e gerou um alerta. Isto indica que o voucher não poderá ser integrado no sistema POS. Para resolver, deve-se utilizar o Postman para realizar uma criação manual.").
 explicacao_porque("NCNC13", "Como o voucher já existe no sistema POS, deve-se solicitar à loja que tente novamente.").
 explicacao_porque("NCNC14", "A integração de um voucher pode demorar alguns minutos, portanto é possível que ainda esteja em processo. Deve-se verificar se há mensagens retidas no Rabbit para perceber se a integração ainda está a decorrer ou se houve algum problema.").
-explicacao_porque("NCNC16", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, deve-se aguardar, pois é possível que o voucher ainda esteja a ser integrado.").
-explicacao_porque("NCNC17", "Após o período de espera, o voucher já deverá estar integrado.").
-explicacao_porque("NCNC20", "Após o período de espera, o voucher já deverá estar integrado.").
-explicacao_porque("NCNC21", "Após o período de espera, o voucher já deverá estar integrado.").
+explicacao_porque("NCNC16", "Como não há pedidos de integração com erro ou mensagens retidas numa fila do Rabbit, é possível que o voucher ainda esteja a ser integrado. No entanto, para acelerar o processo, devemos exexutar uma integração manual de Vouchers, para não deixar o cliente à espera.").
+explicacao_porque("NCNC17", "O voucher encontra-se pronto para ser usado.").
+explicacao_porque("NCNC20", "O voucher encontra-se pronto para ser usado.").
+explicacao_porque("NCNC21", "Após criação manual, o voucher encontra-se pronto para ser usado.").

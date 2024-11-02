@@ -76,11 +76,11 @@ explicacao_porque("S02", "O scanner está conectado à impressora, e muitos prob
 
 explicacao_porque("S1", "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS.").
 explicacao_porque("S2", "Diversos problemas de hardware e software resolvem-se com um reinício simples, que limpa a cache e reinicia o sistema.").
-explicacao_porque("S3", "A confirmação das conexões dos cabos poderá permitar que o scanner volte a ler artigos corretamente.").
+explicacao_porque("S3", "Garantir que os cabos estão corretamente conectados poderá permitar que o scanner volte a ler artigos corretamente.").
 explicacao_porque("S4", "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente.").
 explicacao_porque("S5", "Para diagnosticar, realiza-se um novo reinício para verificar se o problema pode ser resolvido sem a necessidade de reconfiguração.").
 explicacao_porque("S6", "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner.").
 explicacao_porque("S8", "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner.").
 explicacao_porque("S10", "A remoção da bateria desliga o scanner por completo, exigindo uma nova configuração.").
-explicacao_porque("S14", "Se o reinício da impressora não resolver, é importante verificar se todos os cabos do scanner estão devidamente conectados.").
+explicacao_porque("S14", "É importante verificar se todos os cabos do scanner estão devidamente conectados, caso contrário, o mesmo não irá funcionar.").
 explicacao_porque("S16", "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente.").
