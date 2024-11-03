@@ -41,6 +41,6 @@ explicacao_porque(1, "Quando não é possível resolver um tema, é necessário 
 facto(1, pergunta("Qual é o problema?", "OPI", 1)).
 
 % Regra - Problema Não Identificado
-regra pni 01
+regra pni01
     se [resposta("Qual é o problema?","Nenhuma das opções")]
     entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].
