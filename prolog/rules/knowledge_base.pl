@@ -27,7 +27,9 @@ opcoes_resposta("OPI", [
                     "Scanner não lê artigo",
                     "Scanner não funciona",
                     % Nota de Credito
-                    "Vale/Voucher não entrou no sistema"
+                    "Vale/Voucher não entrou no sistema",
+                    % Problema Não Identificado
+                    "Nenhuma das opções"
                     ]).
 opcoes_resposta("SN", ["Sim", "Não"]).
 opcoes_resposta("RNR", ["Resolveu", "Não Resolveu"]).
@@ -37,3 +39,8 @@ explicacao_porque(1, "Quando não é possível resolver um tema, é necessário 
 
 % facto(Numero, Pergunta/Conclusao/Sugestao/Sugestao_ACK)
 facto(1, pergunta("Qual é o problema?", "OPI", 1)).
+
+% Regra - Problema Não Identificado
+regra pni 01
+    se [resposta("Qual é o problema?","Nenhuma das opções")]
+    entao [cria_facto(conclusao("Entrar em contacto com a equipa de peritos."))].

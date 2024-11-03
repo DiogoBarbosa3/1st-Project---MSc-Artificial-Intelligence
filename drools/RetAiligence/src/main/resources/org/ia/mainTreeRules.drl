@@ -22,13 +22,17 @@ then
                                 "Produto não está em desconto no sistema",
                                 "Scanner não lê artigo",
                                 "Scanner não funciona",
-                                "Vale/Voucher não entrou no sistema"
+                                "Vale/Voucher não entrou no sistema",
+                                "Nenhuma das opções"
                                         );
 
     // Create and insert the first question
     insert(new Question("Qual é o problema?", options));
 end
 
-
-
-
+rule "PNI01"
+when
+    $response : Response(question == "Qual é o problema?", answer == "Nenhuma das opções")
+then
+    insert(new Conclusion("Entrar em contacto com a equipa de peritos."));
+end
