@@ -213,9 +213,8 @@ const ChatContainer: React.FC<ChatContainerProps> = ({Api}) => {
         const blob = new Blob([reportContent], {type: "text/plain"});
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        // Dia, mês, ano, hora, minuto e segundo
-        const date = new Date().toISOString().replace(/[-:.]/g, '').replace('T', '_').split('_')[0];
-        link.download = `relatorio_conversa${date}.txt`;
+        const date = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '').replace(/(\d{8})(\d{4})/, '$1-$2');
+        link.download = `relatorio_${date}.txt`;
         link.click();
     };
 
