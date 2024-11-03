@@ -1,7 +1,6 @@
 package org.ia.model;
 
 public class SuggestionAck {
-    // The suggestion
     private final String suggestionAck;
 
     public SuggestionAck(String suggestion) {

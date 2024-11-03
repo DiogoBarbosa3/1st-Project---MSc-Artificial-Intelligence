@@ -1,7 +1,6 @@
 package org.ia.model;
 
 public class Conclusion {
-    // The conclusion message
     private final String text;
     private final String type = "conclusao";
 

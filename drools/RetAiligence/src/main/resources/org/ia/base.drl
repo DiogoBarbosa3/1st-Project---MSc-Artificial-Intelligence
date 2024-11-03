@@ -2,6 +2,7 @@ package org.ia;
 import org.ia.model.Question
 import org.ia.model.StartCommand
 import org.ia.model.Response
+import org.ia.model.Conclusion
 import java.util.Arrays
 import java.util.List
 
@@ -9,7 +10,6 @@ rule "A0 - Generate First Question"
 when
     $start : StartCommand()
 then
-    // Create the options list
     List<String> options = Arrays.asList(
                                 "A luz da impressora está apagada",
                                 "Funcionário, associado a uma venda, não é reconhecido pelo sistema",
@@ -26,7 +26,6 @@ then
                                 "Nenhuma das opções"
                                         );
 
-    // Create and insert the first question
     insert(new Question("Qual é o problema?", options));
 end
 

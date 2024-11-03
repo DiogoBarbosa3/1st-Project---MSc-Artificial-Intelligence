@@ -4,62 +4,69 @@ import org.ia.model.Conclusion;
 import org.ia.model.Response;
 import java.util.Arrays;
 import java.util.List
-import org.ia.model.Suggestion;
 
 rule "s01"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não lê artigo")
 then
-    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
+    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"),
+     "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
 rule "s02"
 when
     $response : Response(question == "Qual é o problema?", answer == "Scanner não funciona")
 then
-    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"), "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
+    insert(new Question("A impressora possui a luz acesa?", Arrays.asList("Sim", "Não"),
+     "O scanner está conectado à impressora, e muitos problemas de hardware e software são resolvidos com um simples reinício, pois isso limpa a cache e reinicia o sistema."));
 end
 
 rule "s1"
 when
     $response : Response(question == "A impressora possui a luz acesa?", answer == "Não")
 then
-    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS."));
+    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"),
+     "É importante verificar se os cabos do scanner estão devidamente conectados, pois uma má conexão impede a comunicação com o sistema POS."));
 end
 
 rule "s2"
 when
     $response : Response(question == "A impressora possui a luz acesa?", answer == "Sim")
 then
-    insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Diversos problemas de hardware e software resolvem-se com um simples reinício."));
+    insert(new Question("Desligar a impressora, aguardar 10 segundos e ligar novamente.", Arrays.asList("Resolveu", "Não Resolveu"),
+     "Diversos problemas de hardware e software resolvem-se com um simples reinício."));
 end
 
 rule "s3"
 when
     $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Não")
 then
-    insert(new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Garantir que os cabos estão corretamente conectados poderá permitar que o scanner volte a ler artigos corretamente."));
+    insert(new Question("Conectar os cabos corretamente.", Arrays.asList("Resolveu", "Não Resolveu"),
+     "Garantir que os cabos estão corretamente conectados poderá permitar que o scanner volte a ler artigos corretamente."));
 end
 
 rule "s4"
 when
     $response : Response(question == "Os cabos da impressora estão conectados corretamente?", answer == "Sim")
 then
-    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"), "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
+    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"),
+     "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
 end
 
 rule "s5"
 when
     $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Sim")
 then
-    insert(new Question("Reiniciar a impressora novamente.", Arrays.asList("Resolveu", "Não Resolveu"), "Para diagnosticar, realiza-se um novo reinício para verificar se o problema pode ser resolvido sem a necessidade de reconfiguração."));
+    insert(new Question("Reiniciar a impressora novamente.", Arrays.asList("Resolveu", "Não Resolveu"),
+     "Para diagnosticar, realiza-se um novo reinício para verificar se o problema pode ser resolvido sem a necessidade de reconfiguração."));
 end
 
 rule "s6"
 when
     $response : Response(question == "Verifica-se um som anómalo a ler/scanear artigos?", answer == "Não")
 then
-    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
+    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"),
+     "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
 end
 
 rule "s7"
@@ -73,7 +80,8 @@ rule "s8"
 when
     $response : Response(question == "Reiniciar a impressora novamente.", answer == "Não Resolveu")
 then
-    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
+    insert(new Question("Reconfigurar o scanner, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"),
+     "Como as tentativas anteriores não produziram efeito, é necessário reconfigurar o scanner."));
 end
 
 rule "s9"
@@ -87,7 +95,8 @@ rule "s10"
 when
     $response : Response(question == "Reconfigurar o scanner, segundo o manual.", answer == "Não Resolveu")
 then
-    insert(new Question("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.", Arrays.asList("Resolveu", "Não Resolveu"), "A remoção da bateria desliga o scanner por completo, exigindo uma nova configuração."));
+    insert(new Question("Remover a bateria do scanner, voltar a inserir e reconfigurar, segundo o manual.",
+    Arrays.asList("Resolveu", "Não Resolveu"), "A remoção da bateria desliga o scanner por completo, exigindo uma nova configuração."));
 end
 
 rule "s11"
@@ -115,7 +124,8 @@ rule "s14"
 when
     $response : Response(question == "Desligar a impressora, aguardar 10 segundos e ligar novamente.", answer == "Não Resolveu")
 then
-    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"), "É importante verificar se todos os cabos do scanner estão devidamente conectados, caso contrário, o mesmo não irá funcionar."));
+    insert(new Question("Os cabos da impressora estão conectados corretamente?", Arrays.asList("Sim", "Não"),
+     "É importante verificar se todos os cabos do scanner estão devidamente conectados, caso contrário, o mesmo não irá funcionar."));
 end
 
 rule "s15"
@@ -129,5 +139,6 @@ rule "s16"
 when
     $response : Response(question == "Conectar os cabos corretamente.", answer == "Não Resolveu")
 then
-    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"), "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
+    insert(new Question("Verifica-se um som anómalo a ler/scanear artigos?", Arrays.asList("Sim", "Não"),
+     "Um som incomum ao ler artigos indica que o scanner não está a funcionar corretamente."));
 end

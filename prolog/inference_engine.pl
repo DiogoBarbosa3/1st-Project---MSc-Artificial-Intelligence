@@ -7,7 +7,7 @@
 
 :- multifile regra/1, opcoes_resposta/2, explicacao_porque/2.
 
-:- [rules/knowledge_base].
+:- [rules/base].
 :- [utils].
 
 % Obter a 1ª questão (Seleção de Problema)
