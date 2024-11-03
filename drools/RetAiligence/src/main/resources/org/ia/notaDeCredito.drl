@@ -176,12 +176,12 @@ rule "ncon20"
 when
     $response : Response(question == "Em que estado se encontra o último pedido de integração?", answer == "Concluído")
 then
-    insert(new Suggestion("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
+    insert(new Suggestion("Verificar se o voucher já está disponível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
 end
 
 rule "ncon21"
 when
-    $suggestionAck : SuggestionAck(suggestionAck == "Verificar se o voucher já está disponiível no sistema POS, através do Postman.")
+    $suggestionAck : SuggestionAck(suggestionAck == "Verificar se o voucher já está disponível no sistema POS, através do Postman.")
 then
     insert(new Question("O pedido via Postman produziu o resultado?", Arrays.asList("Sim", "Não"), "Esta questão permite compreender o resultado da ação anterior."));
 end
@@ -225,7 +225,7 @@ rule "ncon27"
 when
     $response : Response(question == "Reprocessar Integração de Giftcards via Airflow.", answer == "Integração bem sucedida")
 then
-    insert(new Suggestion("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
+    insert(new Suggestion("Verificar se o voucher já está disponível no sistema POS, através do Postman.", "Esta verificação serve para confirmar que o voucher já se encontra disponível no sistema POS. É importante fazer esta verificação antes de pedir à loja para tentar novamente."));
 end
 
 rule "ncon28"

@@ -5,7 +5,7 @@
 :- [lista_preco].
 :- [nota_de_credito].
 
-% opcoes_resposta(Numero, [Opcoes])
+% opcoes_resposta(Tag, [Opcoes])
 opcoes_resposta("OPI", [
                     % Impressora
                     "A luz da impressora está apagada",
@@ -32,7 +32,7 @@ opcoes_resposta("OPI", [
 opcoes_resposta("SN", ["Sim", "Não"]).
 opcoes_resposta("RNR", ["Resolveu", "Não Resolveu"]).
 
-% explicacao_porque(Numero, Explicacao)
+% explicacao_porque(Tag, Explicacao)
 explicacao_porque(1, "Quando não é possível resolver um tema, é necessário entrar em contato com um membro da equipa de peritos.").
 
 % facto(Numero, Pergunta/Conclusao/Sugestao/Sugestao_ACK)

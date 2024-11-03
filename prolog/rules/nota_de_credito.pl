@@ -101,7 +101,7 @@ regra ncon19
 
 regra ncon20
     se [resposta("Em que estado se encontra o último pedido de integração?", "Concluído")]
-    entao [cria_facto(sugestao("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "NCON20"))].
+    entao [cria_facto(sugestao("Verificar se o voucher já está disponível no sistema POS, através do Postman.", "NCON20"))].
 
 regra ncon21
     se [resposta("Pedir à loja para tentar utilizar o Giftcard novamente.", "Resolveu")]
@@ -117,10 +117,10 @@ regra ncon23
 
 regra ncon24
     se [resposta("Reprocessar Integração de Giftcards via Airflow.", "Integração bem sucedida")]
-    entao [cria_facto(sugestao("Verificar se o voucher já está disponiível no sistema POS, através do Postman.", "NCON24"))].
+    entao [cria_facto(sugestao("Verificar se o voucher já está disponível no sistema POS, através do Postman.", "NCON24"))].
 
 regra ncon25
-    se [sugestao_ack("Verificar se o voucher já está disponiível no sistema POS, através do Postman.")]
+    se [sugestao_ack("Verificar se o voucher já está disponível no sistema POS, através do Postman.")]
     entao [cria_facto(pergunta("O pedido via Postman produziu resultado?", "SN", "NCON25"))].
 
 regra ncon26
