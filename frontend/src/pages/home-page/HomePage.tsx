@@ -18,7 +18,7 @@ interface HomePageProps {
 
 const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
     const [selected, setSelected] = useState<boolean>(true)
-    const [title, setTitle] = useState(`Support App - ${value}`)
+    const [title, setTitle] = useState(`OSA - ${value}`)
     const navigate = useNavigate();
 
     const handleFindProblemClick = () => {
@@ -27,7 +27,7 @@ const HomePage: React.FC<HomePageProps> = ({value, onToggleChange}) => {
 
     const handleToggleChange = (newValue: string) => {
         setSelected(!selected);
-        setTitle(`Support App - ${newValue}`)
+        setTitle(`OSA - ${newValue}`)
         onToggleChange(newValue);
     };
 
